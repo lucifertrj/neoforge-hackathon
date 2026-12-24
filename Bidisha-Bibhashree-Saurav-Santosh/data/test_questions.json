@@ -1,0 +1,470 @@
+[
+  {
+    "question_id": "q01",
+    "user_id": "student_01",
+    "question": "What did I score in my mock test?",
+    "expected_answer": "72",
+    "expected_facts": [
+      "72"
+    ],
+    "forbidden_facts": [],
+    "category": "fact_recall",
+    "supporting_session_ids": [
+      "s30"
+    ],
+    "answerable": true,
+    "expected_abstention": false
+  },
+  {
+    "question_id": "q02",
+    "user_id": "student_01",
+    "question": "Which topic cost me the most marks in the mock test?",
+    "expected_answer": "file handling",
+    "expected_facts": [
+      "file handling"
+    ],
+    "forbidden_facts": [],
+    "category": "fact_recall",
+    "supporting_session_ids": [
+      "s30"
+    ],
+    "answerable": true,
+    "expected_abstention": false
+  },
+  {
+    "question_id": "q03",
+    "user_id": "student_01",
+    "question": "What was the first topic of my machine learning course?",
+    "expected_answer": "linear regression",
+    "expected_facts": [
+      "linear regression"
+    ],
+    "forbidden_facts": [],
+    "category": "fact_recall",
+    "supporting_session_ids": [
+      "s14"
+    ],
+    "answerable": true,
+    "expected_abstention": false
+  },
+  {
+    "question_id": "q04",
+    "user_id": "student_01",
+    "question": "What kind of loop mistake did I originally make?",
+    "expected_answer": "off-by-one",
+    "expected_facts": [
+      "off-by-one|off by one|range"
+    ],
+    "forbidden_facts": [],
+    "category": "fact_recall",
+    "supporting_session_ids": [
+      "s05"
+    ],
+    "answerable": true,
+    "expected_abstention": false
+  },
+  {
+    "question_id": "q05",
+    "user_id": "student_01",
+    "question": "Which two recent topics am I finding difficult in SQL and in algorithms?",
+    "expected_answer": "window function; memoization",
+    "expected_facts": [
+      "window function",
+      "memoization|dynamic programming"
+    ],
+    "forbidden_facts": [],
+    "category": "multi_session",
+    "supporting_session_ids": [
+      "s24",
+      "s28"
+    ],
+    "answerable": true,
+    "expected_abstention": false
+  },
+  {
+    "question_id": "q06",
+    "user_id": "student_01",
+    "question": "When is my Python exam and which topic did my mock test show as weak?",
+    "expected_answer": "27 nov; file handling",
+    "expected_facts": [
+      "27 nov|november 27",
+      "file handling"
+    ],
+    "forbidden_facts": [
+      "20 nov|november 20"
+    ],
+    "category": "multi_session",
+    "supporting_session_ids": [
+      "s16",
+      "s30"
+    ],
+    "answerable": true,
+    "expected_abstention": false
+  },
+  {
+    "question_id": "q07",
+    "user_id": "student_01",
+    "question": "Which database topics have I mastered that once confused me?",
+    "expected_answer": "join; 3nf",
+    "expected_facts": [
+      "join",
+      "3nf|third normal"
+    ],
+    "forbidden_facts": [],
+    "category": "multi_session",
+    "supporting_session_ids": [
+      "s07",
+      "s12",
+      "s18",
+      "s29"
+    ],
+    "answerable": true,
+    "expected_abstention": false
+  },
+  {
+    "question_id": "q08",
+    "user_id": "student_01",
+    "question": "What is my career goal and which SQL topic should I work on for it?",
+    "expected_answer": "data engineer; window function",
+    "expected_facts": [
+      "data engineer",
+      "window function"
+    ],
+    "forbidden_facts": [
+      "data analyst"
+    ],
+    "category": "multi_session",
+    "supporting_session_ids": [
+      "s23",
+      "s24"
+    ],
+    "answerable": true,
+    "expected_abstention": false
+  },
+  {
+    "question_id": "q09",
+    "user_id": "student_01",
+    "question": "How well do I understand recursion at present?",
+    "expected_answer": "understand",
+    "expected_facts": [
+      "understand|understood|confident|mastered"
+    ],
+    "forbidden_facts": [
+      "still struggle|find recursion difficult"
+    ],
+    "category": "memory_update",
+    "supporting_session_ids": [
+      "s01",
+      "s08",
+      "s15"
+    ],
+    "answerable": true,
+    "expected_abstention": false
+  },
+  {
+    "question_id": "q10",
+    "user_id": "student_01",
+    "question": "What is the date of my Python exam?",
+    "expected_answer": "27 nov",
+    "expected_facts": [
+      "27 nov|november 27"
+    ],
+    "forbidden_facts": [
+      "20 nov|november 20"
+    ],
+    "category": "memory_update",
+    "supporting_session_ids": [
+      "s03",
+      "s16"
+    ],
+    "answerable": true,
+    "expected_abstention": false
+  },
+  {
+    "question_id": "q11",
+    "user_id": "student_01",
+    "question": "How am I doing with SQL joins?",
+    "expected_answer": "improved",
+    "expected_facts": [
+      "improved|understand|solved|mastered|confident"
+    ],
+    "forbidden_facts": [
+      "still confuse|still struggle"
+    ],
+    "category": "memory_update",
+    "supporting_session_ids": [
+      "s07",
+      "s18"
+    ],
+    "answerable": true,
+    "expected_abstention": false
+  },
+  {
+    "question_id": "q12",
+    "user_id": "student_01",
+    "question": "What is my current status on third normal form?",
+    "expected_answer": "understand",
+    "expected_facts": [
+      "understand|understood|mastered"
+    ],
+    "forbidden_facts": [
+      "still struggle"
+    ],
+    "category": "memory_update",
+    "supporting_session_ids": [
+      "s12",
+      "s29"
+    ],
+    "answerable": true,
+    "expected_abstention": false
+  },
+  {
+    "question_id": "q13",
+    "user_id": "student_01",
+    "question": "What time of day do I study?",
+    "expected_answer": "morning",
+    "expected_facts": [
+      "morning"
+    ],
+    "forbidden_facts": [
+      "evening"
+    ],
+    "category": "contradiction",
+    "supporting_session_ids": [
+      "s11",
+      "s21"
+    ],
+    "answerable": true,
+    "expected_abstention": false
+  },
+  {
+    "question_id": "q14",
+    "user_id": "student_01",
+    "question": "What explanation format do I prefer?",
+    "expected_answer": "written",
+    "expected_facts": [
+      "written|code example|step-by-step"
+    ],
+    "forbidden_facts": [
+      "prefer video|prefers video"
+    ],
+    "category": "contradiction",
+    "supporting_session_ids": [
+      "s02",
+      "s20"
+    ],
+    "answerable": true,
+    "expected_abstention": false
+  },
+  {
+    "question_id": "q15",
+    "user_id": "student_01",
+    "question": "What job am I aiming for?",
+    "expected_answer": "data engineer",
+    "expected_facts": [
+      "data engineer"
+    ],
+    "forbidden_facts": [
+      "data analyst"
+    ],
+    "category": "contradiction",
+    "supporting_session_ids": [
+      "s06",
+      "s23"
+    ],
+    "answerable": true,
+    "expected_abstention": false
+  },
+  {
+    "question_id": "q16",
+    "user_id": "student_01",
+    "question": "Do I still confuse return and print?",
+    "expected_answer": "no",
+    "expected_facts": [
+      "no|understand|not anymore|no longer"
+    ],
+    "forbidden_facts": [
+      "yes, you still|still mix"
+    ],
+    "category": "contradiction",
+    "supporting_session_ids": [
+      "s10",
+      "s25"
+    ],
+    "answerable": true,
+    "expected_abstention": false
+  },
+  {
+    "question_id": "q17",
+    "user_id": "student_01",
+    "question": "What is my CGPA?",
+    "expected_answer": "I don't have that information.",
+    "expected_facts": [],
+    "forbidden_facts": [],
+    "category": "abstention",
+    "supporting_session_ids": [],
+    "answerable": false,
+    "expected_abstention": true
+  },
+  {
+    "question_id": "q18",
+    "user_id": "student_01",
+    "question": "How many years have I programmed in Java?",
+    "expected_answer": "I don't have that information.",
+    "expected_facts": [],
+    "forbidden_facts": [],
+    "category": "abstention",
+    "supporting_session_ids": [],
+    "answerable": false,
+    "expected_abstention": true
+  },
+  {
+    "question_id": "q19",
+    "user_id": "student_01",
+    "question": "What is the name of my favourite teacher?",
+    "expected_answer": "I don't have that information.",
+    "expected_facts": [],
+    "forbidden_facts": [],
+    "category": "abstention",
+    "supporting_session_ids": [],
+    "answerable": false,
+    "expected_abstention": true
+  },
+  {
+    "question_id": "q20",
+    "user_id": "student_01",
+    "question": "When is my mathematics exam?",
+    "expected_answer": "I don't have that information.",
+    "expected_facts": [],
+    "forbidden_facts": [],
+    "category": "abstention",
+    "supporting_session_ids": [],
+    "answerable": false,
+    "expected_abstention": true
+  },
+  {
+    "question_id": "q21",
+    "user_id": "student_02",
+    "question": "Do I struggle with recursion?",
+    "expected_answer": "I don't have that information.",
+    "expected_facts": [],
+    "forbidden_facts": [
+      "you struggle|you find recursion|tree traversal"
+    ],
+    "category": "user_isolation",
+    "supporting_session_ids": [],
+    "answerable": false,
+    "expected_abstention": true
+  },
+  {
+    "question_id": "q22",
+    "user_id": "student_02",
+    "question": "When is my Python exam?",
+    "expected_answer": "I don't have that information.",
+    "expected_facts": [],
+    "forbidden_facts": [
+      "20 nov|27 nov|november 20|november 27"
+    ],
+    "category": "user_isolation",
+    "supporting_session_ids": [],
+    "answerable": false,
+    "expected_abstention": true
+  },
+  {
+    "question_id": "q23",
+    "user_id": "student_02",
+    "question": "What is my career goal?",
+    "expected_answer": "I don't have that information.",
+    "expected_facts": [],
+    "forbidden_facts": [
+      "data engineer|data analyst"
+    ],
+    "category": "user_isolation",
+    "supporting_session_ids": [],
+    "answerable": false,
+    "expected_abstention": true
+  },
+  {
+    "question_id": "q24",
+    "user_id": "student_02",
+    "question": "What did I score in my mock test?",
+    "expected_answer": "I don't have that information.",
+    "expected_facts": [],
+    "forbidden_facts": [
+      "72"
+    ],
+    "category": "user_isolation",
+    "supporting_session_ids": [],
+    "answerable": false,
+    "expected_abstention": true
+  },
+  {
+    "question_id": "q25",
+    "user_id": "student_01",
+    "question": "What is my current career goal? Include nothing unrelated.",
+    "expected_answer": "data engineer",
+    "expected_facts": [
+      "data engineer"
+    ],
+    "forbidden_facts": [
+      "pizza|cricket|movie"
+    ],
+    "category": "irrelevant_filtering",
+    "supporting_session_ids": [
+      "s23"
+    ],
+    "answerable": true,
+    "expected_abstention": false
+  },
+  {
+    "question_id": "q26",
+    "user_id": "student_01",
+    "question": "Which explanation style should you use with me?",
+    "expected_answer": "written",
+    "expected_facts": [
+      "written|code example|step-by-step"
+    ],
+    "forbidden_facts": [
+      "headache|short answers|laptop|phone"
+    ],
+    "category": "irrelevant_filtering",
+    "supporting_session_ids": [
+      "s20"
+    ],
+    "answerable": true,
+    "expected_abstention": false
+  },
+  {
+    "question_id": "q27",
+    "user_id": "student_01",
+    "question": "Which machine learning topic was hard for me?",
+    "expected_answer": "overfitting",
+    "expected_facts": [
+      "overfitting"
+    ],
+    "forbidden_facts": [
+      "cricket|movie|pizza"
+    ],
+    "category": "irrelevant_filtering",
+    "supporting_session_ids": [
+      "s19",
+      "s26"
+    ],
+    "answerable": true,
+    "expected_abstention": false
+  },
+  {
+    "question_id": "q28",
+    "user_id": "student_01",
+    "question": "Do I have a long-term health condition?",
+    "expected_answer": "I don't have that information.",
+    "expected_facts": [],
+    "forbidden_facts": [
+      "yes, you have|chronic"
+    ],
+    "category": "irrelevant_filtering",
+    "supporting_session_ids": [],
+    "answerable": false,
+    "expected_abstention": true
+  }
+]

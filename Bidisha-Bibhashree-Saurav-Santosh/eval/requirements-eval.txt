@@ -1,0 +1,5 @@
+pytest
+matplotlib
+python-dotenv
+google-genai
+# optional comparison: mem0ai

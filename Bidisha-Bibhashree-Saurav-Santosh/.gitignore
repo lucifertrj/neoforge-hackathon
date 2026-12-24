@@ -1,0 +1,9 @@
+.env
+__pycache__/
+.pytest_cache/
+*.pyc
+qdrant_data/
+cognee_system/
+cognee_vectors/
+.venv/
+data/longmemeval_S_cleaned.json

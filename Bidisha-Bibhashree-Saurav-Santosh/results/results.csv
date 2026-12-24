@@ -1,0 +1,5 @@
+suite,approach,status,answered,estimated_prompt_tokens,answer_correctness,recall_accuracy,update_accuracy,abstention_accuracy,false_abstention_rate,isolation_accuracy,filtering_accuracy,precision,recall,f1,mean_input_tokens,mean_output_tokens,mean_latency_s
+synthetic,full_history,NOT RUN,0,1117.5357142857142,,,,,,,,,,,,,
+synthetic,vector_retrieval,NOT RUN,0,,,,,,,,,,,,,,
+synthetic,recall_memory,NOT RUN,0,,,,,,,,,,,,,,
+synthetic,mem0,NOT RUN,0,,,,,,,,,,,,,,

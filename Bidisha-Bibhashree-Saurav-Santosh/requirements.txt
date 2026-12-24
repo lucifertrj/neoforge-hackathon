@@ -1,0 +1,8 @@
+streamlit
+qdrant-client>=1.10
+sentence-transformers
+google-genai
+python-dotenv
+pandas
+numpy
+pytest
