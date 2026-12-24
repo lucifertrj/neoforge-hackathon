@@ -1,0 +1,24 @@
+{
+  "id": "n2",
+  "type": "new",
+  "question": "In the Generative Agents paper by Park et al. (2023), which three scores are combined to retrieve memories from the memory stream?",
+  "trace": [
+    {
+      "step": 1,
+      "tool": "search_index",
+      "args": {
+        "query": "Park et al. 2023 scores combined for retrieval"
+      },
+      "result_summary": "2609.30289 / 4.6 Human Evaluation; 2609.30289 / Method; 2609.30289 / Method; 2609.30289 / 3.4 Memory-Grounded Answer Generator; 2608.04746 / Results."
+    },
+    {
+      "step": "answer",
+      "text": "I could not find this information in the papers. The passages provided do not mention which three scores are combined to retrieve memories from the memory stream in Park et al.'s (2023) paper."
+    }
+  ],
+  "answer": "I could not find this information in the papers. The passages provided do not mention which three scores are combined to retrieve memories from the memory stream in Park et al.'s (2023) paper.",
+  "tool_calls": 1,
+  "llm_calls": 2,
+  "tokens": 3122,
+  "seconds": 5.3
+}

@@ -1,0 +1,24 @@
+{
+  "id": "c2",
+  "type": "compare",
+  "question": "How do the MEXTRA attack and the ADAM attack differ in how they extract private data from an agent's memory?",
+  "trace": [
+    {
+      "step": 1,
+      "tool": "search_index",
+      "args": {
+        "query": "MEXTRA attack ADAM attack difference extraction private data agent's memory"
+      },
+      "result_summary": "2604.09747 / 1. Introduction; 2604.09747 / 1. Introduction; 2604.09747 / 2.2. Threat Model; 2604.09747 / 6. Related Work; 2604.09747 / 7. Conclusion"
+    },
+    {
+      "step": "answer",
+      "text": "The MEXTRA attack and ADAM attack differ primarily in their approach to query generation and the efficiency of data extraction. MEXTRA uses crafted prompts to extract private records from an agent's memory (2604.09747, Introduction). In contrast, ADAM employs an adaptive querying strategy that estimates the underlying data distribution of the victim agent’s memory and incorporates this with active learning for query generation (2604.09747, Introduction). This allows ADAM to prioritize queries more likely to extract private information, making it more efficient than MEXTRA in terms of data extraction performance (2604.09747, Introduction)."
+    }
+  ],
+  "answer": "The MEXTRA attack and ADAM attack differ primarily in their approach to query generation and the efficiency of data extraction. MEXTRA uses crafted prompts to extract private records from an agent's memory (2604.09747, Introduction). In contrast, ADAM employs an adaptive querying strategy that estimates the underlying data distribution of the victim agent’s memory and incorporates this with active learning for query generation (2604.09747, Introduction). This allows ADAM to prioritize queries more likely to extract private information, making it more efficient than MEXTRA in terms of data extraction performance (2604.09747, Introduction).",
+  "tool_calls": 1,
+  "llm_calls": 2,
+  "tokens": 2438,
+  "seconds": 11.0
+}

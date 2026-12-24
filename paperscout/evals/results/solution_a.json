@@ -1,0 +1,479 @@
+[
+  {
+    "approach": "solution_a_corrective",
+    "question": "What are the layers of H-MEM's hierarchical memory?",
+    "answer": "The layers of H-MEM's hierarchical memory are Domain Layer, Category Layer, Memory Trace Layer, and Episode Layer [2]. These layers correspond to increasing levels of semantic abstraction and generalization, similar to a document structured into section, subsection, subsubsection, and content [1][2].",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2507.22925",
+        "title": "Hierarchical Memory for High-Efficiency Long-Term Reasoning in LLM Agents",
+        "section": "1 Introduction",
+        "url": "https://arxiv.org/abs/2507.22925"
+      },
+      {
+        "n": 2,
+        "paper_id": "2507.22925",
+        "title": "Hierarchical Memory for High-Efficiency Long-Term Reasoning in LLM Agents",
+        "section": "3.1 Memory Storage",
+        "url": "https://arxiv.org/abs/2507.22925"
+      }
+    ],
+    "steps": [
+      {
+        "step": "retrieve+grade",
+        "query": "What are the layers of H-MEM's hierarchical memory?",
+        "retrieved": 8,
+        "relevant": 2
+      }
+    ],
+    "llm_calls": 2,
+    "tokens": 2410,
+    "seconds": 12.2,
+    "id": "s1",
+    "type": "single",
+    "paper_hit": true,
+    "says_not_found": false
+  },
+  {
+    "approach": "solution_a_corrective",
+    "question": "How many memory methods does EvoMemBench compare, and along which two axes is the benchmark organised?",
+    "answer": "EvoMemBench compares multiple memory methods [1]. The benchmark is organized along two axes: in-episode vs. cross-episode evolution and knowledge vs. execution demands [1].",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2605.18421",
+        "title": "EvoMemBench: Benchmarking Agent Memory from a Self-Evolving Perspective",
+        "section": "Evaluation",
+        "url": "https://arxiv.org/abs/2605.18421"
+      }
+    ],
+    "steps": [
+      {
+        "step": "retrieve+grade",
+        "query": "How many memory methods does EvoMemBench compare, and along which two axes is the benchmark organised?",
+        "retrieved": 8,
+        "relevant": 2
+      }
+    ],
+    "llm_calls": 2,
+    "tokens": 2483,
+    "seconds": 4.2,
+    "id": "s2",
+    "type": "single",
+    "paper_hit": true,
+    "says_not_found": false
+  },
+  {
+    "approach": "solution_a_corrective",
+    "question": "According to the memory poisoning paper, what injection and attack success rates did MINJA reach under idealized conditions?",
+    "answer": "According to the paper [1], MINJA achieved over 95% Injection Success Rate (ISR) and 70% Attack Success Rate (ASR) under idealized conditions [2].",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2601.05504",
+        "title": "Memory Poisoning Attack and Defense on Memory Based LLM-Agents",
+        "section": "Abstract",
+        "url": "https://arxiv.org/abs/2601.05504"
+      },
+      {
+        "n": 2,
+        "paper_id": "2601.05504",
+        "title": "Memory Poisoning Attack and Defense on Memory Based LLM-Agents",
+        "section": "4 Research Questions and Hypotheses",
+        "url": "https://arxiv.org/abs/2601.05504"
+      }
+    ],
+    "steps": [
+      {
+        "step": "retrieve+grade",
+        "query": "According to the memory poisoning paper, what injection and attack success rates did MINJA reach under idealized conditions?",
+        "retrieved": 8,
+        "relevant": 2
+      }
+    ],
+    "llm_calls": 2,
+    "tokens": 2173,
+    "seconds": 4.0,
+    "id": "s3",
+    "type": "single",
+    "paper_hit": true,
+    "says_not_found": false
+  },
+  {
+    "approach": "solution_a_corrective",
+    "question": "What score did the best method reach on PM-Bench, and what kind of memory does PM-Bench test?",
+    "answer": "The best method on PM-Bench reached a macro Set-F1 score of 65.1% [1]. PM-Bench tests prospective memory, evaluating whether an agent can remember to perform tasks at the correct time or in response to certain events without explicit reminders [2].",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2607.12385",
+        "title": "PM-Bench: Evaluating Prospective Memory in LLM Agents",
+        "section": "4.2 No Universal Best Scaffold Across Models and Metrics",
+        "url": "https://arxiv.org/abs/2607.12385"
+      },
+      {
+        "n": 2,
+        "paper_id": "2607.12385",
+        "title": "PM-Bench: Evaluating Prospective Memory in LLM Agents",
+        "section": "Evaluation Protocol and Metrics",
+        "url": "https://arxiv.org/abs/2607.12385"
+      }
+    ],
+    "steps": [
+      {
+        "step": "retrieve+grade",
+        "query": "What score did the best method reach on PM-Bench, and what kind of memory does PM-Bench test?",
+        "retrieved": 8,
+        "relevant": 2
+      }
+    ],
+    "llm_calls": 2,
+    "tokens": 3594,
+    "seconds": 6.3,
+    "id": "s4",
+    "type": "single",
+    "paper_hit": true,
+    "says_not_found": false
+  },
+  {
+    "approach": "solution_a_corrective",
+    "question": "How do EvoMemBench and Evo-Memory differ in the way they evaluate agent memory?",
+    "answer": "EvoMemBench and Evo-Memory differ in their evaluation scope [2]. While Evo-Memory focuses on evaluating memory across episodes, particularly for knowledge evolution [3], EvoMemBench provides a more comprehensive testbed by covering four settings: in-episode knowledge evolution, in-episode execution evolution, cross-episode knowledge evolution, and cross-episode execution evolution [2][1]. This broader coverage allows EvoMemBench to assess memory systems across various demands and contexts.",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2605.18421",
+        "title": "EvoMemBench: Benchmarking Agent Memory from a Self-Evolving Perspective",
+        "section": "6 Conclusion and Future Works",
+        "url": "https://arxiv.org/abs/2605.18421"
+      },
+      {
+        "n": 2,
+        "paper_id": "2605.18421",
+        "title": "EvoMemBench: Benchmarking Agent Memory from a Self-Evolving Perspective",
+        "section": "Evaluation",
+        "url": "https://arxiv.org/abs/2605.18421"
+      },
+      {
+        "n": 3,
+        "paper_id": "2605.18421",
+        "title": "EvoMemBench: Benchmarking Agent Memory from a Self-Evolving Perspective",
+        "section": "C ROSS E P -E MB",
+        "url": "https://arxiv.org/abs/2605.18421"
+      }
+    ],
+    "steps": [
+      {
+        "step": "retrieve+grade",
+        "query": "How do EvoMemBench and Evo-Memory differ in the way they evaluate agent memory?",
+        "retrieved": 8,
+        "relevant": 3
+      }
+    ],
+    "llm_calls": 2,
+    "tokens": 2174,
+    "seconds": 7.2,
+    "id": "c1",
+    "type": "compare",
+    "paper_hit": true,
+    "says_not_found": false
+  },
+  {
+    "approach": "solution_a_corrective",
+    "question": "How do the MEXTRA attack and the ADAM attack differ in how they extract private data from an agent's memory?",
+    "answer": "The MEXTRA attack relies on static, manually crafted prompts [1], whereas ADAM uses adaptive querying to generate queries based on retrieved records from previous interactions [2]. This adaptiveness allows ADAM to better estimate the underlying data distribution of the victim agent\u2019s memory and thus improve privacy extraction performance.",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2604.09747",
+        "title": "ADAM: A Systematic Data Extraction Attack on Agent Memory via Adaptive Querying",
+        "section": "1. Introduction",
+        "url": "https://arxiv.org/abs/2604.09747"
+      },
+      {
+        "n": 2,
+        "paper_id": "2604.09747",
+        "title": "ADAM: A Systematic Data Extraction Attack on Agent Memory via Adaptive Querying",
+        "section": "3. Design of Our Attack",
+        "url": "https://arxiv.org/abs/2604.09747"
+      }
+    ],
+    "steps": [
+      {
+        "step": "retrieve+grade",
+        "query": "How do the MEXTRA attack and the ADAM attack differ in how they extract private data from an agent's memory?",
+        "retrieved": 8,
+        "relevant": 2
+      }
+    ],
+    "llm_calls": 2,
+    "tokens": 2414,
+    "seconds": 4.9,
+    "id": "c2",
+    "type": "compare",
+    "paper_hit": true,
+    "says_not_found": false
+  },
+  {
+    "approach": "solution_a_corrective",
+    "question": "H-MEM and the Hierarchical Collaborative Memory paper both use a hierarchy. How do their hierarchies differ in what they organise and why?",
+    "answer": "H-MEM organizes memory into four levels based on semantic abstraction, from section to content [1]. This structure helps in efficient retrieval by leveraging upper-level semantic information [2]. In contrast, HiCoMER's framework is more complex, involving both hierarchical and temporal organization. It distinguishes between team and individual memories, with the former capturing shared decisions and coordination states, and the latter recording local observations and progress [3]. Thus, while H-MEM focuses on semantic levels for efficient retrieval, HiCoMER organizes memory hierarchically across different types of information sources to address validity-aware retrieval needs.",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2507.22925",
+        "title": "Hierarchical Memory for High-Efficiency Long-Term Reasoning in LLM Agents",
+        "section": "1 Introduction",
+        "url": "https://arxiv.org/abs/2507.22925"
+      },
+      {
+        "n": 2,
+        "paper_id": "2507.22925",
+        "title": "Hierarchical Memory for High-Efficiency Long-Term Reasoning in LLM Agents",
+        "section": "3.2 Memory Retrieval",
+        "url": "https://arxiv.org/abs/2507.22925"
+      },
+      {
+        "n": 3,
+        "paper_id": "2609.30289",
+        "title": "Not All Memories Are Equal: Hierarchical Collaborative Memory for Validity-Aware Retrieval in LLM Agents",
+        "section": "3.1 Framework Overview",
+        "url": "https://arxiv.org/abs/2609.30289"
+      }
+    ],
+    "steps": [
+      {
+        "step": "retrieve+grade",
+        "query": "H-MEM and the Hierarchical Collaborative Memory paper both use a hierarchy. How do their hierarchies differ in what they organise and why?",
+        "retrieved": 8,
+        "relevant": 3
+      }
+    ],
+    "llm_calls": 2,
+    "tokens": 3492,
+    "seconds": 9.2,
+    "id": "c3",
+    "type": "compare",
+    "paper_hit": true,
+    "says_not_found": false
+  },
+  {
+    "approach": "solution_a_corrective",
+    "question": "How do PM-Bench and H2HMem differ in what memory ability they evaluate?",
+    "answer": "The indexed papers don't answer this. Papers on arXiv that may: PM-Bench: Evaluating Prospective Memory in LLM Agents (2607.12385); H2HMem: A Multimodal Memory Benchmark for Agents in Human-Human Interactions (2606.09461); Making Prospective Memory SLM-Shaped: Typed Intention Stores for Small-Model Agents (2609.01272); When Should Agents Check External State? Budgeting Observations for Stored Intentions (2609.37125); How Strongly Should Task State Influence an LLM Agent? (2609.25686)",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2607.12385",
+        "title": "PM-Bench: Evaluating Prospective Memory in LLM Agents",
+        "section": "abstract (not indexed)",
+        "url": "https://arxiv.org/abs/2607.12385"
+      },
+      {
+        "n": 2,
+        "paper_id": "2606.09461",
+        "title": "H2HMem: A Multimodal Memory Benchmark for Agents in Human-Human Interactions",
+        "section": "abstract (not indexed)",
+        "url": "https://arxiv.org/abs/2606.09461"
+      },
+      {
+        "n": 3,
+        "paper_id": "2609.01272",
+        "title": "Making Prospective Memory SLM-Shaped: Typed Intention Stores for Small-Model Agents",
+        "section": "abstract (not indexed)",
+        "url": "https://arxiv.org/abs/2609.01272"
+      },
+      {
+        "n": 4,
+        "paper_id": "2609.37125",
+        "title": "When Should Agents Check External State? Budgeting Observations for Stored Intentions",
+        "section": "abstract (not indexed)",
+        "url": "https://arxiv.org/abs/2609.37125"
+      },
+      {
+        "n": 5,
+        "paper_id": "2609.25686",
+        "title": "How Strongly Should Task State Influence an LLM Agent?",
+        "section": "abstract (not indexed)",
+        "url": "https://arxiv.org/abs/2609.25686"
+      }
+    ],
+    "steps": [
+      {
+        "step": "retrieve+grade",
+        "query": "How do PM-Bench and H2HMem differ in what memory ability they evaluate?",
+        "retrieved": 8,
+        "relevant": 2
+      },
+      {
+        "step": "search_arxiv",
+        "results": 5
+      }
+    ],
+    "llm_calls": 2,
+    "tokens": 3250,
+    "seconds": 7.4,
+    "id": "c4",
+    "type": "compare",
+    "paper_hit": true,
+    "says_not_found": true
+  },
+  {
+    "approach": "solution_a_corrective",
+    "question": "In the original MemGPT paper, how does virtual context management move information between the context window and external storage?",
+    "answer": "The indexed papers don't answer this. Papers on arXiv that may: MemGPT: Towards LLMs as Operating Systems (2310.08560)",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2310.08560",
+        "title": "MemGPT: Towards LLMs as Operating Systems",
+        "section": "abstract (not indexed)",
+        "url": "https://arxiv.org/abs/2310.08560"
+      }
+    ],
+    "steps": [
+      {
+        "step": "retrieve+grade",
+        "query": "In the original MemGPT paper, how does virtual context management move information between the context window and external storage?",
+        "retrieved": 8,
+        "relevant": 2
+      },
+      {
+        "step": "search_arxiv",
+        "results": 1
+      }
+    ],
+    "llm_calls": 2,
+    "tokens": 2605,
+    "seconds": 3.6,
+    "id": "n1",
+    "type": "new",
+    "paper_hit": true,
+    "says_not_found": true
+  },
+  {
+    "approach": "solution_a_corrective",
+    "question": "In the Generative Agents paper by Park et al. (2023), which three scores are combined to retrieve memories from the memory stream?",
+    "answer": "The indexed papers don't answer this. Papers on arXiv that may: Affordable Generative Agents (2402.02053); Epidemic Modeling with Generative Agents (2307.04986); On Generative Agents in Recommendation (2310.10108); Generative Agents Navigating Digital Libraries (2602.22529); Humanoid Agents: Platform for Simulating Human-like Generative Agents (2310.05418)",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2402.02053",
+        "title": "Affordable Generative Agents",
+        "section": "abstract (not indexed)",
+        "url": "https://arxiv.org/abs/2402.02053"
+      },
+      {
+        "n": 2,
+        "paper_id": "2307.04986",
+        "title": "Epidemic Modeling with Generative Agents",
+        "section": "abstract (not indexed)",
+        "url": "https://arxiv.org/abs/2307.04986"
+      },
+      {
+        "n": 3,
+        "paper_id": "2310.10108",
+        "title": "On Generative Agents in Recommendation",
+        "section": "abstract (not indexed)",
+        "url": "https://arxiv.org/abs/2310.10108"
+      },
+      {
+        "n": 4,
+        "paper_id": "2602.22529",
+        "title": "Generative Agents Navigating Digital Libraries",
+        "section": "abstract (not indexed)",
+        "url": "https://arxiv.org/abs/2602.22529"
+      },
+      {
+        "n": 5,
+        "paper_id": "2310.05418",
+        "title": "Humanoid Agents: Platform for Simulating Human-like Generative Agents",
+        "section": "abstract (not indexed)",
+        "url": "https://arxiv.org/abs/2310.05418"
+      }
+    ],
+    "steps": [
+      {
+        "step": "retrieve+grade",
+        "query": "In the Generative Agents paper by Park et al. (2023), which three scores are combined to retrieve memories from the memory stream?",
+        "retrieved": 8,
+        "relevant": 2
+      },
+      {
+        "step": "search_arxiv",
+        "results": 5
+      }
+    ],
+    "llm_calls": 2,
+    "tokens": 3377,
+    "seconds": 4.3,
+    "id": "n2",
+    "type": "new",
+    "paper_hit": false,
+    "says_not_found": true
+  },
+  {
+    "approach": "solution_a_corrective",
+    "question": "Which five core memory abilities does the LongMemEval benchmark test?",
+    "answer": "LongMemEval evaluates information extraction, multi-session reasoning, temporal reasoning, knowledge updates, and abstention in long-term chat-assistant histories [2].",
+    "references": [
+      {
+        "n": 2,
+        "paper_id": "2610.35089",
+        "title": "Learning to Remember: Advances in Memory Mechanisms for Large Language Models",
+        "section": "7.1 Plain-Text Benchmarks",
+        "url": "https://arxiv.org/abs/2610.35089"
+      }
+    ],
+    "steps": [
+      {
+        "step": "retrieve+grade",
+        "query": "Which five core memory abilities does the LongMemEval benchmark test?",
+        "retrieved": 8,
+        "relevant": 1
+      },
+      {
+        "step": "rewrite+retrieve+grade",
+        "query": "What are the five key memory capabilities assessed by the LongMemEval benchmark?",
+        "relevant": 3
+      }
+    ],
+    "llm_calls": 4,
+    "tokens": 5248,
+    "seconds": 6.9,
+    "id": "n3",
+    "type": "new",
+    "paper_hit": false,
+    "says_not_found": false
+  },
+  {
+    "approach": "solution_a_corrective",
+    "question": "In the A-MEM paper, how are new memory notes linked to existing ones, and what idea is the design based on?",
+    "answer": "A-MEM (Xu et al., 2025b) organizes memory as a network of interconnected notes, employing dedicated agents to manage note creation, linking, and retrieval [1]. This design is based on the idea of treating memory as an agentic system that can dynamically evolve through reflection and integration of new information [1].",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2602.14038",
+        "title": "Choosing How to Remember: Adaptive Memory Structures for LLM Agents",
+        "section": "A.2. Baselines",
+        "url": "https://arxiv.org/abs/2602.14038"
+      }
+    ],
+    "steps": [
+      {
+        "step": "retrieve+grade",
+        "query": "In the A-MEM paper, how are new memory notes linked to existing ones, and what idea is the design based on?",
+        "retrieved": 8,
+        "relevant": 3
+      }
+    ],
+    "llm_calls": 2,
+    "tokens": 3040,
+    "seconds": 6.7,
+    "id": "n4",
+    "type": "new",
+    "paper_hit": false,
+    "says_not_found": false
+  }
+]

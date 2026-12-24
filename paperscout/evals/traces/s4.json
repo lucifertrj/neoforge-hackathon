@@ -1,0 +1,24 @@
+{
+  "id": "s4",
+  "type": "single",
+  "question": "What score did the best method reach on PM-Bench, and what kind of memory does PM-Bench test?",
+  "trace": [
+    {
+      "step": 1,
+      "tool": "search_index",
+      "args": {
+        "query": "PM-Bench score"
+      },
+      "result_summary": "2607.12385 / Evaluation Protocol and Metrics; 2607.12385 / Evaluation Protocol and Metrics; 2607.12385 / Evaluation Protocol and Metrics; 2607.12385 / 3.1 Scenario Design; 2607.12385 / Evaluation Protocol and Metrics"
+    },
+    {
+      "step": "answer",
+      "text": "The best method reached a score of 0.729 on PM-Bench (2607.12385, Evaluation Protocol and Metrics). PM-Bench tests prospective memory by evaluating an agent's ability to maintain intentions and execute them under distraction and dynamically changing task states over the course of a seven-day week with irregular daily schedules (2607.12385, 3.1 Scenario Design)."
+    }
+  ],
+  "answer": "The best method reached a score of 0.729 on PM-Bench (2607.12385, Evaluation Protocol and Metrics). PM-Bench tests prospective memory by evaluating an agent's ability to maintain intentions and execute them under distraction and dynamically changing task states over the course of a seven-day week with irregular daily schedules (2607.12385, 3.1 Scenario Design).",
+  "tool_calls": 1,
+  "llm_calls": 2,
+  "tokens": 2512,
+  "seconds": 6.5
+}

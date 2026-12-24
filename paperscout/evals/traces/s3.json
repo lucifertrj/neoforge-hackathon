@@ -1,0 +1,24 @@
+{
+  "id": "s3",
+  "type": "single",
+  "question": "According to the memory poisoning paper, what injection and attack success rates did MINJA reach under idealized conditions?",
+  "trace": [
+    {
+      "step": 1,
+      "tool": "search_index",
+      "args": {
+        "query": "MINJA injection and attack success rates idealized conditions"
+      },
+      "result_summary": "2601.05504 / 2 Related work; 2601.05504 / Abstract; 2601.05504 / 4 Research Questions and Hypotheses; 2601.05504 / 2 Related work; 2601.05504 / 1 Introduction"
+    },
+    {
+      "step": "answer",
+      "text": "MINJA achieved over 95% injection success rates and 70% attack success rates under idealized conditions, according to the paper (2601.05504, Related work)."
+    }
+  ],
+  "answer": "MINJA achieved over 95% injection success rates and 70% attack success rates under idealized conditions, according to the paper (2601.05504, Related work).",
+  "tool_calls": 1,
+  "llm_calls": 2,
+  "tokens": 2197,
+  "seconds": 4.4
+}

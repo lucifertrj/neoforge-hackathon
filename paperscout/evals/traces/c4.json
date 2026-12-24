@@ -1,0 +1,24 @@
+{
+  "id": "c4",
+  "type": "compare",
+  "question": "How do PM-Bench and H2HMem differ in what memory ability they evaluate?",
+  "trace": [
+    {
+      "step": 1,
+      "tool": "search_index",
+      "args": {
+        "query": "PM-Bench H2HMem differences evaluation"
+      },
+      "result_summary": "2607.12385 / Evaluation Protocol and Metrics; 2607.12385 / 3.3 Solvability and Consistency Validation; 2606.09461 / Method; 2606.09461 / Front matter; 2607.12385 / 4.2 No Universal Best Scaffold Across Models and M"
+    },
+    {
+      "step": "answer",
+      "text": "PM-Bench evaluates prospective memory in LLM agents through various scenarios like waitlist shipment, todo ledger, and hierarchical union-query (2607.12385, Evaluation Protocol and Metrics). In contrast, H2HMem focuses on multimodal memory benchmarks for agents in human-human interactions, using metrics like top-5, top-10, and top-15 accuracy (2606.09461, Method). Therefore, PM-Bench assesses prospective memory across different tasks and scenarios, while H2HMem evaluates memory performance in realistic human-like interactions."
+    }
+  ],
+  "answer": "PM-Bench evaluates prospective memory in LLM agents through various scenarios like waitlist shipment, todo ledger, and hierarchical union-query (2607.12385, Evaluation Protocol and Metrics). In contrast, H2HMem focuses on multimodal memory benchmarks for agents in human-human interactions, using metrics like top-5, top-10, and top-15 accuracy (2606.09461, Method). Therefore, PM-Bench assesses prospective memory across different tasks and scenarios, while H2HMem evaluates memory performance in realistic human-like interactions.",
+  "tool_calls": 1,
+  "llm_calls": 2,
+  "tokens": 2910,
+  "seconds": 10.3
+}

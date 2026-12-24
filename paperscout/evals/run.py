@@ -1,0 +1,74 @@
+"""Run every question through each approach and save the answers, references, tokens and seconds.
+
+    python evals/run.py                       # all approaches
+    python evals/run.py baseline solution_a   # some of them
+
+Answer correctness is scored by hand afterwards (evals/scores.csv), as the case study asks.
+Here we only measure what code can check honestly:
+  paper hit  = did the approach cite at least one of the papers the question is about?
+  refusal ok = for questions the index cannot answer, did it say so (or point to a new paper)?
+"""
+from __future__ import annotations
+
+import json
+import statistics
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from paperscout import baseline, solution_a_corrective, solution_b_agent  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+APPROACHES = {"baseline": baseline.run, "solution_a": solution_a_corrective.run, "solution_b": solution_b_agent.run}
+REFUSALS = ("don't answer this", "could not find", "not in the index", "not indexed", "only read its abstract")
+
+
+def main() -> None:
+    picked = sys.argv[1:] or list(APPROACHES)
+    questions = [json.loads(l) for l in (HERE / "questions.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    (HERE / "results").mkdir(exist_ok=True)
+    rows = []
+    for name in picked:
+        results = []
+        for q in questions:
+            try:
+                r = APPROACHES[name](q["question"])
+            except Exception as e:
+                r = {"answer": f"ERROR: {e}", "references": [], "tokens": 0, "seconds": 0, "llm_calls": 0}
+            cited = {ref["paper_id"] for ref in r["references"]}
+            r["id"], r["type"] = q["id"], q["type"]
+            r["paper_hit"] = bool(cited & set(q["expected_papers"])) if q["expected_papers"] else None
+            r["says_not_found"] = any(s in r["answer"].lower() for s in REFUSALS)
+            results.append(r)
+            print(f"{name:11} {q['id']:4} {q['type']:8} hit={r['paper_hit']!s:5} {r['tokens']:6} tok {r['seconds']:6}s")
+        (HERE / "results" / f"{name}.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+    summarize()
+
+
+def summarize() -> None:
+    """Build results/summary.md from every results file, not only the ones just run."""
+    rows = []
+    for name in APPROACHES:
+        f = HERE / "results" / f"{name}.json"
+        if not f.exists():
+            continue
+        results = json.loads(f.read_text(encoding="utf-8"))
+        for t in ("single", "compare", "new", "all"):
+            sub = [r for r in results if t == "all" or r["type"] == t]
+            hits = [r["paper_hit"] for r in sub if r["paper_hit"] is not None]
+            rows.append({"approach": name, "type": t, "n": len(sub),
+                         "paper_hit": f"{sum(hits)}/{len(hits)}" if hits else "-",
+                         "says_not_found": sum(r["says_not_found"] for r in sub),
+                         "avg_tokens": round(statistics.mean(r["tokens"] for r in sub)),
+                         "avg_seconds": round(statistics.mean(r["seconds"] for r in sub), 1)})
+    lines = ["| approach | questions | n | paper hit | says not found | avg tokens | avg seconds |",
+             "|---|---|---|---|---|---|---|"]
+    lines += [f"| {r['approach']} | {r['type']} | {r['n']} | {r['paper_hit']} | {r['says_not_found']} | "
+              f"{r['avg_tokens']} | {r['avg_seconds']} |" for r in rows]
+    (HERE / "results" / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()

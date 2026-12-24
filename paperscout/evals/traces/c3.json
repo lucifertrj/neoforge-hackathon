@@ -1,0 +1,24 @@
+{
+  "id": "c3",
+  "type": "compare",
+  "question": "H-MEM and the Hierarchical Collaborative Memory paper both use a hierarchy. How do their hierarchies differ in what they organise and why?",
+  "trace": [
+    {
+      "step": 1,
+      "tool": "search_index",
+      "args": {
+        "query": "H-MEM hierarchical collaborative memory"
+      },
+      "result_summary": "2609.30289 / Front matter; 2609.30289 / 5 Conclusion; 2507.22925 / 3.2 Memory Retrieval; 2507.22925 / 1 Introduction; 2507.22925 / 5 Conclusion and Future Work"
+    },
+    {
+      "step": "answer",
+      "text": "The Hierarchical Collaborative Memory (HiCoMER) framework organizes information at both team-level and individual-level, maintaining consistency through a trainable hierarchical conflict updater (2609.30289, Conclusion). In contrast, the H-MEM architecture organizes memory into four levels based on semantic abstraction: section, subsection, subsubsection, and content (2507.22925, Introduction). This hierarchical structure allows for efficient retrieval by leveraging upper-level semantic information to screen relevant memories before diving deeper into lower-level details.\n\nH-MEM's hierarchy is designed to enhance the organization and structure of memory retrieval, making it more efficient compared to flat storage methods (2507.22925, Introduction). HiCoMER, on the other hand, focuses on managing validity-aware retrieval for long-horizon tasks by distinguishing between valid and outdated memories at different levels of abstraction (2609.30289, Conclusion)."
+    }
+  ],
+  "answer": "The Hierarchical Collaborative Memory (HiCoMER) framework organizes information at both team-level and individual-level, maintaining consistency through a trainable hierarchical conflict updater (2609.30289, Conclusion). In contrast, the H-MEM architecture organizes memory into four levels based on semantic abstraction: section, subsection, subsubsection, and content (2507.22925, Introduction). This hierarchical structure allows for efficient retrieval by leveraging upper-level semantic information to screen relevant memories before diving deeper into lower-level details.\n\nH-MEM's hierarchy is designed to enhance the organization and structure of memory retrieval, making it more efficient compared to flat storage methods (2507.22925, Introduction). HiCoMER, on the other hand, focuses on managing validity-aware retrieval for long-horizon tasks by distinguishing between valid and outdated memories at different levels of abstraction (2609.30289, Conclusion).",
+  "tool_calls": 1,
+  "llm_calls": 2,
+  "tokens": 2401,
+  "seconds": 12.1
+}

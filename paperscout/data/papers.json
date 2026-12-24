@@ -1,0 +1,425 @@
+[
+  {
+    "paper_id": "2507.22925",
+    "title": "Hierarchical Memory for High-Efficiency Long-Term Reasoning in LLM Agents",
+    "authors": [
+      "Haoran Sun",
+      "Shaoning Zeng"
+    ],
+    "published": "2025-07-23",
+    "summary": "Long-term memory is one of the key factors influencing the reasoning capabilities of Large Language Model Agents (LLM Agents). Incorporating a memory mechanism that effectively integrates past interactions can significantly enhance decision-making and contextual coherence of LLM Agents. While recent works have made progress in memory storage and retrieval, such as encoding memory into dense vectors for similarity-based search or organizing knowledge in the form of graph, these approaches often fall short in structured memory organization and efficient retrieval. To address these limitations, we propose a Hierarchical Memory (H-MEM) architecture for LLM Agents that organizes and updates memory in a multi-level fashion based on the degree of semantic abstraction. Each memory vector is embedded with a positional index encoding pointing to its semantically related sub-memories in the next layer. During the reasoning phase, an index-based routing mechanism enables efficient, layer-by-layer retrieval without performing exhaustive similarity computations. We evaluate our method on five task settings from the LoCoMo dataset. Experimental results show that our approach consistently outperforms five baseline methods, demonstrating its effectiveness in long-term dialogue scenarios.",
+    "url": "https://arxiv.org/abs/2507.22925",
+    "pdf_url": "https://arxiv.org/pdf/2507.22925"
+  },
+  {
+    "paper_id": "2605.06716",
+    "title": "From Storage to Experience: A Survey on the Evolution of LLM Agent Memory Mechanisms",
+    "authors": [
+      "Jinghao Luo",
+      "Yuchen Tian",
+      "Chuxue Cao",
+      "Ziyang Luo",
+      "Hongzhan Lin",
+      "Kaixin Li",
+      "Chuyi Kong",
+      "Ruichao Yang",
+      "Jing Ma"
+    ],
+    "published": "2026-05-07",
+    "summary": "Large Language Model (LLM)-based agents have fundamentally reshaped artificial intelligence by integrating external tools and planning capabilities. While memory mechanisms have emerged as the architectural cornerstone of these systems, current research remains fragmented, oscillating between operating system engineering and cognitive science. This theoretical divide prevents a unified view of technological synthesis and a coherent evolutionary perspective. To bridge this gap, this survey proposes a novel evolutionary framework for LLM agent memory mechanisms, formalizing the development process into three stages: Storage (trajectory preservation), Reflection (trajectory refinement), and Experience (trajectory abstraction). We first formally define these three stages before analyzing the three core drivers of this evolution: the necessity for long-range consistency, the challenges in dynamic environments, and the ultimate goal of continual learning. Furthermore, we specifically explore two transformative mechanisms in the frontier Experience stage: proactive exploration and cross-trajectory abstraction. By synthesizing these disparate views, this work offers robust design principles and a clear roadmap for the development of next-generation LLM agents.",
+    "url": "https://arxiv.org/abs/2605.06716",
+    "pdf_url": "https://arxiv.org/pdf/2605.06716"
+  },
+  {
+    "paper_id": "2505.16067",
+    "title": "How Memory Management Impacts LLM Agents: An Empirical Study of Experience-Following Behavior",
+    "authors": [
+      "Zidi Xiong",
+      "Yuping Lin",
+      "Wenya Xie",
+      "Pengfei He",
+      "Zirui Liu",
+      "Jiliang Tang",
+      "Himabindu Lakkaraju",
+      "Zhen Xiang"
+    ],
+    "published": "2025-05-21",
+    "summary": "Memory is a critical component in large language model (LLM)-based agents, enabling them to store and retrieve past executions to improve task performance over time. In this paper, we conduct an empirical study on how memory management choices impact the LLM agents' behavior, especially their long-term performance. Specifically, we focus on two fundamental memory management operations that are widely used by many agent frameworks-memory addition and deletion-to systematically study their impact on the agent behavior. Through our quantitative analysis, we find that LLM agents display an experience-following property: high similarity between a task input and the input in a retrieved memory record often results in highly similar agent outputs. Our analysis further reveals two significant challenges associated with this property: error propagation, where inaccuracies in past experiences compound and degrade future performance, and misaligned experience replay, where some seemingly correct executions can provide limited or even misleading value as experiences. Through controlled experiments, we demonstrate the importance of regulating experience quality within the memory bank and show that future task evaluations can serve as free quality labels for stored memory. Our findings offer insights into the behavioral dynamics of LLM agent memory systems and provide practical guidance for designing memory components that support robust, long-term agent performance.",
+    "url": "https://arxiv.org/abs/2505.16067",
+    "pdf_url": "https://arxiv.org/pdf/2505.16067"
+  },
+  {
+    "paper_id": "2511.07800",
+    "title": "From Experience to Strategy: Empowering LLM Agents with Trainable Graph Memory",
+    "authors": [
+      "Siyu Xia",
+      "Zekun Xu",
+      "Jiajun Chai",
+      "Wentian Fan",
+      "Yan Song",
+      "Xiaohan Wang",
+      "Guojun Yin",
+      "Wei Lin",
+      "Haifeng Zhang",
+      "Jun Wang"
+    ],
+    "published": "2025-11-11",
+    "summary": "Large Language Models (LLMs) based agents have demonstrated remarkable potential in autonomous task-solving across complex, open-ended environments. A promising approach for improving the reasoning capabilities of LLM agents is to better utilize prior experiences in guiding current decisions. However, LLMs acquire experience either through implicit memory via training, which suffers from catastrophic forgetting and limited interpretability, or explicit memory via prompting, which lacks adaptability. In this paper, we introduce a novel agent-centric, trainable, multi-layered graph memory framework and evaluate how context memory enhances the ability of LLMs to utilize parametric information. The graph abstracts raw agent trajectories into structured decision paths in a state machine and further distills them into high-level, human-interpretable strategic meta-cognition. In order to make memory adaptable, we propose a reinforcement-based weight optimization procedure that estimates the empirical utility of each meta-cognition based on reward feedback from downstream tasks. These optimized strategies are then dynamically integrated into the LLM agent's training loop through meta-cognitive prompting. Empirically, the learnable graph memory delivers robust generalization, improves LLM agents' strategic reasoning performance, and provides consistent benefits during Reinforcement Learning (RL) training.",
+    "url": "https://arxiv.org/abs/2511.07800",
+    "pdf_url": "https://arxiv.org/pdf/2511.07800"
+  },
+  {
+    "paper_id": "2502.13172",
+    "title": "Unveiling Privacy Risks in LLM Agent Memory",
+    "authors": [
+      "Bo Wang",
+      "Weiyi He",
+      "Shenglai Zeng",
+      "Zhen Xiang",
+      "Yue Xing",
+      "Jiliang Tang",
+      "Pengfei He"
+    ],
+    "published": "2025-02-17",
+    "summary": "Large Language Model (LLM) agents have become increasingly prevalent across various real-world applications. They enhance decision-making by storing private user-agent interactions in the memory module for demonstrations, introducing new privacy risks for LLM agents. In this work, we systematically investigate the vulnerability of LLM agents to our proposed Memory EXTRaction Attack (MEXTRA) under a black-box setting. To extract private information from memory, we propose an effective attacking prompt design and an automated prompt generation method based on different levels of knowledge about the LLM agent. Experiments on two representative agents demonstrate the effectiveness of MEXTRA. Moreover, we explore key factors influencing memory leakage from both the agent designer's and the attacker's perspectives. Our findings highlight the urgent need for effective memory safeguards in LLM agent design and deployment.",
+    "url": "https://arxiv.org/abs/2502.13172",
+    "pdf_url": "https://arxiv.org/pdf/2502.13172"
+  },
+  {
+    "paper_id": "2503.21760",
+    "title": "MemInsight: Autonomous Memory Augmentation for LLM Agents",
+    "authors": [
+      "Rana Salama",
+      "Jason Cai",
+      "Michelle Yuan",
+      "Anna Currey",
+      "Monica Sunkara",
+      "Yi Zhang",
+      "Yassine Benajiba"
+    ],
+    "published": "2025-03-27",
+    "summary": "Large language model (LLM) agents have evolved to intelligently process information, make decisions, and interact with users or tools. A key capability is the integration of long-term memory capabilities, enabling these agents to draw upon historical interactions and knowledge. However, the growing memory size and need for semantic structuring pose significant challenges. In this work, we propose an autonomous memory augmentation approach, MemInsight, to enhance semantic data representation and retrieval mechanisms. By leveraging autonomous augmentation to historical interactions, LLM agents are shown to deliver more accurate and contextualized responses. We empirically validate the efficacy of our proposed approach in three task scenarios; conversational recommendation, question answering and event summarization. On the LLM-REDIAL dataset, MemInsight boosts persuasiveness of recommendations by up to 14%. Moreover, it outperforms a RAG baseline by 34% in recall for LoCoMo retrieval. Our empirical results show the potential of MemInsight to enhance the contextual performance of LLM agents across multiple tasks.",
+    "url": "https://arxiv.org/abs/2503.21760",
+    "pdf_url": "https://arxiv.org/pdf/2503.21760"
+  },
+  {
+    "paper_id": "2602.14038",
+    "title": "Choosing How to Remember: Adaptive Memory Structures for LLM Agents",
+    "authors": [
+      "Mingfei Lu",
+      "Mengjia Wu",
+      "Feng Liu",
+      "Jiawei Xu",
+      "Weikai Li",
+      "Haoyang Wang",
+      "Zhengdong Hu",
+      "Ying Ding",
+      "Yizhou Sun",
+      "Jie Lu",
+      "Yi Zhang"
+    ],
+    "published": "2026-02-15",
+    "summary": "Memory is critical for enabling large language model (LLM) based agents to maintain coherent behavior over long-horizon interactions. However, existing agent memory systems suffer from two key gaps: they rely on a one-size-fits-all memory structure and do not model memory structure selection as a context-adaptive decision, limiting their ability to handle heterogeneous interaction patterns and resulting in suboptimal performance. We propose a unified framework, FluxMem, that enables adaptive memory organization for LLM agents. Our framework equips agents with multiple complementary memory structures. It explicitly learns to select among these structures based on interaction-level features, using offline supervision derived from downstream response quality and memory utilization. To support robust long-horizon memory evolution, we further introduce a three-level memory hierarchy and a Beta Mixture Model-based probabilistic gate for distribution-aware memory fusion, replacing brittle similarity thresholds. Experiments on two long-horizon benchmarks, PERSONAMEM and LoCoMo, demonstrate that our method achieves average improvements of 9.18% and 6.14%.",
+    "url": "https://arxiv.org/abs/2602.14038",
+    "pdf_url": "https://arxiv.org/pdf/2602.14038"
+  },
+  {
+    "paper_id": "2609.34545",
+    "title": "Remember Before You're Asked: MemDream for Self-Probing Memory Evolution",
+    "authors": [
+      "Mingfei Lu",
+      "Mengjia Wu",
+      "Runsong Jia",
+      "Zhe Luo",
+      "Yi Zhang"
+    ],
+    "published": "2026-09-28",
+    "summary": "Memory is essential for enabling LLM-based agents to maintain coherent, personalized behavior over long-horizon interactions. However, existing memory systems share a fundamental limitation: they never proactively test their own memory, repairing it only after real queries expose weaknesses. This reactive paradigm means every retrieval failure corresponds to a real interaction in which the cost has already been paid. We propose MemDream, a framework that enables self-probing memory evolution for LLM agents. Our framework periodically enters offline dream cycles where three specialized agents (Dreamer, Analyst, Consolidator) collaboratively probe, diagnose, and repair the memory graph before failures occur. A policy trained via Group Relative Policy Optimization learns which repair operations produce durable retrieval improvements, while a soft decay mechanism provides reversible forgetting driven by the same anticipatory signal. Experiments on LoCoMo and MemoryAgentBench demonstrate that MemDream improves answer F1 by 4.5 points on LoCoMo and achieves a 9.1-point higher overall score on MAB over the strongest reactive-evolution baselines.",
+    "url": "https://arxiv.org/abs/2609.34545",
+    "pdf_url": "https://arxiv.org/pdf/2609.34545"
+  },
+  {
+    "paper_id": "2608.15008",
+    "title": "Harness the Memory: A Holistic Evaluation of Memory Substrates in Memory Agents",
+    "authors": [
+      "Wei-Chieh Huang",
+      "Weizhi Zhang",
+      "Yuchen Wu",
+      "Yankai Chen",
+      "Eric Hanchen Jiang",
+      "Wooseong Yang",
+      "Yiwei Yang",
+      "Henry Peng Zou",
+      "Hanrong Zhang",
+      "Ying Nian Wu",
+      "Haolun Wu",
+      "Kai-Wei Chang",
+      "Philip S. Yu",
+      "Xue Liu",
+      "Aylin Caliskan"
+    ],
+    "published": "2026-08-15",
+    "summary": "Memory is becoming core infrastructure for long-horizon LLM agents, yet existing evaluations offer limited guidance on which memory substrate, namely the underlying medium in which memory is represented and stored, should be used under different operating regimes. We introduce a unified suite of 26 performance and efficiency metrics, including auxiliary-LLM costs attributed to the write, read, and management stages, and apply it identically to 11 memory methods in a controlled harness that varies only the memory substrate. The methods cover dense and sparse indices, text records, structural stores, hierarchical stores, refinement-based memories, parametric updates, and activation-compatible context mechanisms, and we evaluate them with three backbone models on four benchmark suites spanning user-centric question answering and agent-centric decision-making. Our results show that no single substrate consistently dominates: broad retrieval benefits long-context factual QA, while excessive retrieval can harm sequential decision-making by shifting attention away from action-critical context. Scalability introduces a further routing axis, as substrates that perform well at moderate history lengths can become costly or brittle at longer horizons. These regime-dependent reversals make substrate selection a design axis. Choosing a substrate per observable operating regime improves over the best fixed substrate on our benchmarks, while query-level routing leaves most of the oracle headroom open. The findings provide empirical guidance for designing efficient, reliable, and regime-aware long-term memory for LLM agents.",
+    "url": "https://arxiv.org/abs/2608.15008",
+    "pdf_url": "https://arxiv.org/pdf/2608.15008"
+  },
+  {
+    "paper_id": "2610.25119",
+    "title": "Memory as Belief: Bayesian Evolution of Memory for Self-Evolving LLM Agents",
+    "authors": [
+      "Yiming Xu",
+      "Qian Yang",
+      "Zihan Chen",
+      "Yuefei Wu",
+      "Wenhan Zeng",
+      "Bin Shi",
+      "Bo Dong"
+    ],
+    "published": "2026-10-18",
+    "summary": "Large language model (LLM) agents increasingly rely on external memory to accumulate past experiences for continual adaptation. However, effectively reusing memory requires accurately assessing its value, as retrieved experiences may become unreliable when transferred across task contexts. Despite its importance, memory valuation remains largely underexplored, with existing methods relying on historical retrieval success rates that overlook the context dependency of memory usefulness and the varying reliability of estimates under different amounts of evidence. Inspired by the Bayesian brain hypothesis, we propose BEAM (Bayesian-style Evolutionary Agentic Memory), a framework that reformulates memory value evaluation as a parameterized cognitive inference process, where memory value is represented as a context-conditioned dynamic belief rather than a passive historical statistic. Specifically, BEAM infers memory value beliefs from current task contexts and continuously calibrates them using execution feedback as empirical evidence, transforming memory from passive storage into an adaptive cognitive mechanism for continual self-evolution. Extensive experiments across reasoning and code generation benchmarks demonstrate that BEAM consistently improves memory utilization and enables continual self-evolution of LLM agents.",
+    "url": "https://arxiv.org/abs/2610.25119",
+    "pdf_url": "https://arxiv.org/pdf/2610.25119"
+  },
+  {
+    "paper_id": "2607.28272",
+    "title": "MemHarness: Memory Is Reconstructed, Not Replayed",
+    "authors": [
+      "Rong Wu",
+      "Daocheng Fu",
+      "Licheng Wen",
+      "Xuemeng Yang",
+      "Shu Zou",
+      "Jianbiao Mei",
+      "Yuxin Wang",
+      "Hairong Zhang",
+      "Yu Yang",
+      "Tao Hu",
+      "Cong Zhang",
+      "Botian Shi",
+      "Pinlong Cai"
+    ],
+    "published": "2026-07-30",
+    "summary": "Retrieving past experiences has become a common strategy to enhance large language model agents. However, most existing memory-augmented agents treat retrieved experiences as static records to be replayed verbatim, injecting them into the context regardless of whether they align with the agent's current situation. This ``replay'' paradigm ignores the gap between the abstract, general nature of stored experience and the concrete, ever-changing states encountered at decision time, frequently causing negative transfer. In contrast, humans rarely recall past experiences verbatim; instead, they reorganize and adapt retrieved memories to fit the present context. Inspired by this, we propose MemHarness, a framework that equips LLM agents to actively harness and reconstruct past experiences based on the present context. At each decision step, a unified policy model critiques and reconstructs the retrieved experience conditioned on the current state, producing context-grounded guidance before acting. This reconstructive ability emerges naturally through end-to-end training with GRPO. Experiments on ALFWorld and WebShop show that MemHarness substantially outperforms pure RL and static memory-augmented baselines, demonstrating strong robustness in out-of-distribution (OOD) scenarios. Furthermore, our analyses reveal that this reconstruction objective not only prevents negative transfer but also serves as latent guidance during training, fundamentally improving the agent's intrinsic reasoning capabilities.",
+    "url": "https://arxiv.org/abs/2607.28272",
+    "pdf_url": "https://arxiv.org/pdf/2607.28272"
+  },
+  {
+    "paper_id": "2407.04363",
+    "title": "AriGraph: Learning Knowledge Graph World Models with Episodic Memory for LLM Agents",
+    "authors": [
+      "Petr Anokhin",
+      "Nikita Semenov",
+      "Artyom Sorokin",
+      "Dmitry Evseev",
+      "Andrey Kravchenko",
+      "Mikhail Burtsev",
+      "Evgeny Burnaev"
+    ],
+    "published": "2024-07-05",
+    "summary": "Advancements in the capabilities of Large Language Models (LLMs) have created a promising foundation for developing autonomous agents. With the right tools, these agents could learn to solve tasks in new environments by accumulating and updating their knowledge. Current LLM-based agents process past experiences using a full history of observations, summarization, retrieval augmentation. However, these unstructured memory representations do not facilitate the reasoning and planning essential for complex decision-making. In our study, we introduce AriGraph, a novel method wherein the agent constructs and updates a memory graph that integrates semantic and episodic memories while exploring the environment. We demonstrate that our Ariadne LLM agent, consisting of the proposed memory architecture augmented with planning and decision-making, effectively handles complex tasks within interactive text game environments difficult even for human players. Results show that our approach markedly outperforms other established memory methods and strong RL baselines in a range of problems of varying complexity. Additionally, AriGraph demonstrates competitive performance compared to dedicated knowledge graph-based methods in static multi-hop question-answering.",
+    "url": "https://arxiv.org/abs/2407.04363",
+    "pdf_url": "https://arxiv.org/pdf/2407.04363"
+  },
+  {
+    "paper_id": "2509.18713",
+    "title": "MemOrb: A Plug-and-Play Verbal-Reinforcement Memory Layer for E-Commerce Customer Service",
+    "authors": [
+      "Yizhe Huang",
+      "Yang Liu",
+      "Ruiyu Zhao",
+      "Xiaolong Zhong",
+      "Xingming Yue",
+      "Ling Jiang"
+    ],
+    "published": "2025-09-23",
+    "summary": "Large Language Model-based agents(LLM-based agents) are increasingly deployed in customer service, yet they often forget across sessions, repeat errors, and lack mechanisms for continual self-improvement. This makes them unreliable in dynamic settings where stability and consistency are critical. To better evaluate these properties, we emphasize two indicators: task success rate as a measure of overall effectiveness, and consistency metrics such as Pass$^k$ to capture reliability across multiple trials. To address the limitations of existing approaches, we propose MemOrb, a lightweight and plug-and-play verbal reinforcement memory layer that distills multi-turn interactions into compact strategy reflections. These reflections are stored in a shared memory bank and retrieved to guide decision-making, without requiring any fine-tuning. Experiments show that MemOrb significantly improves both success rate and stability, achieving up to a 63 percentage-point gain in multi-turn success rate and delivering more consistent performance across repeated trials. Our results demonstrate that structured reflection is a powerful mechanism for enhancing long-term reliability of frozen LLM agents in customer service scenarios.",
+    "url": "https://arxiv.org/abs/2509.18713",
+    "pdf_url": "https://arxiv.org/pdf/2509.18713"
+  },
+  {
+    "paper_id": "2606.09461",
+    "title": "H2HMem: A Multimodal Memory Benchmark for Agents in Human-Human Interactions",
+    "authors": [
+      "Shiping Zhu",
+      "Yibo Yang",
+      "Zhengyang Wang",
+      "Tiancheng Shen",
+      "Dandan Guo",
+      "Ming-Hsuan Yang"
+    ],
+    "published": "2026-06-08",
+    "summary": "Large language model agents are increasingly deployed in human-human interaction settings, such as meeting assistants and clinical documentation systems, where they must observe conversations and retain information for downstream queries. Unlike traditional human-assistant settings, these environments are inherently multimodal, involve complex discourse phenomena such as anaphora and deixis, and contain asynchronous or conflicting information from multiple participants. However, existing memory benchmarks largely focus on single-user, text-only interactions, failing to capture these challenges. To address this gap, we introduce H2HMem, a Human-to-Human Multimodal Memory Benchmark for evaluating memory capabilities in complex human-human interactions. H2HMem includes both dyadic and multi-party conversations with multimodal information streams, and evaluates agents along three dimensions: memory recall, reasoning, and application. Experiments with advanced agents reveal substantial limitations in constructing, retaining, and utilizing memories across modalities, participants, and sessions, highlighting substantial room for improvement in next-generation LLM agents.",
+    "url": "https://arxiv.org/abs/2606.09461",
+    "pdf_url": "https://arxiv.org/pdf/2606.09461"
+  },
+  {
+    "paper_id": "2601.05504",
+    "title": "Memory Poisoning Attack and Defense on Memory Based LLM-Agents",
+    "authors": [
+      "Balachandra Devarangadi Sunil",
+      "Isheeta Sinha",
+      "Piyush Maheshwari",
+      "Shantanu Todmal",
+      "Shreyan Mallik",
+      "Shuchi Mishra"
+    ],
+    "published": "2026-01-09",
+    "summary": "Large language model agents equipped with persistent memory are vulnerable to memory poisoning attacks, where adversaries inject malicious instructions through query only interactions that corrupt the agents long term memory and influence future responses. Recent work demonstrated that the MINJA (Memory Injection Attack) achieves over 95 % injection success rate and 70 % attack success rate under idealized conditions. However, the robustness of these attacks in realistic deployments and effective defensive mechanisms remain understudied. This work addresses these gaps through systematic empirical evaluation of memory poisoning attacks and defenses in Electronic Health Record (EHR) agents. We investigate attack robustness by varying three critical dimensions: initial memory state, number of indication prompts, and retrieval parameters. Our experiments on GPT-4o-mini, Gemini-2.0-Flash and Llama-3.1-8B-Instruct models using MIMIC-III clinical data reveal that realistic conditions with pre-existing legitimate memories dramatically reduce attack effectiveness. We then propose and evaluate two novel defense mechanisms: (1) Input/Output Moderation using composite trust scoring across multiple orthogonal signals, and (2) Memory Sanitization with trust-aware retrieval employing temporal decay and pattern-based filtering. Our defense evaluation reveals that effective memory sanitization requires careful trust threshold calibration to prevent both overly conservative rejection (blocking all entries) and insufficient filtering (missing subtle attacks), establishing important baselines for future adaptive defense mechanisms. These findings provide crucial insights for securing memory-augmented LLM agents in production environments.",
+    "url": "https://arxiv.org/abs/2601.05504",
+    "pdf_url": "https://arxiv.org/pdf/2601.05504"
+  },
+  {
+    "paper_id": "2605.18421",
+    "title": "EvoMemBench: Benchmarking Agent Memory from a Self-Evolving Perspective",
+    "authors": [
+      "Yuyao Wang",
+      "Zhongjian Zhang",
+      "Mo Chi",
+      "Kaichi Yu",
+      "Yuhan Li",
+      "Miao Peng",
+      "Bing Tong",
+      "Chen Zhang",
+      "Yan Zhou",
+      "Jia Li"
+    ],
+    "published": "2026-05-18",
+    "summary": "Recent benchmarks for Large Language Model (LLM) agents mainly evaluate reasoning, planning, and execution. However, memory is also essential for agents, as it enables them to store, update, and retrieve information over time. This ability remains under-evaluated, largely because existing benchmarks do not provide a systematic way to assess memory mechanisms. In this paper, we study agent memory from a self-evolving perspective and introduce EvoMemBench, a unified benchmark organized along two axes: memory scope (in-episode vs. cross-episode) and memory content (knowledge-oriented vs. execution-oriented). We compare 15 representative memory methods with strong long-context baselines under a standardized protocol. Results show that current memory systems are still far from a general solution: long-context baselines remain highly competitive, memory helps most when the current context is insufficient or tasks are difficult, and no single memory form works consistently across all settings. Retrieval-based methods remain strong for knowledge-intensive settings, whereas procedural and long-term memory methods are more effective for execution-oriented tasks when their stored experience matches the task structure. We hope EvoMemBench facilitates future research on more effective memory systems for LLM-based agents. Our dataset and code are available at https://github.com/DSAIL-Memory/EvoMemBench.",
+    "url": "https://arxiv.org/abs/2605.18421",
+    "pdf_url": "https://arxiv.org/pdf/2605.18421"
+  },
+  {
+    "paper_id": "2605.21768",
+    "title": "Memory-R2: Fair Credit Assignment for Long-Horizon Memory-Augmented LLM Agents",
+    "authors": [
+      "Sikuan Yan",
+      "Ahmed Bahloul",
+      "Ercong Nie",
+      "Susanna Schwarzmann",
+      "Riccardo Trivisonno",
+      "Volker Tresp",
+      "Yunpu Ma"
+    ],
+    "published": "2026-05-20",
+    "summary": "Memory-augmented LLM agents enable interactions that extend beyond finite context windows by storing, updating, and reusing information across sessions. However, training such agents with reinforcement learning in multi-session environments is challenging because memory turns the agent's past actions into part of its future environment. Once different rollouts write, update, or delete different memories, they no longer share the same intermediate memory state, making trajectory-level comparisons fundamentally unfair. This violates a key assumption behind group-relative methods such as GRPO, where rollouts are compared as if they were sampled from the same effective environment. Consequently, trajectory-level rewards provide noisy or biased credit signals for long-horizon memory operations. To address this challenge, we introduce Memory-R2, a training framework for long-horizon memory-augmented LLM agents. Its core algorithm, LoGo-GRPO, combines local and global group-relative optimization. The global objective preserves end-to-end learning from long-horizon trajectory-level rewards, while local rerollouts compare different memory-operation outcomes from the same intermediate memory state, yielding fairer group comparisons and more precise supervision for memory construction. Beyond credit assignment, Memory-R2 jointly optimizes memory formation and memory evolution with a shared-parameter co-learning design, where a fact extractor and a memory manager are instantiated from the same LLM backbone through role-specific prompts. To stabilize multi-step RL over long memory horizons, we adopt a progressive curriculum that increases the training horizon from 8 to 16 to 32 sessions. Together, these components provide an effective training paradigm for memory-augmented LLM agents in long-horizon multi-session settings.",
+    "url": "https://arxiv.org/abs/2605.21768",
+    "pdf_url": "https://arxiv.org/pdf/2605.21768"
+  },
+  {
+    "paper_id": "2609.30289",
+    "title": "Not All Memories Are Equal: Hierarchical Collaborative Memory for Validity-Aware Retrieval in LLM Agents",
+    "authors": [
+      "Yufei Shi",
+      "Rujing Yao",
+      "Ang Li",
+      "Yang Wu",
+      "Zhuoren Jiang",
+      "Xiaozhong Liu"
+    ],
+    "published": "2026-09-09",
+    "summary": "In team collaboration scenarios, memory is heterogeneous and continually evolving. Team memories capture collective decisions, protocols, and current consensus, while individual memories preserve member-specific observations, execution traces, and intermediate progress. Existing memory-augmented systems typically retrieve from all stored memories as a flat pool, ranking them by semantic relevance, importance, or recency without modeling hierarchical structure or evolving validity. As a result, they often surface semantically relevant but outdated or conflicting memories, especially individual memories that no longer align with current team consensus, instead of prioritizing currently valid memories. This is particularly problematic when collaborative LLM agents answer user questions, since their responses should be grounded in valid memories. We propose HiCoMER, a framework for hierarchical collaborative memory management and validity-aware retrieval in LLM agents. HiCoMER first maintains the validity of team and individual memories and then retrieves memories that remain valid, rather than retrieving directly from all stored memories. It consists of three components: a Hierarchical Memory Conflict Updater, a Validity-Aware Memory Retriever, and a Memory-Grounded Answer Generator. To evaluate HiCoMER, we construct two new datasets for memory-grounded question answering in collaborative settings. Experiments on both datasets show that HiCoMER consistently outperforms strong baselines by reducing outdated retrieval, preserving current team consensus, and improving downstream QA quality.",
+    "url": "https://arxiv.org/abs/2609.30289",
+    "pdf_url": "https://arxiv.org/pdf/2609.30289"
+  },
+  {
+    "paper_id": "2604.09747",
+    "title": "ADAM: A Systematic Data Extraction Attack on Agent Memory via Adaptive Querying",
+    "authors": [
+      "Xingyu Lyu",
+      "Jianfeng He",
+      "Ning Wang",
+      "Yidan Hu",
+      "Tao Li",
+      "Danjue Chen",
+      "Shixiong Li",
+      "Yimin Chen"
+    ],
+    "published": "2026-04-10",
+    "summary": "Large Language Model (LLM) agents have achieved rapid adoption and demonstrated remarkable capabilities across a wide range of applications. To improve reasoning and task execution, modern LLM agents would incorporate memory modules or retrieval-augmented generation (RAG) mechanisms, enabling them to further leverage prior interactions or external knowledge. However, such a design also introduces a group of critical privacy vulnerabilities: sensitive information stored in memory can be leaked through query-based attacks. Although feasible, existing attacks often achieve only limited performance, with low attack success rates (ASR). In this paper, we propose ADAM, a novel privacy attack that features data distribution estimation of a victim agent's memory and employs an entropy-guided query strategy for maximizing privacy leakage. Extensive experiments demonstrate that our attack substantially outperforms state-of-the-art ones, achieving up to 100% ASRs. These results thus underscore the urgent need for robust privacy-preserving methods for current LLM agents.",
+    "url": "https://arxiv.org/abs/2604.09747",
+    "pdf_url": "https://arxiv.org/pdf/2604.09747"
+  },
+  {
+    "paper_id": "2502.06975",
+    "title": "Position: Episodic Memory is the Missing Piece for Long-Term LLM Agents",
+    "authors": [
+      "Mathis Pink",
+      "Qinyuan Wu",
+      "Vy Ai Vo",
+      "Javier Turek",
+      "Jianing Mu",
+      "Alexander Huth",
+      "Mariya Toneva"
+    ],
+    "published": "2025-02-10",
+    "summary": "As Large Language Models (LLMs) evolve from text-completion tools into fully fledged agents operating in dynamic environments, they must address the challenge of continually learning and retaining long-term knowledge. Many biological systems solve these challenges with episodic memory, which supports single-shot learning of instance-specific contexts. Inspired by this, we present an episodic memory framework for LLM agents, centered around five key properties of episodic memory that underlie adaptive and context-sensitive behavior. With various research efforts already partially covering these properties, this position paper argues that now is the right time for an explicit, integrated focus on episodic memory to catalyze the development of long-term agents. To this end, we outline a roadmap that unites several research directions under the goal to support all five properties of episodic memory for more efficient long-term LLM agents.",
+    "url": "https://arxiv.org/abs/2502.06975",
+    "pdf_url": "https://arxiv.org/pdf/2502.06975"
+  },
+  {
+    "paper_id": "2511.20857",
+    "title": "Evo-Memory: Benchmarking LLM Agent Test-time Learning with Self-Evolving Memory",
+    "authors": [
+      "Tianxin Wei",
+      "Noveen Sachdeva",
+      "Benjamin Coleman",
+      "Zhankui He",
+      "Yuanchen Bei",
+      "Xuying Ning",
+      "Mengting Ai",
+      "Yunzhe Li",
+      "Jingrui He",
+      "Ed H. Chi",
+      "Chi Wang",
+      "Shuo Chen",
+      "Fernando Pereira",
+      "Wang-Cheng Kang",
+      "Derek Zhiyuan Cheng"
+    ],
+    "published": "2025-11-25",
+    "summary": "Statefulness is essential for large language model (LLM) agents to perform long-term planning and problem-solving. This makes memory a critical component, yet its management and evolution remain largely underexplored. Existing evaluations mostly focus on static conversational settings, where memory is passively retrieved from dialogue to answer queries, overlooking the dynamic ability to accumulate and reuse experience across evolving task streams. In real-world environments such as interactive problem assistants or embodied agents, LLMs are required to handle continuous task streams, yet often fail to learn from accumulated interactions, losing valuable contextual insights, a limitation that calls for test-time evolution, where LLMs retrieve, integrate, and update memory continuously during deployment. To bridge this gap, we introduce Evo-Memory, a comprehensive streaming benchmark and framework for evaluating self-evolving memory in LLM agents. Evo-Memory structures datasets into sequential task streams, requiring LLMs to search, adapt, and evolve memory after each interaction. We unify and implement over ten representative memory modules and evaluate them across 10 diverse multi-turn goal-oriented and single-turn reasoning and QA datasets. To better benchmark experience reuse, we provide a baseline method, ExpRAG, for retrieving and utilizing prior experience, and further propose ReMem, an action-think-memory refine pipeline that tightly integrates reasoning, task actions, and memory updates to achieve continual improvement.",
+    "url": "https://arxiv.org/abs/2511.20857",
+    "pdf_url": "https://arxiv.org/pdf/2511.20857"
+  },
+  {
+    "paper_id": "2608.04746",
+    "title": "Caching for the Future: Scrub Jay Episodic Memory Principles for Agent Memory Systems",
+    "authors": [
+      "Kartikey Singh Bhandari",
+      "Aarya Wadhwani",
+      "Dhruv Kumar",
+      "Pratik Narang"
+    ],
+    "published": "2026-08-05",
+    "summary": "LLM agents that persist across sessions accumulate stored memories whose validity varies enormously by content type, yet existing memory architectures treat all memories as equally persistent and systematically contaminate retrieved context with outdated facts. We show that per-memory, type-conditioned temporal decay, a property of western scrub jay episodic memory, can be operationalized as an auto-classified coefficient $\u03c0_i$ in an external LLM-agent memory store, yielding ScrubJay-MEM: each memory is encoded as a jointly-bound What--Where--When tuple with an estimated perishability $\u03c0_i$ and utility horizon $\u03c4_i$, retrieved by query-adaptive scoring, and revised retroactively at $O(1)$ LLM calls per update. We introduce the Temporal Generalization Test (TGT), a benchmark with held-out retention intervals and a Generalization Gap (GenGap) metric. On TGT, ScrubJay-MEM is the only retrieval-based system with substantially positive GenGap ($+0.108$); on MemoryAgentBench EventQA-64k it improves F1 by $+2.66$ over Mem0 and $+3.09$ over Qwen3-Embedding-4B under a llm backbone. A decay ablation collapses GenGap by $5.7\\times$, establishing type-conditioned decay as necessary for the result. Gains narrow under stronger backbones and reverse on fact-consolidation tasks, scoping the contribution to temporal reasoning over perishable facts.",
+    "url": "https://arxiv.org/abs/2608.04746",
+    "pdf_url": "https://arxiv.org/pdf/2608.04746"
+  },
+  {
+    "paper_id": "2607.12385",
+    "title": "PM-Bench: Evaluating Prospective Memory in LLM Agents",
+    "authors": [
+      "Genglin Liu",
+      "Saadia Gabriel"
+    ],
+    "published": "2026-07-14",
+    "summary": "A significant challenge in agentic AI is prospective memory: the ability to execute an intention at a specific future cue or state while other activities are ongoing. We introduce PM-Bench, a text-based benchmark for measuring prospective memory capabilities in modern LLM agents. Inspired by the Virtual Week paradigm from cognitive science, PM-Bench evaluates how well LLM agents maintain user intentions, execute delayed intentions, and monitor latent environment changes. Over the course of a simulated seven-day week, agents must continue an ongoing activity while deciding whether any deferred task is due. We compare eight state-of-the-art LLMs on PM-Bench under eight different agent configurations. PM-Bench proves challenging across all settings: the best method, a GPT-5.4 agent, reaches only 65.1\\% F1 score under our evaluation. Furthermore, no single strategy for improving prospective memory dominates across models. We release PM-Bench as a controlled testbed for diagnosing these failures and developing training or inference-time interventions that support reliable prospective behavior.",
+    "url": "https://arxiv.org/abs/2607.12385",
+    "pdf_url": "https://arxiv.org/pdf/2607.12385"
+  },
+  {
+    "paper_id": "2610.35089",
+    "title": "Learning to Remember: Advances in Memory Mechanisms for Large Language Models",
+    "authors": [
+      "Chenye Han",
+      "Hongche Yu",
+      "Mengyue Wu",
+      "Dell Zhang",
+      "Jixiang Luo"
+    ],
+    "published": "2026-10-26",
+    "summary": "Memory has become a central mechanism for extending large language models (LLMs) beyond fixed context windows, stateless interaction, and static parametric knowledge. This survey organizes the literature around three complementary dimensions: the life cycle of memory, the storage substrate, and the system role that memory plays in LLM-based agents, while using cognitive-science-inspired memory concepts as a lightweight conceptual motivation rather than as a separate technical contribution or implementation family. On this basis, we distinguish three mechanism families: nonparametric memory, where information is stored outside model parameters in text, graph, multimodal, or database-like structures; parametric memory, where information is stored or accessed through activations, key-value caches, learned modules, adapter-based parameterizations, or model weights; and memory for agent evolution, where stored experiences support reinforcement learning, continual learning, procedural reuse, context engineering, and agent harness design. Evaluation is treated as a separate cross-cutting component rather than as a memory mechanism. Unlike surveys that focus primarily on retrieval-augmented generation or long-context modeling, this paper emphasizes the full memory life cycle: construction, maintenance, retrieval, consolidation, forgetting, governance, and evaluation. By aligning conceptual motivations, computational memory mechanisms, benchmarks, and deployment concerns, the survey provides a structured roadmap for designing memory-augmented LLM agents that are persistent, adaptive, auditable, and safe to update over time.",
+    "url": "https://arxiv.org/abs/2610.35089",
+    "pdf_url": "https://arxiv.org/pdf/2610.35089"
+  }
+]
