@@ -8,8 +8,8 @@
 >
 > (the case study's problem statement)
 
-PaperScout answers questions about 24 arXiv papers on **memory in LLM agents**, with a reference to the paper and
-section behind every claim. We built the case study's baseline and agent, then two more versions that fix what the
+PaperScout answers questions about 24 arXiv papers on **memory in LLM agents** (or a collection you build on any
+other topic), with a reference to the paper and section behind every claim. We built the case study's baseline and agent, then two more versions that fix what the
 measurements showed, and we compare all of them on the same questions.
 
 ## Quick start: one click
@@ -24,19 +24,19 @@ papers we evaluated on (from arXiv), the search index and the knowledge graph. L
 the demo opens in your browser at http://127.0.0.1:8000.
 
 **The LLM:** if [Ollama](https://ollama.com/download) is installed, the setup downloads `qwen2.5:7b` (free, runs
-locally, about 4.7 GB once). Without Ollama, open the website's **Settings** tab and paste an API key for
-OpenRouter, OpenAI, Groq or any other OpenAI-compatible service. The key is saved only in `paperscout/.env` on your
-computer.
+locally, about 4.7 GB once). Without Ollama, pick OpenRouter, OpenAI or Groq in the **Model** box on the Ask page
+(or the Settings tab) and paste your API key. Any other OpenAI-compatible service works from Settings. The key is
+saved only in `paperscout/.env` on your computer.
 
 **The website:**
 
 | Tab | What you can do |
 |---|---|
-| Ask | Ask your own question, or pick one of the evaluation questions. Tick several versions to run the same question through each and compare answers, references, steps, tokens and seconds side by side. |
+| Ask | Pick versions in the side panel and ask your own question or an evaluation question. The answers come as a chat, one column per version side by side, each with the path it took, references, tokens, seconds and every step. Each version's pipeline is drawn with arrows, and the path the last answer took lights up. The Model box picks a local Ollama model or a cloud model with your key. |
 | Papers | Shows the collection in use. The **default collection** is the 24 papers on memory in LLM agents that every result here was measured on. Add papers to it from an arXiv search, or **start a new collection on another topic**: type a topic and a number of papers, and it fetches, parses, indexes and graphs them (about 3 minutes for 6 to 15 papers). Every version then answers from it, and the agents are told its topic. Switch back to the default any time. |
 | Knowledge graph | The actual graph, drawn: papers and the benchmarks, methods and datasets they mention, linked. Drag, zoom, hover to see a node's links, click for the evidence sentences. Misspell a name in the lookup to see the "did you mean" feedback Solution D's agent gets. |
 | Results | The evaluation tables, and every question's answers from every version, with hand scores. |
-| Settings | Switch between local Ollama and an API key, and test the connection. |
+| Settings | The same choice of model with every option: any OpenAI-compatible base URL, model name and key, tested on save. |
 
 ## Team
 
@@ -88,7 +88,7 @@ which is what the LLM actually needs to process. That is the idea we have.
 
 | Case study suggests | We used | Why |
 |---|---|---|
-| Docling for PDF parsing | **Docling**, plus a fast PyMuPDF fallback | Docling took 21 minutes for 24 papers on a laptop CPU. The baseline scored the same with both (8/12 retrieved the right paper), so the reported runs use the fallback, which takes 12 seconds. `--parser docling` switches. |
+| Docling for PDF parsing | **Docling**, plus a fast PyMuPDF fallback | Docling took 21 minutes for 24 papers on a laptop CPU. The baseline reached the right paper on 8/12 questions with Docling and 7/12 with the fallback (`evals/results/baseline-docling.json`), close enough that the reported runs use the fallback, which takes 12 seconds. `--parser docling` switches. |
 | Qdrant | **Qdrant** in local mode, FastEmbed `BAAI/bge-small-en-v1.5` | No Docker needed. BM25 is added for hybrid search in C and D. |
 | LangGraph for the agent loop | A plain Python loop | Each loop is about 100 lines and its rules (guards, the 5-call cap) are easy to read in one place. LangGraph is on the list in `docs/next.md`. |
 | One LLM with tool calling | **Qwen2.5-7B** through Ollama, locally | No API key and no cost. Any OpenAI-compatible endpoint works (`.env.example`). |
@@ -232,6 +232,7 @@ papers where C finds none.
 - Hand scoring is a first pass by the team, not a blind review.
 - The graph knows things by name only (benchmarks, methods, datasets, models), not ideas phrased differently.
 - One local 7B model. A stronger model may need fewer guards.
+- A collection built on another topic in the demo works with every version, but has no evaluation questions.
 
 ## What a better version would change
 
