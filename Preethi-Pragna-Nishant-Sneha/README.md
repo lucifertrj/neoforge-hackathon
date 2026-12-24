@@ -1,5 +1,13 @@
 # Haqdar
-Run in this order, from this folder:
+An assistant that helps people find government welfare schemes, with a source link for every answer.
+
+## Team
+- Preethi S V
+- Pragna B M
+- Nishant Jadhav
+- Sneha Suresh
+
+## How to run
 
     pip install -r requirements.txt
     python ingest.py
@@ -9,5 +17,10 @@ Run in this order, from this folder:
     streamlit run app.py
 
 `evaluate.py` and `app.py` need a Gemini API key in the GEMINI_API_KEY environment variable.
-Without it, `evaluate.py` still scores retrieval. If the Gemini limit is reached, run it again later to continue.
+Without it, `evaluate.py` still scores the search.
+
+## Results
+On 15 test questions, Recall@k rose from 11/15 (73%) to 14/15 (93%) after tuning with Bayesian optimisation.
+
+## Data
 Scheme text: Hugging Face dataset smartduketech/indian-government-schemes-2025 (CC-BY-4.0), taken from myscheme.gov.in.
