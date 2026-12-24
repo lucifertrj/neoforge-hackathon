@@ -40,7 +40,7 @@ saved only in `paperscout/.env` on your computer.
 
 ## Team
 
-**Team name:** `<TEAM NAME>`
+**Team name:** Doomdayers
 
 | Name | USN |
 |---|---|
