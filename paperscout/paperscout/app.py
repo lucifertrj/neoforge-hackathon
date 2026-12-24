@@ -197,8 +197,45 @@ def graph_top(n: int = 40):
     return [{"name": e["name"], "papers": len(e["papers"]), "is_paper": e["is_paper"]} for e in top]
 
 
+@app.get("/api/graph/network")
+def graph_network(min_papers: int = 3, max_entities: int = 60):
+    """Nodes and edges for drawing: every paper, the entities shared by at least `min_papers` papers, and the links."""
+    g = graph.load()
+    allp = tools.all_papers()
+    live = tools.live_papers()
+    nodes, edges = [], []
+    for pid, p in g["papers"].items():
+        title = p["title"]
+        head, _, rest = title.partition(":")
+        if rest and len(head.split()) <= 3 and head.strip().lower() != "position":
+            label = head.strip()                      # "H-MEM", "Evo-Memory", "PM-Bench"
+        else:
+            names = sorted(tools.aliases(allp.get(pid, {"title": title})), key=len)
+            words = (rest or title).split()
+            label = names[0] if names else " ".join(words[:4]) + ("…" if len(words) > 4 else "")
+        nodes.append({"id": pid, "kind": "paper", "label": label, "title": p["title"], "added": pid in live})
+    ents = [e for e in g["entities"].values() if len(e["papers"]) >= min_papers and not e["is_paper"]]
+    ents = sorted(ents, key=lambda e: -len(e["papers"]))[:max_entities]
+    for e in ents:
+        eid = "e:" + graph.norm(e["name"])
+        nodes.append({"id": eid, "kind": "entity", "label": e["name"], "papers": len(e["papers"])})
+        for pid, cnt in e["papers"].items():
+            if pid in g["papers"]:
+                edges.append({"source": pid, "target": eid, "weight": cnt, "kind": "mentions"})
+    for pid, refs in g["refers"].items():
+        for other in refs:
+            edges.append({"source": pid, "target": other, "weight": 3, "kind": "names"})
+    return {"nodes": nodes, "edges": edges,
+            "totals": {"papers": len(g["papers"]), "entities": len(g["entities"]),
+                       "edges": sum(len(e["papers"]) for e in g["entities"].values())}}
+
+
 @app.get("/api/graph")
 def graph_node(name: str):
+    import re as _re
+    if _re.fullmatch(r"\d{4}\.\d{4,5}", name.strip()):
+        pid = name.strip()
+        return {"lookup": {"found": True, "type": "paper", "paper_id": pid}, "neighbors": graph.neighbors(pid)}
     look = graph.lookup(name)
     if not look.get("found"):
         return {"lookup": look}

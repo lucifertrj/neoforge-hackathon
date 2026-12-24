@@ -34,7 +34,7 @@ computer.
 |---|---|
 | Ask | Ask your own question, or pick one of the evaluation questions. Tick several versions to run the same question through each and compare answers, references, steps, tokens and seconds side by side. |
 | Papers | Search arXiv for papers on any topic and add them with one click: each is downloaded, parsed, indexed and added to the graph, and every version can use it right away. |
-| Knowledge graph | Look up a benchmark, method or paper and see which papers discuss it and where. Misspell a name to see the "did you mean" feedback Solution D's agent gets. |
+| Knowledge graph | The actual graph, drawn: papers and the benchmarks, methods and datasets they mention, linked. Drag, zoom, hover to see a node's links, click for the evidence sentences. Misspell a name in the lookup to see the "did you mean" feedback Solution D's agent gets. |
 | Results | The evaluation tables, and every question's answers from every version, with hand scores. |
 | Settings | Switch between local Ollama and an API key, and test the connection. |
 

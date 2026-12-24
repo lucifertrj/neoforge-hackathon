@@ -79,6 +79,25 @@
   .flow > div:first-child { border-radius: 10px 0 0 10px; } .flow > div:last-child { border-radius: 0 10px 10px 0; }
   .flow > div + div { border-left: 0; }
   .flow b { display: block; color: var(--accent); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
+  .gwrap { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 14px; }
+  @media (max-width: 1000px) { .gwrap { grid-template-columns: 1fr; } }
+  .gcanvas { padding: 10px; }
+  .gtools { margin-bottom: 6px; }
+  #gsvg { width: 100%; height: 640px; background: #fbfcfd; border-radius: 8px; cursor: grab; touch-action: none; display: block; }
+  #gsvg.panning { cursor: grabbing; }
+  #gsvg line { stroke: #b8c2d0; stroke-opacity: .55; }
+  #gsvg line.names { stroke: var(--accent); stroke-dasharray: 4 3; stroke-opacity: .8; }
+  #gsvg g.node { cursor: pointer; }
+  #gsvg g.node circle { stroke: #fff; stroke-width: 1.5; }
+  #gsvg g.node text { font-size: 11px; fill: var(--ink); pointer-events: none; paint-order: stroke; stroke: #fbfcfd; stroke-width: 3px; }
+  #gsvg g.node.paper text { font-weight: 600; }
+  #gsvg.focus line { stroke-opacity: .06; } #gsvg.focus g.node { opacity: .15; }
+  #gsvg.focus line.hl { stroke-opacity: .9; stroke: var(--accent); } #gsvg.focus g.node.hl { opacity: 1; }
+  #gsvg g.node.sel circle { stroke: var(--ink); stroke-width: 2.5; }
+  .glegend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px; color: var(--muted); }
+  .glegend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+  .glegend i.dash { width: 16px; height: 0; border-top: 2px dashed var(--accent); border-radius: 0; }
+  #gres { max-height: 720px; overflow-y: auto; }
   .field { margin-bottom: 12px; } .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
 </style>
 </head>
@@ -148,15 +167,31 @@
   <!-- GRAPH -->
   <section id="graph">
     <h2>Knowledge graph</h2>
-    <p class="lead">Built in code from the papers, with no LLM calls: every paper is linked to the benchmarks, methods,
-      datasets and models it names, with the passages as evidence. Solution D uses it to find which papers discuss
-      something before reading them. Click a name, or look one up (a misspelled name gets suggestions).</p>
-    <div class="card">
-      <div class="row"><input type="text" id="gq" placeholder="e.g. LoCoMo, MemGPT, HotpotQA" style="max-width:360px">
-        <button class="primary" id="ggo">Look up</button></div>
-      <div class="chips" id="gtop" style="margin-top:12px"></div>
+    <p class="lead">Built in code from the papers, with no LLM calls. Blue nodes are papers, orange nodes are the
+      benchmarks, methods, datasets and models they mention, and each line is a mention backed by a passage. Solution D
+      uses this graph to find which papers discuss something before reading them. Drag nodes, scroll to zoom, hover to
+      see a node's links, click for the evidence.</p>
+    <div class="gwrap">
+      <div class="card gcanvas">
+        <div class="row gtools">
+          <input type="text" id="gq" placeholder="Look up a name, e.g. LoCoMo (try a typo: MemGTP)" style="max-width:300px">
+          <button class="primary" id="ggo">Look up</button>
+          <label class="small muted">Show names shared by at least
+            <select id="gmin" style="width:auto;padding:3px 6px"><option>2</option><option selected>3</option><option>4</option><option>6</option></select> papers</label>
+          <span class="small muted" id="gcount"></span>
+          <button class="ghost" id="gfit" style="margin-left:auto">Re-center</button>
+        </div>
+        <svg id="gsvg" viewBox="0 0 900 640" preserveAspectRatio="xMidYMid meet">
+          <g id="gview"><g id="gedges"></g><g id="gnodes"></g></g>
+        </svg>
+        <div class="glegend small"><span><i style="background:var(--accent)"></i>paper</span>
+          <span><i style="background:var(--ok)"></i>paper you added</span>
+          <span><i style="background:#d08a1a"></i>benchmark, method, dataset or model</span>
+          <span><i class="dash"></i>one paper names another</span></div>
+      </div>
+      <div class="card" id="gres"><p class="muted small">Click a node, or look up a name, to see which papers discuss
+        it and the sentence where each one does.</p></div>
     </div>
-    <div class="card" id="gres" style="margin-top:14px; display:none"></div>
   </section>
 
   <!-- RESULTS -->
@@ -311,34 +346,138 @@ $("#axgo").onclick = async () => {
 $("#axq").onkeydown = e => { if (e.key === "Enter") $("#axgo").click(); };
 $("#reset").onclick = async () => { await api("/api/papers/reset", {}); loadPapers(); loadStatus(); };
 
-// graph
+// graph: a force-directed drawing, plain JS and SVG
+const G = {nodes: [], edges: [], byId: {}, adj: {}, k: 1, tx: 0, ty: 0, running: false, sel: null, loaded: null};
+const SVGNS = "http://www.w3.org/2000/svg";
 async function loadGraphTop() {
-  const top = await api("/api/graph/top");
-  $("#gtop").innerHTML = top.map(e => `<button class="entity" data-n="${esc(e.name)}">${esc(e.name)} <span class="muted">${e.papers}</span></button>`).join("");
-  $("#gtop").querySelectorAll("[data-n]").forEach(b => b.onclick = () => lookup(b.dataset.n));
+  const min = $("#gmin").value;
+  if (G.loaded === min) return;
+  G.loaded = min;
+  const net = await api(`/api/graph/network?min_papers=${min}&max_entities=80`);
+  $("#gcount").textContent = `${net.nodes.length} nodes, ${net.edges.length} links (of ${net.totals.entities} names in the graph)`;
+  const W = 900, H = 640;
+  G.nodes = net.nodes.map((n, i) => ({...n, x: W / 2 + Math.cos(i * 2.4) * (120 + (i % 7) * 30), y: H / 2 + Math.sin(i * 2.4) * (100 + (i % 5) * 30), vx: 0, vy: 0}));
+  G.byId = Object.fromEntries(G.nodes.map(n => [n.id, n]));
+  G.edges = net.edges.filter(e => G.byId[e.source] && G.byId[e.target]);
+  G.adj = {}; G.nodes.forEach(n => G.adj[n.id] = new Set());
+  G.edges.forEach(e => { G.adj[e.source].add(e.target); G.adj[e.target].add(e.source); });
+  G.nodes.forEach(n => n.r = n.kind === "paper" ? 7 + Math.min(G.adj[n.id].size, 16) * 0.35 : 4 + Math.sqrt(n.papers) * 2.2);
+  drawGraph(); G.k = 1; G.tx = 0; G.ty = 0; applyView(); G.autofit = true; simulate(320);
 }
-async function lookup(name) {
-  $("#gq").value = name; const box = $("#gres"); box.style.display = "block";
+function drawGraph() {
+  const eg = $("#gedges"), ng = $("#gnodes"); eg.innerHTML = ""; ng.innerHTML = "";
+  G.edges.forEach(e => { const l = document.createElementNS(SVGNS, "line"); if (e.kind === "names") l.setAttribute("class", "names");
+    l.setAttribute("stroke-width", e.kind === "names" ? 1.6 : Math.min(0.6 + Math.log1p(e.weight) * 0.45, 2.6)); e.el = l; eg.appendChild(l); });
+  G.nodes.forEach(n => {
+    const g = document.createElementNS(SVGNS, "g"); g.setAttribute("class", "node " + n.kind);
+    const c = document.createElementNS(SVGNS, "circle"); c.setAttribute("r", n.r);
+    c.setAttribute("fill", n.kind === "paper" ? (n.added ? "var(--ok)" : "var(--accent)") : "#d08a1a");
+    const t = document.createElementNS(SVGNS, "text"); t.textContent = n.label; t.setAttribute("x", n.r + 3); t.setAttribute("y", 3.5);
+    const tip = document.createElementNS(SVGNS, "title");
+    tip.textContent = n.kind === "paper" ? `${n.title} (${n.id})` : `${n.label}: mentioned in ${n.papers} papers`;
+    g.append(c, t, tip); n.el = g; ng.appendChild(g);
+    g.addEventListener("pointerenter", () => focusNode(n));
+    g.addEventListener("pointerleave", () => focusNode(G.sel));
+    g.addEventListener("pointerdown", ev => startDrag(ev, n));
+  });
+  positions();
+}
+function positions() {
+  G.edges.forEach(e => { const a = G.byId[e.source], b = G.byId[e.target];
+    e.el.setAttribute("x1", a.x); e.el.setAttribute("y1", a.y); e.el.setAttribute("x2", b.x); e.el.setAttribute("y2", b.y); });
+  G.nodes.forEach(n => n.el.setAttribute("transform", `translate(${n.x},${n.y})`));
+}
+function simulate(steps) {
+  let alpha = 1; const W = 900, H = 640;
+  const tick = () => {
+    const N = G.nodes;
+    for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) {   // repulsion
+      const a = N[i], b = N[j]; let dx = b.x - a.x, dy = b.y - a.y; let d2 = dx * dx + dy * dy || 0.01;
+      const min = a.r + b.r + 22; const f = (d2 < min * min ? 9000 : 4200) / d2 * alpha;
+      const d = Math.sqrt(d2); dx /= d; dy /= d; a.vx -= dx * f; a.vy -= dy * f; b.vx += dx * f; b.vy += dy * f; }
+    G.edges.forEach(e => { const a = G.byId[e.source], b = G.byId[e.target];          // springs
+      const dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) || 0.01;
+      const len = e.kind === "names" ? 140 : 110; const f = (d - len) * 0.01 * alpha;
+      a.vx += dx / d * f; a.vy += dy / d * f; b.vx -= dx / d * f; b.vy -= dy / d * f; });
+    N.forEach(n => { n.vx += (W / 2 - n.x) * 0.0015 * alpha; n.vy += (H / 2 - n.y) * 0.0015 * alpha;   // centering
+      if (n === G.drag) { n.vx = n.vy = 0; return; }
+      n.vx *= 0.82; n.vy *= 0.82; n.x += Math.max(-12, Math.min(12, n.vx)); n.y += Math.max(-12, Math.min(12, n.vy)); });
+    positions(); alpha *= 0.985; steps--;
+    if (steps > 0 && alpha > 0.02) requestAnimationFrame(tick); else { G.running = false; if (G.autofit) { G.autofit = false; fitView(); } }
+  };
+  if (!G.running) { G.running = true; requestAnimationFrame(tick); }
+}
+function focusNode(n) {
+  const svg = $("#gsvg");
+  G.nodes.forEach(x => x.el.classList.remove("hl")); G.edges.forEach(e => e.el.classList.remove("hl"));
+  if (!n) { svg.classList.remove("focus"); return; }
+  svg.classList.add("focus"); n.el.classList.add("hl");
+  G.edges.forEach(e => { if (e.source === n.id || e.target === n.id) { e.el.classList.add("hl"); G.byId[e.source].el.classList.add("hl"); G.byId[e.target].el.classList.add("hl"); } });
+}
+function fitView() {   // zoom so every node fits the panel
+  if (!G.nodes.length) return;
+  const xs = G.nodes.map(n => n.x), ys = G.nodes.map(n => n.y), pad = 60;
+  const x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad + 60, y0 = Math.min(...ys) - pad, y1 = Math.max(...ys) + pad;
+  G.k = Math.min(900 / (x1 - x0), 640 / (y1 - y0), 2.2);
+  G.tx = (900 - (x1 - x0) * G.k) / 2 - x0 * G.k; G.ty = (640 - (y1 - y0) * G.k) / 2 - y0 * G.k; applyView();
+}
+function applyView() { $("#gview").setAttribute("transform", `translate(${G.tx},${G.ty}) scale(${G.k})`); }
+function svgPoint(ev) { const r = $("#gsvg").getBoundingClientRect(); const s = 900 / r.width;
+  return {x: ((ev.clientX - r.left) * s - G.tx) / G.k, y: ((ev.clientY - r.top) * s - G.ty) / G.k, s}; }
+function startDrag(ev, n) {
+  ev.stopPropagation(); const start = {x: ev.clientX, y: ev.clientY}; G.drag = n; n.el.setPointerCapture(ev.pointerId);
+  const move = e => { const p = svgPoint(e); n.x = p.x; n.y = p.y; positions(); };
+  const up = e => { n.el.removeEventListener("pointermove", move); n.el.removeEventListener("pointerup", up); G.drag = null;
+    if (Math.abs(e.clientX - start.x) + Math.abs(e.clientY - start.y) < 4) selectNode(n); else simulate(60); };
+  n.el.addEventListener("pointermove", move); n.el.addEventListener("pointerup", up);
+}
+function selectNode(n) {
+  if (G.sel) G.sel.el.classList.remove("sel");
+  G.sel = n; if (n) { n.el.classList.add("sel"); focusNode(n); lookup(n.kind === "paper" ? n.id : n.label, false); }
+}
+(() => {   // pan and zoom
+  const svg = $("#gsvg");
+  svg.addEventListener("pointerdown", ev => {
+    if (ev.target.closest("g.node")) return;
+    const s0 = {x: ev.clientX, y: ev.clientY, tx: G.tx, ty: G.ty}; svg.classList.add("panning"); svg.setPointerCapture(ev.pointerId);
+    const sc = 900 / svg.getBoundingClientRect().width;
+    const move = e => { G.tx = s0.tx + (e.clientX - s0.x) * sc; G.ty = s0.ty + (e.clientY - s0.y) * sc; applyView(); };
+    const up = e => { svg.removeEventListener("pointermove", move); svg.removeEventListener("pointerup", up); svg.classList.remove("panning");
+      if (Math.abs(e.clientX - s0.x) + Math.abs(e.clientY - s0.y) < 4) { selectNode(null); focusNode(null); } };
+    svg.addEventListener("pointermove", move); svg.addEventListener("pointerup", up);
+  });
+  svg.addEventListener("wheel", ev => { ev.preventDefault(); const p = svgPoint(ev);
+    const k = Math.max(0.35, Math.min(4, G.k * (ev.deltaY < 0 ? 1.12 : 1 / 1.12)));
+    G.tx -= p.x * (k - G.k); G.ty -= p.y * (k - G.k); G.k = k; applyView(); }, {passive: false});
+})();
+$("#gfit").onclick = () => fitView();
+$("#gmin").onchange = () => loadGraphTop();
+
+async function lookup(name, fromSearch = true) {
+  $("#gq").value = /^\d{4}\.\d{4,5}$/.test(name) ? "" : name; const box = $("#gres");
   box.innerHTML = `<span class="spinner"></span>`;
   const r = await api("/api/graph?name=" + encodeURIComponent(name));
   const l = r.lookup;
+  if (fromSearch && l.found) {   // light up the node if it is drawn
+    const n = G.nodes.find(x => (l.paper_id && x.id === l.paper_id) || (x.kind === "entity" && x.label.toLowerCase() === String(l.node).toLowerCase()));
+    if (n) { if (G.sel) G.sel.el.classList.remove("sel"); G.sel = n; n.el.classList.add("sel"); focusNode(n); }
+  }
   if (!l.found) {
     box.innerHTML = `<h3>"${esc(name)}" is not a node in the graph</h3>
       ${l.did_you_mean?.length ? `<p>Did you mean: ${l.did_you_mean.map(n => `<button class="entity" data-n="${esc(n)}">${esc(n)}</button>`).join(" ")}</p>` : ""}
       <p class="small muted">A passage search points to: ${(l.passage_search_points_to || []).map(arxiv).join(", ") || "nothing"}.
-      This is the feedback Solution D's agent gets when a lookup fails.</p>`;
+      This is the feedback Solution D's agent gets when a lookup fails, and it tries again with it.</p>`;
   } else if (r.neighbors?.papers) {
     const n = r.neighbors;
-    box.innerHTML = `<h3>${esc(n.node)} · mentioned in ${n.n_papers} paper${n.n_papers === 1 ? "" : "s"}</h3>
-      ${l.is_indexed_paper ? `<p class="small">This is the name of an indexed paper: ${arxiv(l.is_indexed_paper)}</p>` : ""}
-      <table><tr><th>Paper</th><th>Section</th><th>Where it says so</th><th class="num">Mentions</th></tr>
-      ${n.papers.map(p => `<tr><td>${arxiv(p.paper_id)}<br><span class="small">${esc(p.title)}</span></td><td class="small">${esc(p.section)}</td>
-        <td class="small">${esc(p.text)}</td><td class="num">${p.mentions}</td></tr>`).join("")}</table>`;
+    box.innerHTML = `<h3>${esc(n.node)}</h3><p class="small muted">Mentioned in ${n.n_papers} paper${n.n_papers === 1 ? "" : "s"}.
+      ${l.is_indexed_paper ? ` It is also the name of an indexed paper: ${arxiv(l.is_indexed_paper)}.` : ""}</p>
+      <div class="list">${n.papers.map(p => `<div><span class="small">${arxiv(p.paper_id)} · ${p.mentions} mention${p.mentions === 1 ? "" : "s"} · <span class="muted">${esc(p.section)}</span></span><br>
+        <b class="small">${esc(p.title)}</b><div class="small">“${esc(p.text)}”</div></div>`).join("")}</div>`;
   } else {
     const n = r.neighbors || {};
-    box.innerHTML = `<h3>${esc(n.title || name)} ${n.paper_id ? arxiv(n.paper_id) : ""}</h3>
-      <p class="small"><b>Mentions:</b> ${(n.mentions || []).map(m => `<button class="entity" data-n="${esc(m)}">${esc(m)}</button>`).join(" ")}</p>
-      <p class="small"><b>Names these indexed papers:</b> ${(n.names_papers || []).map(arxiv).join(", ") || "none"} ·
+    box.innerHTML = `<h3>${esc(n.title || name)}</h3><p class="small">${n.paper_id ? arxiv(n.paper_id) : ""}</p>
+      <p class="small"><b>Mentions most:</b><br>${(n.mentions || []).map(m => `<button class="entity" data-n="${esc(m)}">${esc(m)}</button>`).join(" ") || "nothing"}</p>
+      <p class="small"><b>Names these indexed papers:</b> ${(n.names_papers || []).map(arxiv).join(", ") || "none"}<br>
         <b>Named by:</b> ${(n.named_by || []).map(arxiv).join(", ") || "none"}</p>`;
   }
   box.querySelectorAll("[data-n]").forEach(b => b.onclick = () => lookup(b.dataset.n));
