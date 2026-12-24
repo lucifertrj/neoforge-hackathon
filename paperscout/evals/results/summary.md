@@ -12,3 +12,7 @@
 | solution_b | compare | 4 | 3/4 | 0 | 2500 | 10.3 |
 | solution_b | new | 4 | 0/4 | 1 | 2716 | 5.7 |
 | solution_b | all | 12 | 7/12 | 2 | 2494 | 7.3 |
+| solution_c | single | 4 | 4/4 | 0 | 2298 | 4.8 |
+| solution_c | compare | 4 | 4/4 | 0 | 3600 | 11.9 |
+| solution_c | new | 4 | 4/4 | 0 | 12350 | 39.9 |
+| solution_c | all | 12 | 12/12 | 0 | 6083 | 18.8 |

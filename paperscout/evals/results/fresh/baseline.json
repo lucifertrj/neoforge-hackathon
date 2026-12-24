@@ -1,0 +1,280 @@
+[
+  {
+    "approach": "baseline",
+    "question": "Which datasets does MemInsight use in its experiments?",
+    "answer": "MemInsight uses two benchmarks in its experiments: LLM-REDIAL [2] and LoCoMo [2].",
+    "references": [
+      {
+        "n": 2,
+        "paper_id": "2503.21760",
+        "title": "MemInsight: Autonomous Memory Augmentation for LLM Agents",
+        "section": "4.1 Datasets",
+        "url": "https://arxiv.org/abs/2503.21760"
+      }
+    ],
+    "retrieved": [
+      {
+        "paper_id": "2503.21760",
+        "section": "3 Autonomous Memory Augmentation",
+        "score": 0.772
+      },
+      {
+        "paper_id": "2503.21760",
+        "section": "4.1 Datasets",
+        "score": 0.744
+      },
+      {
+        "paper_id": "2503.21760",
+        "section": "6 Conclusion",
+        "score": 0.742
+      },
+      {
+        "paper_id": "2503.21760",
+        "section": "Front matter",
+        "score": 0.738
+      },
+      {
+        "paper_id": "2503.21760",
+        "section": "29.1 Embedding-Based Retrieval",
+        "score": 0.737
+      }
+    ],
+    "llm_calls": 1,
+    "tokens": 1631,
+    "seconds": 5.5,
+    "id": "f1",
+    "type": "single",
+    "paper_hit": true,
+    "says_not_found": false
+  },
+  {
+    "approach": "baseline",
+    "question": "What is the experience-following property that the memory management study found in LLM agents?",
+    "answer": "The experience-following property refers to high similarity between a task input and the input in a retrieved memory record often resulting in highly similar agent outputs [4].",
+    "references": [
+      {
+        "n": 4,
+        "paper_id": "2505.16067",
+        "title": "How Memory Management Impacts LLM Agents: An Empirical Study of Experience-Following Behavior",
+        "section": "Abstract",
+        "url": "https://arxiv.org/abs/2505.16067"
+      }
+    ],
+    "retrieved": [
+      {
+        "paper_id": "2505.16067",
+        "section": "Front matter",
+        "score": 0.926
+      },
+      {
+        "paper_id": "2505.16067",
+        "section": "6 Conclusion",
+        "score": 0.923
+      },
+      {
+        "paper_id": "2505.16067",
+        "section": "1 Introduction",
+        "score": 0.898
+      },
+      {
+        "paper_id": "2505.16067",
+        "section": "Abstract",
+        "score": 0.896
+      },
+      {
+        "paper_id": "2505.16067",
+        "section": "1 Introduction",
+        "score": 0.894
+      }
+    ],
+    "llm_calls": 1,
+    "tokens": 1642,
+    "seconds": 2.5,
+    "id": "f2",
+    "type": "single",
+    "paper_hit": true,
+    "says_not_found": false
+  },
+  {
+    "approach": "baseline",
+    "question": "How do AriGraph and MemOrb differ in how they store an agent's memories?",
+    "answer": "AriGraph integrates both semantic knowledge graphs and episodic memory, storing structured and unstructured data [2]. In contrast, MemOrb uses a reflection-centered approach to distill policy reflections from conversations into a shared, schema-free memory bank [3][1]. This allows for continual cross-user learning without the need for predefined schemas or complex model updates.",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2509.18713",
+        "title": "MemOrb: A Plug-and-Play Verbal-Reinforcement Memory Layer for E-Commerce Customer Service",
+        "section": "2 R ELATED WORK",
+        "url": "https://arxiv.org/abs/2509.18713"
+      },
+      {
+        "n": 2,
+        "paper_id": "2407.04363",
+        "title": "AriGraph: Learning Knowledge Graph World Models with Episodic Memory for LLM Agents",
+        "section": "1 Introduction",
+        "url": "https://arxiv.org/abs/2407.04363"
+      },
+      {
+        "n": 3,
+        "paper_id": "2509.18713",
+        "title": "MemOrb: A Plug-and-Play Verbal-Reinforcement Memory Layer for E-Commerce Customer Service",
+        "section": "2 R ELATED WORK",
+        "url": "https://arxiv.org/abs/2509.18713"
+      }
+    ],
+    "retrieved": [
+      {
+        "paper_id": "2509.18713",
+        "section": "2 R ELATED WORK",
+        "score": 0.811
+      },
+      {
+        "paper_id": "2407.04363",
+        "section": "1 Introduction",
+        "score": 0.803
+      },
+      {
+        "paper_id": "2509.18713",
+        "section": "2 R ELATED WORK",
+        "score": 0.803
+      },
+      {
+        "paper_id": "2407.04363",
+        "section": "6 Related work",
+        "score": 0.8
+      },
+      {
+        "paper_id": "2509.18713",
+        "section": "4 E XPERIMENTS",
+        "score": 0.797
+      }
+    ],
+    "llm_calls": 1,
+    "tokens": 2339,
+    "seconds": 4.7,
+    "id": "f3",
+    "type": "compare",
+    "paper_hit": true,
+    "says_not_found": false
+  },
+  {
+    "approach": "baseline",
+    "question": "Compare how FluxMem and MemDream decide what an agent should remember.",
+    "answer": "The indexed papers don't answer this.",
+    "references": [],
+    "retrieved": [
+      {
+        "paper_id": "2609.34545",
+        "section": "15 Appendix Contents",
+        "score": 0.81
+      },
+      {
+        "paper_id": "2602.14038",
+        "section": "4.5. Case Studies",
+        "score": 0.803
+      },
+      {
+        "paper_id": "2609.34545",
+        "section": "5 Conclusion",
+        "score": 0.798
+      },
+      {
+        "paper_id": "2602.14038",
+        "section": "4.2. Overall Performance",
+        "score": 0.795
+      },
+      {
+        "paper_id": "2602.14038",
+        "section": "E. Additional Experimental Results",
+        "score": 0.794
+      }
+    ],
+    "llm_calls": 1,
+    "tokens": 1834,
+    "seconds": 1.7,
+    "id": "f4",
+    "type": "compare",
+    "paper_hit": false,
+    "says_not_found": true
+  },
+  {
+    "approach": "baseline",
+    "question": "In the Reflexion paper, how does the agent use verbal feedback as memory?",
+    "answer": "The indexed papers don't answer this.",
+    "references": [],
+    "retrieved": [
+      {
+        "paper_id": "2607.28272",
+        "section": "1 Introduction",
+        "score": 0.796
+      },
+      {
+        "paper_id": "2610.35089",
+        "section": "4 Task",
+        "score": 0.784
+      },
+      {
+        "paper_id": "2610.25119",
+        "section": "Related Work",
+        "score": 0.782
+      },
+      {
+        "paper_id": "2605.18421",
+        "section": "3.1 Agents with Memory Mechanisms",
+        "score": 0.775
+      },
+      {
+        "paper_id": "2605.06716",
+        "section": "4.3 Experience",
+        "score": 0.771
+      }
+    ],
+    "llm_calls": 1,
+    "tokens": 1967,
+    "seconds": 1.8,
+    "id": "f5",
+    "type": "new",
+    "paper_hit": false,
+    "says_not_found": true
+  },
+  {
+    "approach": "baseline",
+    "question": "What does the MemoryBank paper use to decide how memories are forgotten or reinforced?",
+    "answer": "The indexed papers don't answer this.",
+    "references": [],
+    "retrieved": [
+      {
+        "paper_id": "2610.35089",
+        "section": "7.4 Evaluation Metrics and Failure Modes",
+        "score": 0.774
+      },
+      {
+        "paper_id": "2610.35089",
+        "section": "2.2 Foundations, Forms, and Roles of Memory",
+        "score": 0.77
+      },
+      {
+        "paper_id": "2610.35089",
+        "section": "2.2 Foundations, Forms, and Roles of Memory",
+        "score": 0.768
+      },
+      {
+        "paper_id": "2610.35089",
+        "section": "2.2 Foundations, Forms, and Roles of Memory",
+        "score": 0.755
+      },
+      {
+        "paper_id": "2608.15008",
+        "section": "Method",
+        "score": 0.755
+      }
+    ],
+    "llm_calls": 1,
+    "tokens": 2196,
+    "seconds": 2.0,
+    "id": "f6",
+    "type": "new",
+    "paper_hit": false,
+    "says_not_found": true
+  }
+]

@@ -1,7 +1,11 @@
 # What a better version would change
 
-This first draft has three approaches: plain RAG, a corrective workflow (Solution A) and a tool-calling agent
+The first draft had three approaches: plain RAG, a corrective workflow (Solution A) and a tool-calling agent
 (Solution B). Each has a clear weak spot, and each item below goes after one of them.
+
+**Status:** items 1, 2, 3 and the hybrid-search half of 4 are now built as Solution C
+(`paperscout/solution_c_router_agent.py`); see the README for its results. Still to do: the reranker, Docling as
+the default for every paper (5), and items 6 and 7.
 
 ## 1. Make the agent read both sides of a comparison
 
