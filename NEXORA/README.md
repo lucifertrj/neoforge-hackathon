@@ -1,3 +1,12 @@
+# TEAM:
+SHASHANK DP
+KUSHAL
+PURNITH
+VARSHITH
+
+# LIVE DEMO LINK
+https://nexora-psi-wheat.vercel.app/
+
 # NEXORA — Customer Support Agent with Human Approval Step
 
 A complete, runnable college mini-project demonstrating an **AI-powered customer support agent** built with **Python 3.11**, **Streamlit**, **SQLite**, and the **Google Gemini API** — engineered with strict **human-in-the-loop (HITL) security controls** so an AI model can **never** directly approve or execute refunds.
