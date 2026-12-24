@@ -17,11 +17,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from paperscout import baseline, solution_a_corrective, solution_b_agent, solution_c_router_agent, tools  # noqa: E402
+from paperscout import (baseline, solution_a_corrective, solution_b_agent, solution_c_router_agent,  # noqa: E402
+                        solution_d_graph_agent, tools)
 
 HERE = Path(__file__).resolve().parent
 APPROACHES = {"baseline": baseline.run, "solution_a": solution_a_corrective.run, "solution_b": solution_b_agent.run,
-              "solution_c": solution_c_router_agent.run}
+              "solution_c": solution_c_router_agent.run, "solution_d": solution_d_graph_agent.run}
 RESULTS = HERE / "results"
 REFUSALS = ("don't answer this", "could not find", "not in the index", "not indexed", "only read its abstract")
 
@@ -50,8 +51,11 @@ def main() -> None:
             r["id"], r["type"] = q["id"], q["type"]
             r["paper_hit"] = bool(cited & set(q["expected_papers"])) if q["expected_papers"] else None
             r["says_not_found"] = any(s in r["answer"].lower() for s in REFUSALS)
+            # share of the expected papers the answer cites (matters for "which papers ..." questions)
+            r["recall"] = round(len(cited & set(q["expected_papers"])) / len(q["expected_papers"]), 2) if q["expected_papers"] else None
+            r["extra"] = sorted(cited - set(q["expected_papers"]))
             results.append(r)
-            print(f"{name:11} {q['id']:4} {q['type']:8} hit={r['paper_hit']!s:5} {r['tokens']:6} tok {r['seconds']:6}s")
+            print(f"{name:11} {q['id']:4} {q['type']:8} hit={r['paper_hit']!s:5} recall={r['recall']} {r['tokens']:6} tok {r['seconds']:6}s")
         (RESULTS / f"{name}.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     summarize()
 
@@ -64,17 +68,21 @@ def summarize() -> None:
         if not f.exists():
             continue
         results = json.loads(f.read_text(encoding="utf-8"))
-        for t in ("single", "compare", "new", "all"):
+        for t in ("single", "compare", "new", "list", "all"):
             sub = [r for r in results if t == "all" or r["type"] == t]
+            if not sub:
+                continue
+            rec = [r["recall"] for r in sub if r.get("recall") is not None]
             hits = [r["paper_hit"] for r in sub if r["paper_hit"] is not None]
             rows.append({"approach": name, "type": t, "n": len(sub),
                          "paper_hit": f"{sum(hits)}/{len(hits)}" if hits else "-",
+                         "recall": f"{statistics.mean(rec):.0%}" if rec else "-",
                          "says_not_found": sum(r["says_not_found"] for r in sub),
                          "avg_tokens": round(statistics.mean(r["tokens"] for r in sub)),
                          "avg_seconds": round(statistics.mean(r["seconds"] for r in sub), 1)})
-    lines = ["| approach | questions | n | paper hit | says not found | avg tokens | avg seconds |",
-             "|---|---|---|---|---|---|---|"]
-    lines += [f"| {r['approach']} | {r['type']} | {r['n']} | {r['paper_hit']} | {r['says_not_found']} | "
+    lines = ["| approach | questions | n | paper hit | paper recall | says not found | avg tokens | avg seconds |",
+             "|---|---|---|---|---|---|---|---|"]
+    lines += [f"| {r['approach']} | {r['type']} | {r['n']} | {r['paper_hit']} | {r['recall']} | {r['says_not_found']} | "
               f"{r['avg_tokens']} | {r['avg_seconds']} |" for r in rows]
     (RESULTS / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))

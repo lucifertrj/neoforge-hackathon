@@ -3,7 +3,8 @@
 Uses the public arXiv API (export.arxiv.org) and waits 3 seconds between
 requests, as the arXiv API terms of use ask.
 
-    python -m paperscout.fetch_papers --max 24
+    python -m paperscout.fetch_papers            # the exact 24 papers in data/papers.json (what we evaluated on)
+    python -m paperscout.fetch_papers --search   # search arXiv again (newer papers; the eval questions may not fit)
 """
 from __future__ import annotations
 
@@ -70,11 +71,17 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--query", default=DEFAULT_QUERY)
     ap.add_argument("--max", type=int, default=24)
+    ap.add_argument("--search", action="store_true", help="search arXiv again instead of using data/papers.json")
     args = ap.parse_args()
 
     PDF_DIR.mkdir(parents=True, exist_ok=True)
-    papers = search(args.query, args.max)
-    print(f"arXiv returned {len(papers)} papers")
+    listed = DATA_DIR / "papers.json"
+    if listed.exists() and not args.search:
+        papers = json.loads(listed.read_text(encoding="utf-8"))
+        print(f"downloading the {len(papers)} papers listed in {listed.name}")
+    else:
+        papers = search(args.query, args.max)
+        print(f"arXiv returned {len(papers)} papers")
     for p in papers:
         out = PDF_DIR / f"{p['paper_id']}.pdf"
         if out.exists():

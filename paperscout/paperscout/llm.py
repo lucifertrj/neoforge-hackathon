@@ -10,12 +10,20 @@ from functools import lru_cache
 
 from .config import LLM_API_KEY, LLM_BASE_URL, LLM_MODEL
 
+# Current settings. The web demo can change them while running (configure()).
+SETTINGS = {"base_url": LLM_BASE_URL, "api_key": LLM_API_KEY, "model": LLM_MODEL}
+
 
 @lru_cache(maxsize=1)
 def _client():
     from openai import OpenAI
 
-    return OpenAI(base_url=LLM_BASE_URL, api_key=LLM_API_KEY, timeout=300)
+    return OpenAI(base_url=SETTINGS["base_url"], api_key=SETTINGS["api_key"], timeout=300)
+
+
+def configure(base_url: str, api_key: str, model: str) -> None:
+    SETTINGS.update(base_url=base_url, api_key=api_key or "none", model=model)
+    _client.cache_clear()
 
 
 @dataclass
@@ -34,7 +42,7 @@ class Usage:
 def chat(messages: list[dict], usage: Usage | None = None, tools: list | None = None, temperature: float = 0.0):
     """Returns the assistant message object. Adds token counts and time to `usage`."""
     t = time.time()
-    kwargs = {"model": LLM_MODEL, "messages": messages, "temperature": temperature}
+    kwargs = {"model": SETTINGS["model"], "messages": messages, "temperature": temperature}
     if tools:
         kwargs["tools"] = tools
     resp = _client().chat.completions.create(**kwargs)

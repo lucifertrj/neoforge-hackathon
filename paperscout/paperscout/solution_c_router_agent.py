@@ -6,7 +6,7 @@
      - two or more indexed papers  -> "compare": agent
      - a paper that is not indexed -> "new": agent
 2. Agent (LLM chooses tools): search_index, read_section, find_paper, find_on_arxiv, add_paper.
-   Up to 6 tool calls.
+   Up to 5 tool calls (the case study's cap).
 3. Guards (code, not the prompt):
      - a comparison may not be answered before the agent has read from EACH named paper
      - a question about a missing paper may not be answered before that paper has been added and read
@@ -27,7 +27,7 @@ from . import tools
 from .baseline import answer_from, show
 from .llm import Usage, chat
 
-MAX_TOOL_CALLS = 6
+MAX_TOOL_CALLS = 5  # the case study: "Cap the loop at 5 tool calls"
 NAME_TOKEN = re.compile(r"\b[A-Z][A-Za-z0-9]*[A-Z0-9\-][A-Za-z0-9\-]*[A-Za-z0-9]\b")
 NAMED_PHRASE = re.compile(r"\b(?:the|original)\s+((?:[A-Z][\w\-]*\s+){0,3}[A-Z][\w\-]*|[a-z][a-z\- ]{2,40}?)"
                           r"\s+(?:paper|benchmark|attack|framework|method|survey)\b")
@@ -63,7 +63,7 @@ Tools:
 - find_paper(name): which indexed paper a name refers to.
 - find_on_arxiv(name): find a paper that is NOT indexed, by its name.
 - add_paper(arxiv_id): download and index that paper, so you can search and read it.
-At most 6 tool calls. Read from EVERY paper the question is about before answering.
+At most 5 tool calls. Read from EVERY paper the question is about before answering.
 
 Answer rules:
 - Use only what the tools returned. Cite each claim as (paper_id, section), e.g. (2507.22925, 3.1 Memory Storage).

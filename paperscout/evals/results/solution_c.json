@@ -27,11 +27,13 @@
     ],
     "llm_calls": 1,
     "tokens": 2204,
-    "seconds": 7.3,
+    "seconds": 6.9,
     "id": "s1",
     "type": "single",
     "paper_hit": true,
-    "says_not_found": false
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
   },
   {
     "approach": "solution_c_router_agent",
@@ -68,11 +70,13 @@
     ],
     "llm_calls": 1,
     "tokens": 1891,
-    "seconds": 4.1,
+    "seconds": 4.0,
     "id": "s2",
     "type": "single",
     "paper_hit": true,
-    "says_not_found": false
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
   },
   {
     "approach": "solution_c_router_agent",
@@ -102,11 +106,13 @@
     ],
     "llm_calls": 1,
     "tokens": 2054,
-    "seconds": 2.9,
+    "seconds": 2.8,
     "id": "s3",
     "type": "single",
     "paper_hit": true,
-    "says_not_found": false
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
   },
   {
     "approach": "solution_c_router_agent",
@@ -147,7 +153,9 @@
     "id": "s4",
     "type": "single",
     "paper_hit": true,
-    "says_not_found": false
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
   },
   {
     "approach": "solution_c_router_agent",
@@ -160,7 +168,7 @@
       },
       "external": []
     },
-    "answer": "EvoMemBench evaluates how agent memory evolves within and across episodes by combining settings of memory scope (in-episode vs. cross-episode) and content (knowledge-oriented vs. execution-oriented), providing a unified testbed for adaptive agent memory (2605.18421, 6). In contrast, Evo-Memory focuses on evaluating self-evolving memory in LLM agents by restructing datasets into streaming task sequences, enabling the study of how agents reuse and evolve memory over time (2511.20857, 3).",
+    "answer": "EvoMemBench evaluates how agent memory evolves within and across episodes by combining different axes of memory scope and content (2605.18421, 6). In contrast, Evo-Memory focuses on evaluating self-evolving memory in LLM agents through a unified benchmark that studies the retrieval, integration, and updating of knowledge over time (2511.20857, 3).",
     "references": [
       {
         "n": 1,
@@ -192,12 +200,14 @@
     "forced": 0,
     "dropped_citations": [],
     "llm_calls": 2,
-    "tokens": 2546,
-    "seconds": 8.1,
+    "tokens": 2515,
+    "seconds": 6.5,
     "id": "c1",
     "type": "compare",
     "paper_hit": true,
-    "says_not_found": false
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
   },
   {
     "approach": "solution_c_router_agent",
@@ -210,7 +220,7 @@
       },
       "external": []
     },
-    "answer": "The MEXTRA attack and the ADAM attack differ in their approach to extracting private data from an agent's memory. MEXTRA involves attacking prompt design, where tailored prompts are generated based on different levels of knowledge about the agent (2502.13172, 4.1 Experiments Setup). In contrast, ADAM uses adaptive querying and leverages active learning to iteratively refine queries that prioritize those more likely to extract private information (2604.09747, 1. Introduction). Additionally, while MEXTRA can be mitigated by query rewriting due to its surface-level nature, ADAM's semantic-level approach makes such strategies ineffective because the semantics of the queries remain unchanged (2604.09747, F. Defense example).",
+    "answer": "The MEXTRA attack and the ADAM attack differ in their approach to extracting private data from an agent's memory. MEXTRA involves attacking prompt design, where tailored prompts are generated based on different levels of knowledge about the agent (2502.13172, 4.1 Experiments Setup). In contrast, ADAM uses adaptive querying and leverages active learning to iteratively refine its queries based on observed responses, aiming to estimate the underlying data distribution of the victim agent's memory (2604.09747, 1. Introduction).\n\nMoreover, MEXTRA does not rely on semantic-level manipulation but rather focuses on prompt design (2502.13172, 8 Conclusion). On the other hand, ADAM explicitly estimates the data distribution and uses this information to generate more effective queries, making it harder for simple rewriting strategies to mitigate its impact (2604.09747, F. Defense example).",
     "references": [
       {
         "n": 1,
@@ -252,12 +262,14 @@
     "forced": 0,
     "dropped_citations": [],
     "llm_calls": 2,
-    "tokens": 4062,
-    "seconds": 14.0,
+    "tokens": 4101,
+    "seconds": 14.6,
     "id": "c2",
     "type": "compare",
     "paper_hit": true,
-    "says_not_found": false
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
   },
   {
     "approach": "solution_c_router_agent",
@@ -270,7 +282,7 @@
       },
       "external": []
     },
-    "answer": "The H-MEM hierarchy organizes memory into four levels: Domain Layer, Category Layer, Memory Trace Layer, and Episode Layer (2507.22925, 3.1 Memory Storage). This structure is designed to progressively refine the organization of memory based on semantic abstraction, similar to a document's sections and subsections.\n\nIn contrast, HiCoMER focuses on hierarchical collaborative memory for validity-aware retrieval in LLM agents. It addresses challenges related to both within-group hierarchical conflicts and cross-time validity changes (2609.30289, 1 Introduction). HiCoMER uses three components: a Hierarchical Memory Conflict Updater, a Validity-Aware Memory Retriever, and a Memory-Grounded Answer Generator (2609.30289, Method).\n\nThus, while H-MEM organizes memory hierarchically for efficient storage and retrieval based on semantic abstraction, HiCoMER emphasizes maintaining the validity of memories in collaborative settings to ensure that currently valid information is prioritized during retrieval.",
+    "answer": "The H-MEM hierarchy organizes memory into four levels: Domain Layer, Category Layer, Memory Trace Layer, and Episode Layer (2507.22925, 3.1 Memory Storage). This structure is designed to progressively refine the organization of memory based on semantic abstraction, similar to a document's sections and subsections.\n\nIn contrast, HiCoMER focuses on hierarchical collaborative memory for validity-aware retrieval in LLM agents. It addresses both within-group hierarchical conflicts and cross-time validity changes (2609.30289, 1 Introduction). HiCoMER does not explicitly describe a similar four-level hierarchy but emphasizes maintaining memory consistency through a trainable hierarchical conflict updater and retrieving currently valid memories via a validity-aware scorer.\n\nThus, while H-MEM organizes memory hierarchically to enhance systematic storage and retrieval based on semantic abstraction, HiCoMER prioritizes the validity of retrieved memories in collaborative settings.",
     "references": [
       {
         "n": 1,
@@ -292,8 +304,8 @@
         "step": 1,
         "tool": "search_index",
         "args": {
-          "paper_id": "2507.22925",
-          "query": "H-MEM hierarchy"
+          "query": "H-MEM hierarchy",
+          "paper_id": "2507.22925"
         },
         "result": "2507.22925 / 3.1 Memory Storage; 2507.22925 / 1 Introduction; 2507.22925 / 5 Conclusion and Future Work; 2507.22925 / 3.2 Memory Retrieval; 2507.22925 / 23.29 DeepSeek-R1"
       },
@@ -312,12 +324,14 @@
     "forced": 0,
     "dropped_citations": [],
     "llm_calls": 2,
-    "tokens": 4199,
-    "seconds": 15.9,
+    "tokens": 4175,
+    "seconds": 14.5,
     "id": "c3",
     "type": "compare",
     "paper_hit": true,
-    "says_not_found": false
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
   },
   {
     "approach": "solution_c_router_agent",
@@ -330,7 +344,7 @@
       },
       "external": []
     },
-    "answer": "PM-Bench evaluates prospective memory as a dynamic decision problem, requiring agents to maintain intentions under distraction and dynamically changing task states (2607.12385, 3.1 Scenario Design). In contrast, H2HMem focuses on multimodal memory in human-human interactions, where agents must build and use memory from both text and visual information during conversations (2606.09461, 2 Agent(Observing & Recording)).",
+    "answer": "PM-Bench evaluates prospective memory as a dynamic decision problem, where agents must maintain intentions under distraction and dynamically changing task states (2607.12385, 3.1 Scenario Design). In contrast, H2HMem focuses on multimodal memory in human-human interactions, assessing an agent's ability to observe and record visual information from conversations (2606.09461, 2 Agent(Observing & Recording)). PM-Bench emphasizes proactive and selective monitoring under ongoing activities, while H2HMem tests the recall of visual and textual information in naturalistic settings.",
     "references": [
       {
         "n": 1,
@@ -372,12 +386,14 @@
     "forced": 0,
     "dropped_citations": [],
     "llm_calls": 2,
-    "tokens": 3595,
-    "seconds": 9.6,
+    "tokens": 3623,
+    "seconds": 11.3,
     "id": "c4",
     "type": "compare",
     "paper_hit": true,
-    "says_not_found": false
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
   },
   {
     "approach": "solution_c_router_agent",
@@ -389,7 +405,7 @@
         "MemGPT"
       ]
     },
-    "answer": "The original MemGPT paper (2310.08560, Abstract and Introduction) describes virtual context management as a technique that moves information between the main context window and external storage to simulate larger memory resources. This is achieved by paging data in and out of memory, similar to how traditional operating systems manage hierarchical memory. The system intelligently decides which parts of the conversation or document are kept in fast-access main memory and which are moved to slower but more extensive external storage for efficient use.",
+    "answer": "The original MemGPT paper (2310.08560, Abstract and Introduction) describes virtual context management as a technique that moves information between the main context window and external storage to simulate larger memory resources. This approach borrows from hierarchical memory systems in traditional operating systems, where data is paged between fast and slow memory tiers. In MemGPT, this is achieved through function calls that allow LLMs to read and write to external data sources, effectively paging relevant information in and out of the context window as needed.",
     "references": [
       {
         "n": 1,
@@ -431,22 +447,13 @@
         "result": "{'paper_id': '2310.08560', 'status': 'already indexed', 'sections': ['Front matter', 'Abstract', '1. Introduction', '2. MemGPT (MemoryGPT)', '2.1. Main context ( prompt tokens )', '2.2. Queue Manager', '2.3. Function executor (handling of completion tokens )', '2.4. Control flow and function chainin"
       },
       {
-        "step": 4,
-        "tool": "read_section",
-        "args": {
-          "paper_id": "2310.08560",
-          "section": "2.2 Queue Manager"
-        },
-        "result": "{'error': \"no section like '2.2 Queue Manager'\", 'sections': ['Front matter', 'Abstract', '1. Introduction', '2. MemGPT (MemoryGPT)', '2.1. Main context ( prompt tokens )', '2.2. Queue Manager', '2.3. Function executor (handling of completion tokens )', '2.4. Control flow and function chaining', '3."
-      },
-      {
         "step": "guard",
         "missing": [
           "add and read the paper MemGPT (find_on_arxiv, then add_paper, then search_index with its paper_id)"
         ]
       },
       {
-        "step": 5,
+        "step": 4,
         "tool": "search_index",
         "args": {
           "paper_id": "2310.08560",
@@ -455,17 +462,19 @@
         "result": "2310.08560 / Abstract; 2310.08560 / 5. Conclusion; 2310.08560 / 1. Introduction; 2310.08560 / 1. Introduction; 2310.08560 / 3.1. MemGPT for conversational agents"
       }
     ],
-    "tool_calls": 5,
+    "tool_calls": 4,
     "nudges": 2,
     "forced": 0,
     "dropped_citations": [],
-    "llm_calls": 8,
-    "tokens": 11723,
-    "seconds": 35.0,
+    "llm_calls": 7,
+    "tokens": 9648,
+    "seconds": 50.0,
     "id": "n1",
     "type": "new",
     "paper_hit": true,
-    "says_not_found": false
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
   },
   {
     "approach": "solution_c_router_agent",
@@ -477,7 +486,7 @@
         "Generative Agents"
       ]
     },
-    "answer": "The three scores combined to retrieve memories from the memory stream are recency, relevance, and importance (2304.03442, 4.1 Memory and Retrieval). These scores are normalized to the range of [0, 1] using min-max scaling and then weighted equally in the retrieval function: \\(\\alpha \\cdot r + \\beta \\cdot t + \\gamma \\cdot i\\), where all coefficients \\(\\alpha\\), \\(\\beta\\), and \\(\\gamma\\) are set to 1.",
+    "answer": "The three scores combined to retrieve memories from the memory stream are recency, relevance, and importance (2304.03442, 4.1 Memory and Retrieval). These scores are normalized to the range of [0, 1] using min-max scaling and then weighted equally in the retrieval function: \\(\\alpha_{rec} \\cdot recency + \\alpha_{rel} \\cdot relevance + \\alpha_{imp} \\cdot importance\\), where all \\(\\alpha\\)s are set to 1.",
     "references": [
       {
         "n": 1,
@@ -518,12 +527,14 @@
     "forced": 0,
     "dropped_citations": [],
     "llm_calls": 4,
-    "tokens": 8086,
-    "seconds": 30.7,
+    "tokens": 8085,
+    "seconds": 32.6,
     "id": "n2",
     "type": "new",
     "paper_hit": true,
-    "says_not_found": false
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
   },
   {
     "approach": "solution_c_router_agent",
@@ -597,11 +608,13 @@
     "dropped_citations": [],
     "llm_calls": 7,
     "tokens": 17428,
-    "seconds": 58.4,
+    "seconds": 41.2,
     "id": "n3",
     "type": "new",
     "paper_hit": true,
-    "says_not_found": false
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
   },
   {
     "approach": "solution_c_router_agent",
@@ -613,7 +626,7 @@
         "A-MEM"
       ]
     },
-    "answer": "New memory notes in A-MEM are linked to existing ones through a similarity-based retrieval process (2502.12110, 3.2 Link Generation). The system computes similarity scores between the new note and existing notes using their semantic embeddings. It then prompts the LLM to analyze potential connections based on common attributes among the top-k most relevant memories. This approach allows for dynamic and contextually meaningful connections without predefined rules (2502.12110, 3.2 Link Generation).",
+    "answer": "In the A-MEM paper, new memory notes are linked to existing ones through an autonomous link generation mechanism (2502.12110, 3.2 Link Generation). This process uses semantic embeddings for similarity-based retrieval and prompts the LLM to analyze potential connections based on common attributes. The system identifies top-k most relevant memories and then uses these candidates to generate links that go beyond simple similarity metrics, enabling nuanced understanding of relationships (2502.12110, 3.2 Link Generation).",
     "references": [
       {
         "n": 1,
@@ -656,12 +669,12 @@
       },
       {
         "step": 4,
-        "tool": "search_index",
+        "tool": "read_section",
         "args": {
-          "query": "Link Generation",
+          "section": "3.2 Link Generation",
           "paper_id": "2502.12110"
         },
-        "result": "2502.12110 / 3.2 Link Generation; 2502.12110 / 3 Methodolodgy; 2502.12110 / 4.4 Ablation Study; 2502.12110 / 3. Creating relevant categorical tags; 2502.12110 / 1 Introduction"
+        "result": "{'paper_id': '2502.12110', 'title': '', 'section': '3.2 Link Generation'}"
       }
     ],
     "tool_calls": 4,
@@ -669,11 +682,13 @@
     "forced": 0,
     "dropped_citations": [],
     "llm_calls": 6,
-    "tokens": 12161,
-    "seconds": 35.4,
+    "tokens": 11414,
+    "seconds": 38.2,
     "id": "n4",
     "type": "new",
     "paper_hit": true,
-    "says_not_found": false
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
   }
 ]

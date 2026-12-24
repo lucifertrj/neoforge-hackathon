@@ -7,6 +7,11 @@ The first draft had three approaches: plain RAG, a corrective workflow (Solution
 (`paperscout/solution_c_router_agent.py`); see the README for its results. Still to do: the reranker, Docling as
 the default for every paper (5), and items 6 and 7.
 
+Solution D (`paperscout/solution_d_graph_agent.py`) adds a knowledge graph for "which papers ..." questions.
+Next steps for it: entities for ideas, not only names (an LLM pass that tags each chunk with a few concepts, cached
+once per paper); citation edges from each paper's reference list; and a larger collection (a few hundred papers),
+where a graph matters most.
+
 ## 1. Make the agent read both sides of a comparison
 
 **Seen in the first run:** asked how EvoMemBench and Evo-Memory differ, Solution B searched once and answered.

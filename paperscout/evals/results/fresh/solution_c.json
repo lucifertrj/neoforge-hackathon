@@ -27,11 +27,13 @@
     ],
     "llm_calls": 1,
     "tokens": 1354,
-    "seconds": 3.5,
+    "seconds": 7.2,
     "id": "f1",
     "type": "single",
     "paper_hit": true,
-    "says_not_found": false
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
   },
   {
     "approach": "solution_c_router_agent",
@@ -66,11 +68,13 @@
     ],
     "llm_calls": 1,
     "tokens": 1657,
-    "seconds": 4.0,
+    "seconds": 4.2,
     "id": "f2",
     "type": "single",
     "paper_hit": true,
-    "says_not_found": false
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
   },
   {
     "approach": "solution_c_router_agent",
@@ -83,7 +87,7 @@
       },
       "external": []
     },
-    "answer": "AriGraph integrates both semantic and episodic memories from textual observations into a structured knowledge graph (2407.04363, 1). In contrast, MemOrb uses schema-free policy reflections stored in a hybrid SQLite + ChromaDB architecture to enable continual learning without gradient updates (2509.18713, 6). MemOrb's approach is more flexible and scalable, overcoming limitations of predefined schemas found in other memory systems (2509.18713, 2).",
+    "answer": "AriGraph integrates both semantic and episodic memories from textual observations into a knowledge graph structure, providing a structured representation of knowledge (2407.04363, 1 Introduction). In contrast, MemOrb uses schema-free policy reflections stored in a hybrid SQLite + ChromaDB architecture, focusing on lightweight, flexible, and scalable memory management for tasks like customer service (2509.18713, 2 Related Work). MemOrb's approach avoids the limitations of predefined schemas and heavy computational resources required by other methods (2509.18713, 2 Related Work).",
     "references": [
       {
         "n": 1,
@@ -105,8 +109,8 @@
         "step": 1,
         "tool": "search_index",
         "args": {
-          "query": "AriGraph memory storage",
-          "paper_id": "2407.04363"
+          "paper_id": "2407.04363",
+          "query": "AriGraph memory storage"
         },
         "result": "2407.04363 / Method; 2407.04363 / 7 Conclusions; 2407.04363 / 1 Introduction; 2407.04363 / 5.3 Multi-hop Q&A; 2407.04363 / 6 Related work"
       },
@@ -125,12 +129,14 @@
     "forced": 0,
     "dropped_citations": [],
     "llm_calls": 2,
-    "tokens": 4320,
-    "seconds": 11.3,
+    "tokens": 4339,
+    "seconds": 13.0,
     "id": "f3",
     "type": "compare",
     "paper_hit": true,
-    "says_not_found": false
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
   },
   {
     "approach": "solution_c_router_agent",
@@ -143,7 +149,7 @@
       },
       "external": []
     },
-    "answer": "FluxMem selects memory structures based on conversation features for diverse reasoning tasks (2602.14038, 4.5). For instance, it uses linear memory for time-dependent reasoning to preserve chronological order, graph memory for complex relational reasoning by connecting cues across sessions, and hierarchical memory for topic evolution tracking (2602.14038, 4.5).\n\nMemDream, on the other hand, focuses on proactive maintenance of agent memory through self-probing during dream cycles. It identifies and repairs memory weaknesses before real interactions using a three-agent system: Dreamer, Analyst, and Consolidator (2609.34545, 15). This approach supports temporal reasoning and cross-session integration by continuously testing the memory's ability to support future information needs (2609.34545, 15).",
+    "answer": "FluxMem selects memory structures based on conversation features for diverse reasoning tasks (2602.14038, 4.5). For instance, it uses linear memory for time-dependent reasoning to preserve chronological order, graph memory for complex relational reasoning by connecting cues across sessions, and hierarchical memory for topic evolution tracking (2602.14038, 4.5).\n\nMemDream, on the other hand, focuses on proactive maintenance of agent memory through self-probing during background dream cycles. It identifies and repairs memory weaknesses before real interactions using a Dreamer, Analyst, and Consolidator framework (2609.34545, 5). MemDream's approach is more about continuous improvement rather than dynamic selection based on the conversation context at runtime (2609.34545, 15).",
     "references": [
       {
         "n": 1,
@@ -165,8 +171,8 @@
         "step": 1,
         "tool": "search_index",
         "args": {
-          "paper_id": "2602.14038",
-          "query": "FluxMem decides what an agent should remember"
+          "query": "FluxMem decides what an agent should remember",
+          "paper_id": "2602.14038"
         },
         "result": "2602.14038 / 4.5. Case Studies; 2602.14038 / 4.2. Overall Performance; 2602.14038 / 5. Conclusion; 2602.14038 / E. Additional Experimental Results; 2602.14038 / E. Additional Experimental Results"
       },
@@ -185,12 +191,14 @@
     "forced": 0,
     "dropped_citations": [],
     "llm_calls": 2,
-    "tokens": 3831,
-    "seconds": 13.8,
+    "tokens": 3827,
+    "seconds": 15.0,
     "id": "f4",
     "type": "compare",
     "paper_hit": true,
-    "says_not_found": false
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
   },
   {
     "approach": "solution_c_router_agent",
@@ -247,8 +255,8 @@
         "step": 4,
         "tool": "search_index",
         "args": {
-          "query": "verbal feedback as memory",
-          "paper_id": "2303.11366"
+          "paper_id": "2303.11366",
+          "query": "verbal feedback as memory"
         },
         "result": "2303.11366 / 3 Reflexion: reinforcement via verbal reflect; 2303.11366 / 3 Reflexion: reinforcement via verbal reflect; 2303.11366 / Approach; 2303.11366 / 1 Introduction; 2303.11366 / 1.0 Proportion of Solved Tasks"
       }
@@ -259,11 +267,13 @@
     "dropped_citations": [],
     "llm_calls": 6,
     "tokens": 11702,
-    "seconds": 26.4,
+    "seconds": 28.9,
     "id": "f5",
     "type": "new",
     "paper_hit": true,
-    "says_not_found": false
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
   },
   {
     "approach": "solution_c_router_agent",
@@ -275,7 +285,7 @@
         "MemoryBank"
       ]
     },
-    "answer": "The MemoryBank paper uses the Ebbinghaus Forgetting Curve theory to decide how memories are forgotten or reinforced (2305.10250, 2.3 Memory Updating Mechanism). According to this theory, memory retention decreases over time and is influenced by factors such as the rate of forgetting, time, and memory decay. The model updates memory strength based on its recall during conversations, making it more likely for frequently recalled memories to persist longer in the system.",
+    "answer": "The MemoryBank paper uses the Ebbinghaus Forgetting Curve theory to decide how memories are forgotten or reinforced (2305.10250, 2.3 Memory Updating Mechanism). According to this theory, memory retention decreases over time and is influenced by factors such as the rate of forgetting, time, and memory decay. The model updates memory strength based on recall frequency, with more frequently recalled memories having a higher chance of persistence. This mechanism aims to make AI companions more natural and anthropomorphic in their interactions.",
     "references": [
       {
         "n": 1,
@@ -317,11 +327,13 @@
     "forced": 0,
     "dropped_citations": [],
     "llm_calls": 4,
-    "tokens": 4264,
-    "seconds": 20.7,
+    "tokens": 4275,
+    "seconds": 35.4,
     "id": "f6",
     "type": "new",
     "paper_hit": true,
-    "says_not_found": false
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
   }
 ]

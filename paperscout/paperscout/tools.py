@@ -192,6 +192,8 @@ def add_paper(arxiv_id: str) -> dict:
     (PARSED_DIR / f"{arxiv_id}.pymupdf.md").write_text(md, encoding="utf-8")
     chunks = make_chunks(meta, md)
     index.add_live_chunks(chunks)
+    from . import graph
+    graph.add_paper_chunks(chunks)  # the new paper becomes graph nodes and edges too
     live = live_papers()
     live[arxiv_id] = {k: meta[k] for k in ("paper_id", "title", "url", "summary") if k in meta}
     LIVE_FILE.write_text(json.dumps(live, indent=2), encoding="utf-8")
@@ -206,6 +208,8 @@ def reset_live() -> None:
         for f in (PARSED_DIR / f"{pid}.pymupdf.md",):
             f.unlink(missing_ok=True)
     LIVE_FILE.unlink(missing_ok=True)
+    from . import graph
+    graph.reset_live()
 
 
 def search_index_hybrid(query: str, paper_id: str | None = None, k: int = 5) -> list[dict]:

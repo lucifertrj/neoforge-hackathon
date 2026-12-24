@@ -1,4 +1,3 @@
-docling
 qdrant-client
 fastembed
 openai
@@ -6,3 +5,5 @@ requests
 python-dotenv
 pymupdf
 rank-bm25
+fastapi
+uvicorn

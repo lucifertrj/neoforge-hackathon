@@ -1,0 +1,596 @@
+[
+  {
+    "approach": "solution_d_graph_agent",
+    "question": "Which papers in the collection use or discuss the LoCoMo benchmark?",
+    "route": {
+      "kind": "new",
+      "indexed": {},
+      "external": []
+    },
+    "answer": "The following papers mention or use the LoCoMo benchmark:\n\n- [2608.15008](2608.15008, 3 Experiment Design): Discusses the LoCoMo dataset in detail.\n- [2609.34545](2609.34545, 19 Parameter): Compares rule-based and LLM Dreamer query generation across all 10 LoCoMo conversations on three metrics.\n- [2503.21760](2503.21760, 3.1.1 Attribute Perspective): Describes turn-level and session-level augmentation using the LoCoMo dataset.\n- [2602.14038](2602.14038, 4.1. Experimental Setup): Uses the LoCoMo dataset for multi-dimensional evaluation.\n- [2507.22925](2507.22925, 4.1 Setup): Describes the LoCoMo method and its use in evaluating memory mechanisms without special memory mechanisms.\n- [2605.21768](2605.21768, 5 Conclusion): Consistently outperforms prior memory-agent baselines on LoCoMo.\n- [2605.18421](2605.18421, Evaluation): Mentions the LoCoMo dataset in the context of evaluating agent memory from a self-evolving perspective.\n- [2606.09461](2606.09461, 3 Later Conversation): Incorporates vision into the LoCoMo dataset but restricts it to dyadic interactions.\n- [2608.04746](2608.04746, 5 P 5): Compares TGT with existing benchmarks including LongMemEval and LoCoMo.\n- [2610.35089](2610.35089, Evaluation tar-): Mentions the LoCoMo benchmark in the context of evaluating memory mechanisms for large language models.\n- [2605.06716](2605.06716, A Survey from Storage to Experience): References the LoCoMo dataset in a survey on LLM agent memory mechanisms.",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2608.15008",
+        "title": "Harness the Memory: A Holistic Evaluation of Memory Substrates in Memory Agents",
+        "section": "",
+        "url": "https://arxiv.org/abs/2608.15008"
+      },
+      {
+        "n": 2,
+        "paper_id": "2609.34545",
+        "title": "Remember Before You're Asked: MemDream for Self-Probing Memory Evolution",
+        "section": "",
+        "url": "https://arxiv.org/abs/2609.34545"
+      },
+      {
+        "n": 3,
+        "paper_id": "2503.21760",
+        "title": "MemInsight: Autonomous Memory Augmentation for LLM Agents",
+        "section": "",
+        "url": "https://arxiv.org/abs/2503.21760"
+      },
+      {
+        "n": 4,
+        "paper_id": "2602.14038",
+        "title": "Choosing How to Remember: Adaptive Memory Structures for LLM Agents",
+        "section": "",
+        "url": "https://arxiv.org/abs/2602.14038"
+      },
+      {
+        "n": 5,
+        "paper_id": "2507.22925",
+        "title": "Hierarchical Memory for High-Efficiency Long-Term Reasoning in LLM Agents",
+        "section": "",
+        "url": "https://arxiv.org/abs/2507.22925"
+      },
+      {
+        "n": 6,
+        "paper_id": "2605.21768",
+        "title": "Memory-R2: Fair Credit Assignment for Long-Horizon Memory-Augmented LLM Agents",
+        "section": "",
+        "url": "https://arxiv.org/abs/2605.21768"
+      },
+      {
+        "n": 7,
+        "paper_id": "2605.18421",
+        "title": "EvoMemBench: Benchmarking Agent Memory from a Self-Evolving Perspective",
+        "section": "",
+        "url": "https://arxiv.org/abs/2605.18421"
+      },
+      {
+        "n": 8,
+        "paper_id": "2606.09461",
+        "title": "H2HMem: A Multimodal Memory Benchmark for Agents in Human-Human Interactions",
+        "section": "",
+        "url": "https://arxiv.org/abs/2606.09461"
+      },
+      {
+        "n": 9,
+        "paper_id": "2608.04746",
+        "title": "Caching for the Future: Scrub Jay Episodic Memory Principles for Agent Memory Systems",
+        "section": "",
+        "url": "https://arxiv.org/abs/2608.04746"
+      },
+      {
+        "n": 10,
+        "paper_id": "2610.35089",
+        "title": "Learning to Remember: Advances in Memory Mechanisms for Large Language Models",
+        "section": "",
+        "url": "https://arxiv.org/abs/2610.35089"
+      },
+      {
+        "n": 11,
+        "paper_id": "2605.06716",
+        "title": "From Storage to Experience: A Survey on the Evolution of LLM Agent Memory Mechanisms",
+        "section": "",
+        "url": "https://arxiv.org/abs/2605.06716"
+      }
+    ],
+    "trace": [
+      {
+        "step": "locate",
+        "names": {
+          "LoCoMo": "LoCoMo"
+        }
+      },
+      {
+        "step": 1,
+        "tool": "graph_neighbors",
+        "args": {
+          "name": "LoCoMo"
+        },
+        "result": "{'node': 'LoCoMo', 'papers': [{'paper_id': '2608.15008', 'title': 'Harness the Memory: A Holistic Evaluation of Memory Substrates in Memory Agents', 'mentions': 48, 'section': '3 Experiment Design', 'text': 'On the user-centric side, LoCoMo [ 15 ] provides ten multi-session dialogues with 1 , 986 qu"
+      }
+    ],
+    "tool_calls": 1,
+    "nudges": 0,
+    "forced": 0,
+    "dropped_citations": [],
+    "llm_calls": 2,
+    "tokens": 3664,
+    "seconds": 27.0,
+    "lane": "graph agent",
+    "id": "g1",
+    "type": "list",
+    "paper_hit": true,
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
+  },
+  {
+    "approach": "solution_d_graph_agent",
+    "question": "Which papers in the collection discuss or compare against MemGPT?",
+    "route": {
+      "kind": "new",
+      "indexed": {},
+      "external": []
+    },
+    "answer": "The following papers discuss or compare against MemGPT:\n\n- **2608.15008: \"Harness the Memory: A Holistic Evaluation of Memory Substrates in Memory Agents\"** - Mentions MemGPT in an auxiliary-cost analysis, comparing it with other memory systems.\n- **2609.30289: \"Not All Memories Are Equal: Hierarchical Collaborative Memory for Validity-Aware Retrieval in LLM Agents\"** - Compares HiCoMER against a diverse set of baselines including MemGPT-style agents.\n- **2507.22925: \"Hierarchical Memory for High-Efficiency Long-Term Reasoning in LLM Agents\"** - Mentions MemGPT as adopting a layered memory architecture inspired by operating systems.\n- **2509.18713: \"MemOrb: A Plug-and-Play Verbal-Reinforcement Memory Layer for E-Commerce Customer Service\"** - References MemGPT in the related work section.\n- **2610.35089: \"Learning to Remember: Advances in Memory Mechanisms for Large Language Models\"** - Mentions MemGPT in the context of memory retrieval and update mechanisms.\n- **2605.06716: \"From Storage to Experience: A Survey on the Evolution of LLM Agent Memory Mechanisms\"** - Briefly mentions MemGPT as part of a survey.\n- **2609.34545: \"Remember Before You're Asked: MemDream for Self-Probing Memory Evolution\"** - Discusses memory designs and references MemGPT in the related work section.\n- **2610.25119: \"Memory as Belief: Bayesian Evolution of Memory for Self-Evolving LLM Agents\"** - Mentions MemGPT in the related work section.\n- **2608.04746: \"Caching for the Future: Scrub Jay Episodic Memory Principles for Agent Memory Systems\"** - References MemGPT in the related work section.",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2608.15008",
+        "title": "Harness the Memory: A Holistic Evaluation of Memory Substrates in Memory Agents",
+        "section": "",
+        "url": "https://arxiv.org/abs/2608.15008"
+      },
+      {
+        "n": 2,
+        "paper_id": "2609.30289",
+        "title": "Not All Memories Are Equal: Hierarchical Collaborative Memory for Validity-Aware Retrieval in LLM Agents",
+        "section": "",
+        "url": "https://arxiv.org/abs/2609.30289"
+      },
+      {
+        "n": 3,
+        "paper_id": "2507.22925",
+        "title": "Hierarchical Memory for High-Efficiency Long-Term Reasoning in LLM Agents",
+        "section": "",
+        "url": "https://arxiv.org/abs/2507.22925"
+      },
+      {
+        "n": 4,
+        "paper_id": "2509.18713",
+        "title": "MemOrb: A Plug-and-Play Verbal-Reinforcement Memory Layer for E-Commerce Customer Service",
+        "section": "",
+        "url": "https://arxiv.org/abs/2509.18713"
+      },
+      {
+        "n": 5,
+        "paper_id": "2610.35089",
+        "title": "Learning to Remember: Advances in Memory Mechanisms for Large Language Models",
+        "section": "",
+        "url": "https://arxiv.org/abs/2610.35089"
+      },
+      {
+        "n": 6,
+        "paper_id": "2605.06716",
+        "title": "From Storage to Experience: A Survey on the Evolution of LLM Agent Memory Mechanisms",
+        "section": "",
+        "url": "https://arxiv.org/abs/2605.06716"
+      },
+      {
+        "n": 7,
+        "paper_id": "2609.34545",
+        "title": "Remember Before You're Asked: MemDream for Self-Probing Memory Evolution",
+        "section": "",
+        "url": "https://arxiv.org/abs/2609.34545"
+      },
+      {
+        "n": 8,
+        "paper_id": "2610.25119",
+        "title": "Memory as Belief: Bayesian Evolution of Memory for Self-Evolving LLM Agents",
+        "section": "",
+        "url": "https://arxiv.org/abs/2610.25119"
+      },
+      {
+        "n": 9,
+        "paper_id": "2608.04746",
+        "title": "Caching for the Future: Scrub Jay Episodic Memory Principles for Agent Memory Systems",
+        "section": "",
+        "url": "https://arxiv.org/abs/2608.04746"
+      }
+    ],
+    "trace": [
+      {
+        "step": "locate",
+        "names": {
+          "MemGPT": "MemGPT"
+        }
+      },
+      {
+        "step": 1,
+        "tool": "graph_neighbors",
+        "args": {
+          "name": "MemGPT"
+        },
+        "result": "{'node': 'MemGPT', 'papers': [{'paper_id': '2608.15008', 'title': 'Harness the Memory: A Holistic Evaluation of Memory Substrates in Memory Agents', 'mentions': 8, 'section': '2 Memory Substrates and Configuration', 'text': 'We report Zep [ 29 ], Mem0 [ 30 ], and MemGPT [ 31 ] in an auxiliary-cost a"
+      }
+    ],
+    "tool_calls": 1,
+    "nudges": 0,
+    "forced": 0,
+    "dropped_citations": [],
+    "llm_calls": 2,
+    "tokens": 3270,
+    "seconds": 23.0,
+    "lane": "graph agent",
+    "id": "g2",
+    "type": "list",
+    "paper_hit": true,
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
+  },
+  {
+    "approach": "solution_d_graph_agent",
+    "question": "Which papers in the collection mention HotpotQA, and what do they use it for?",
+    "route": {
+      "kind": "new",
+      "indexed": {},
+      "external": []
+    },
+    "answer": "The papers that mention HotpotQA and discuss its use are:\n\n- (2511.07800, 5 E XPERIMENT): The paper uses HotpotQA for more complex reasoning scenarios, alongside other multi-hop QA datasets.\n- (2407.04363, 5.3 Multi-hop Q&A): ArigGraph outperformed GraphRAG on HotpotQA in this experiment.\n- (2604.09747, 4.1. Experiments Setup): The paper evaluates its attack on ReAct, which is instantiated on HotpotQA.\n- (2605.06716, A Survey from Storage to Experience): This survey mentions HotpotQA as a representative dataset for reasoning tasks.",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2511.07800",
+        "title": "From Experience to Strategy: Empowering LLM Agents with Trainable Graph Memory",
+        "section": "",
+        "url": "https://arxiv.org/abs/2511.07800"
+      },
+      {
+        "n": 2,
+        "paper_id": "2407.04363",
+        "title": "AriGraph: Learning Knowledge Graph World Models with Episodic Memory for LLM Agents",
+        "section": "",
+        "url": "https://arxiv.org/abs/2407.04363"
+      },
+      {
+        "n": 3,
+        "paper_id": "2604.09747",
+        "title": "ADAM: A Systematic Data Extraction Attack on Agent Memory via Adaptive Querying",
+        "section": "",
+        "url": "https://arxiv.org/abs/2604.09747"
+      },
+      {
+        "n": 4,
+        "paper_id": "2605.06716",
+        "title": "From Storage to Experience: A Survey on the Evolution of LLM Agent Memory Mechanisms",
+        "section": "",
+        "url": "https://arxiv.org/abs/2605.06716"
+      }
+    ],
+    "trace": [
+      {
+        "step": "locate",
+        "names": {
+          "HotpotQA": "HotpotQA"
+        }
+      },
+      {
+        "step": 1,
+        "tool": "graph_neighbors",
+        "args": {
+          "name": "HotpotQA"
+        },
+        "result": "{'node': 'HotpotQA', 'papers': [{'paper_id': '2511.07800', 'title': 'From Experience to Strategy: Empowering LLM Agents with Trainable Graph Memory', 'mentions': 9, 'section': '5 E XPERIMENT', 'text': '(2) Multi-hop QA Datasets : For more complex reasoning scenarios, we adopt HotpotQA (Yang et al., "
+      }
+    ],
+    "tool_calls": 1,
+    "nudges": 0,
+    "forced": 0,
+    "dropped_citations": [],
+    "llm_calls": 2,
+    "tokens": 2310,
+    "seconds": 9.4,
+    "lane": "graph agent",
+    "id": "g3",
+    "type": "list",
+    "paper_hit": true,
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
+  },
+  {
+    "approach": "solution_d_graph_agent",
+    "question": "Which papers in the collection discuss the LongMemEval benchmark?",
+    "route": {
+      "kind": "new",
+      "indexed": {},
+      "external": []
+    },
+    "answer": "The following papers mention the LongMemEval benchmark:\n\n- 2608.15008: In section \"3 Experiment Design\", it discusses LongMemEval as part of MemoryAgentBench's LongMemEval-S subset.\n- 2605.18421: In the \"Evaluation\" section, it mentions LongMemEval in the context of text-centric benchmarks that evaluate knowledge retention and retrieval.\n- 2605.06716: In the \"A Survey from Storage to Experience\" section, it references LongMemEval Maharana et al.\n- 2609.34545: In section \"4.1 Experimental Setup\", it includes LongMemEval as one of the sub-tasks in MemoryAgentBench.\n- 2605.21768: In the \"4.2 Main Results\" section, it discusses improvements on LongMemEval-oracle.\n- 2608.04746: In section \"5 P 5\", it compares TGT to existing benchmarks including LongMemEval and LoCoMo.\n- 2610.35089: In the \"Evaluation\" section, it mentions LongMemEval as a task format for memory capabilities.\n- 2606.09461: It does not explicitly mention LongMemEval but lists dialogue benchmarks in Table 1.",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2608.15008",
+        "title": "Harness the Memory: A Holistic Evaluation of Memory Substrates in Memory Agents",
+        "section": "",
+        "url": "https://arxiv.org/abs/2608.15008"
+      },
+      {
+        "n": 2,
+        "paper_id": "2605.18421",
+        "title": "EvoMemBench: Benchmarking Agent Memory from a Self-Evolving Perspective",
+        "section": "",
+        "url": "https://arxiv.org/abs/2605.18421"
+      },
+      {
+        "n": 3,
+        "paper_id": "2605.06716",
+        "title": "From Storage to Experience: A Survey on the Evolution of LLM Agent Memory Mechanisms",
+        "section": "",
+        "url": "https://arxiv.org/abs/2605.06716"
+      },
+      {
+        "n": 4,
+        "paper_id": "2609.34545",
+        "title": "Remember Before You're Asked: MemDream for Self-Probing Memory Evolution",
+        "section": "",
+        "url": "https://arxiv.org/abs/2609.34545"
+      },
+      {
+        "n": 5,
+        "paper_id": "2605.21768",
+        "title": "Memory-R2: Fair Credit Assignment for Long-Horizon Memory-Augmented LLM Agents",
+        "section": "",
+        "url": "https://arxiv.org/abs/2605.21768"
+      },
+      {
+        "n": 6,
+        "paper_id": "2608.04746",
+        "title": "Caching for the Future: Scrub Jay Episodic Memory Principles for Agent Memory Systems",
+        "section": "",
+        "url": "https://arxiv.org/abs/2608.04746"
+      },
+      {
+        "n": 7,
+        "paper_id": "2610.35089",
+        "title": "Learning to Remember: Advances in Memory Mechanisms for Large Language Models",
+        "section": "",
+        "url": "https://arxiv.org/abs/2610.35089"
+      },
+      {
+        "n": 8,
+        "paper_id": "2606.09461",
+        "title": "H2HMem: A Multimodal Memory Benchmark for Agents in Human-Human Interactions",
+        "section": "",
+        "url": "https://arxiv.org/abs/2606.09461"
+      }
+    ],
+    "trace": [
+      {
+        "step": "locate",
+        "names": {
+          "LongMemEval": "LongMemEval"
+        }
+      },
+      {
+        "step": "guard",
+        "missing": [
+          "call graph_neighbors('LongMemEval') to get every paper that mentions it"
+        ]
+      },
+      {
+        "step": 1,
+        "tool": "graph_neighbors",
+        "args": {
+          "name": "LongMemEval"
+        },
+        "result": "{'node': 'LongMemEval', 'papers': [{'paper_id': '2608.15008', 'title': 'Harness the Memory: A Holistic Evaluation of Memory Substrates in Memory Agents', 'mentions': 13, 'section': '3 Experiment Design', 'text': 'On the user-centric side, LoCoMo [ 15 ] provides ten multi-session dialogues with 1 , 9"
+      }
+    ],
+    "tool_calls": 1,
+    "nudges": 1,
+    "forced": 0,
+    "dropped_citations": [],
+    "llm_calls": 3,
+    "tokens": 4470,
+    "seconds": 23.8,
+    "lane": "graph agent",
+    "id": "g4",
+    "type": "list",
+    "paper_hit": true,
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
+  },
+  {
+    "approach": "solution_d_graph_agent",
+    "question": "Which papers in the collection discuss both LoCoMo and LongMemEval?",
+    "route": {
+      "kind": "new",
+      "indexed": {},
+      "external": []
+    },
+    "answer": "The papers that discuss both LoCoMo and LongMemEval are:\n- 2605.06716, which mentions both LoCoMo and LongMemEval.\n- 2605.18421, which mentions both LoCoMo and LongMemEval.\n- 2608.04746, which mentions both LoCoMo and LongMemEval.\n- 2608.15008, which mentions both LoCoMo and LongMemEval.\n- 2609.34545, which mentions both LoCoMo and LongMemEval.\n- 2610.35089, which mentions both LoCoMo and LongMemEval.",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2605.06716",
+        "title": "From Storage to Experience: A Survey on the Evolution of LLM Agent Memory Mechanisms",
+        "section": "",
+        "url": "https://arxiv.org/abs/2605.06716"
+      },
+      {
+        "n": 2,
+        "paper_id": "2605.18421",
+        "title": "EvoMemBench: Benchmarking Agent Memory from a Self-Evolving Perspective",
+        "section": "",
+        "url": "https://arxiv.org/abs/2605.18421"
+      },
+      {
+        "n": 3,
+        "paper_id": "2608.04746",
+        "title": "Caching for the Future: Scrub Jay Episodic Memory Principles for Agent Memory Systems",
+        "section": "",
+        "url": "https://arxiv.org/abs/2608.04746"
+      },
+      {
+        "n": 4,
+        "paper_id": "2608.15008",
+        "title": "Harness the Memory: A Holistic Evaluation of Memory Substrates in Memory Agents",
+        "section": "",
+        "url": "https://arxiv.org/abs/2608.15008"
+      },
+      {
+        "n": 5,
+        "paper_id": "2609.34545",
+        "title": "Remember Before You're Asked: MemDream for Self-Probing Memory Evolution",
+        "section": "",
+        "url": "https://arxiv.org/abs/2609.34545"
+      },
+      {
+        "n": 6,
+        "paper_id": "2610.35089",
+        "title": "Learning to Remember: Advances in Memory Mechanisms for Large Language Models",
+        "section": "",
+        "url": "https://arxiv.org/abs/2610.35089"
+      }
+    ],
+    "trace": [
+      {
+        "step": "locate",
+        "names": {
+          "LoCoMo": "LoCoMo",
+          "LongMemEval": "LongMemEval"
+        }
+      },
+      {
+        "step": "intersect",
+        "targets": [
+          "LoCoMo",
+          "LongMemEval"
+        ],
+        "papers": [
+          "2605.06716",
+          "2605.18421",
+          "2605.21768",
+          "2606.09461",
+          "2608.04746",
+          "2608.15008",
+          "2609.34545",
+          "2610.35089"
+        ]
+      },
+      {
+        "step": "guard",
+        "missing": [
+          "call graph_neighbors('LoCoMo') to get every paper that mentions it",
+          "call graph_neighbors('LongMemEval') to get every paper that mentions it"
+        ]
+      },
+      {
+        "step": 1,
+        "tool": "graph_neighbors",
+        "args": {
+          "name": "LoCoMo"
+        },
+        "result": "{'node': 'LoCoMo', 'papers': [{'paper_id': '2608.15008', 'title': 'Harness the Memory: A Holistic Evaluation of Memory Substrates in Memory Agents', 'mentions': 48, 'section': '3 Experiment Design', 'text': 'On the user-centric side, LoCoMo [ 15 ] provides ten multi-session dialogues with 1 , 986 qu"
+      },
+      {
+        "step": 2,
+        "tool": "graph_neighbors",
+        "args": {
+          "name": "LongMemEval"
+        },
+        "result": "{'node': 'LongMemEval', 'papers': [{'paper_id': '2608.15008', 'title': 'Harness the Memory: A Holistic Evaluation of Memory Substrates in Memory Agents', 'mentions': 13, 'section': '3 Experiment Design', 'text': 'On the user-centric side, LoCoMo [ 15 ] provides ten multi-session dialogues with 1 , 9"
+      }
+    ],
+    "tool_calls": 2,
+    "nudges": 1,
+    "forced": 0,
+    "dropped_citations": [],
+    "llm_calls": 3,
+    "tokens": 6650,
+    "seconds": 21.5,
+    "lane": "graph agent",
+    "id": "g5",
+    "type": "list",
+    "paper_hit": true,
+    "says_not_found": false,
+    "recall": 0.75,
+    "extra": []
+  },
+  {
+    "approach": "solution_d_graph_agent",
+    "question": "Which papers in the collection discuss graph-based retrieval methods such as GraphRAG or HippoRAG?",
+    "route": {
+      "kind": "new",
+      "indexed": {},
+      "external": []
+    },
+    "answer": "The papers that discuss graph-based retrieval methods such as GraphRAG or HippoRAG are:\n\n1. **2605.18421, C ROSS E P -E MB**: Mentions GraphRAG in the context of cross-environment transfer results.\n2. **2502.06975, Position: Episodic Memory is the Missing Piece for Long-Term LLM Agents**: Discusses GraphRAG models that replace vector embedding databases with structured graphs.\n3. **2407.04363, AriGraph: Learning Knowledge Graph World Models with Episodic Memory for LLM Agents**: Mentions both GraphRAG and HippoRAG in the context of memory mechanisms.\n4. **2610.35089, Learning to Remember: Advances in Memory Mechanisms for Large Language Models**: Discusses GraphRAG-style retrieval methods and mentions HippoRAG as a hippocampus-inspired memory indexing system.\n\nThese papers provide insights into how graph-based methods are used to enhance the memory capabilities of LLM agents.",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2605.18421",
+        "title": "EvoMemBench: Benchmarking Agent Memory from a Self-Evolving Perspective",
+        "section": "",
+        "url": "https://arxiv.org/abs/2605.18421"
+      },
+      {
+        "n": 2,
+        "paper_id": "2502.06975",
+        "title": "Position: Episodic Memory is the Missing Piece for Long-Term LLM Agents",
+        "section": "",
+        "url": "https://arxiv.org/abs/2502.06975"
+      },
+      {
+        "n": 3,
+        "paper_id": "2407.04363",
+        "title": "AriGraph: Learning Knowledge Graph World Models with Episodic Memory for LLM Agents",
+        "section": "",
+        "url": "https://arxiv.org/abs/2407.04363"
+      },
+      {
+        "n": 4,
+        "paper_id": "2610.35089",
+        "title": "Learning to Remember: Advances in Memory Mechanisms for Large Language Models",
+        "section": "",
+        "url": "https://arxiv.org/abs/2610.35089"
+      }
+    ],
+    "trace": [
+      {
+        "step": "locate",
+        "names": {
+          "GraphRAG": "GraphRAG",
+          "HippoRAG": "HippoRAG"
+        }
+      },
+      {
+        "step": 1,
+        "tool": "graph_neighbors",
+        "args": {
+          "name": "GraphRAG"
+        },
+        "result": "{'node': 'GraphRAG', 'papers': [{'paper_id': '2605.18421', 'title': 'EvoMemBench: Benchmarking Agent Memory from a Self-Evolving Perspective', 'mentions': 19, 'section': 'C ROSS E P -E MB', 'text': '\\x05 +\"$& )$* \\x05 +\"$& \\x16+&\"- \\x05 +\"$& \\x1a&\"1 \\x05 +\"$& \\x16..+ \\x05 +\"$& !\"0\\'&1\\x03\\x17.,\")- \\"
+      },
+      {
+        "step": 2,
+        "tool": "graph_neighbors",
+        "args": {
+          "name": "HippoRAG"
+        },
+        "result": "{'node': 'HippoRAG', 'papers': [{'paper_id': '2602.14038', 'title': 'Choosing How to Remember: Adaptive Memory Structures for LLM Agents', 'mentions': 5, 'section': 'A.2. Baselines', 'text': 'By employing the Personalized PageRank (PPR) algorithm for retrieval, HippoRAG enables pattern completion an"
+      }
+    ],
+    "tool_calls": 2,
+    "nudges": 0,
+    "forced": 0,
+    "dropped_citations": [],
+    "llm_calls": 3,
+    "tokens": 4994,
+    "seconds": 13.9,
+    "lane": "graph agent",
+    "id": "g6",
+    "type": "list",
+    "paper_hit": true,
+    "says_not_found": false,
+    "recall": 0.67,
+    "extra": []
+  }
+]
