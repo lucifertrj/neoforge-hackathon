@@ -1,0 +1,321 @@
+query_id,query,type,bm25_ndcg@10,dense_ndcg@10,hybrid_ndcg@10,rerank_ndcg@10,hybrid_syn_ndcg@10,rerank_syn_ndcg@10,dense_ft_ndcg@10,hybrid_ft_ndcg@10,hybrid_ft_syn_ndcg@10,rerank_ft_ndcg@10,rerank_ft_syn_ndcg@10
+2,dinosaur,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+3,turquoise pillows,other (mostly descriptive),0.7979,0.7832,0.853,0.8592,0.853,0.8592,0.8186,0.8542,0.8542,0.8592,0.8592
+4,chair and a half recliner,other (mostly descriptive),0.4475,0.0,0.1183,0.2886,0.1183,0.2886,0.1024,0.3041,0.3041,0.2974,0.2974
+5,sofa with ottoman,other (mostly descriptive),0.945,1.0,1.0,0.89,1.0,0.89,1.0,1.0,1.0,0.89,0.89
+6,acrylic clear chair,other (mostly descriptive),0.6722,0.9266,0.9266,0.8263,0.9266,0.8263,1.0,0.9149,0.9149,0.8263,0.8263
+7,driftwood mirror,other (mostly descriptive),0.9322,1.0,0.9682,0.9526,0.9682,0.9526,0.9526,0.9574,0.9574,0.9526,0.9526
+8,home sweet home sign,other (mostly descriptive),1.0,0.9682,1.0,0.9526,1.0,0.9526,0.9669,1.0,1.0,0.9526,0.9526
+10,king poster bed,other (mostly descriptive),0.9256,0.8943,0.8943,0.9351,0.8943,0.9351,0.9335,0.9633,0.9633,0.9351,0.9351
+12,large spoon and fork wall decor,other (mostly descriptive),0.9653,0.7823,0.9261,1.0,0.9261,1.0,0.8202,0.9322,0.9322,1.0,1.0
+14,beds that have leds,other (mostly descriptive),1.0,0.5428,0.8572,1.0,0.8572,1.0,0.8482,0.9364,0.9364,1.0,1.0
+15,black 5 drawer dresser by guilford,number or size,0.722,0.8168,0.7912,0.8978,0.7912,0.8978,0.7359,0.8168,0.8168,0.8978,0.8978
+17,closet storage with zipper,other (mostly descriptive),0.8608,0.7864,0.8968,0.7254,0.8968,0.7254,0.8584,0.8607,0.8607,0.7572,0.7572
+18,chrome bathroom 4 light vanity light,number or size,0.7923,0.8816,0.9241,0.9256,0.9241,0.9256,0.8456,0.9241,0.9241,0.9256,0.9256
+19,gurney  slade 56,number or size,0.5767,0.4085,0.3437,0.6906,0.3437,0.6906,0.4153,0.469,0.469,0.6906,0.6906
+20,foutains with brick look,rare word (product name or typo),0.1045,0.2571,0.1535,0.4207,0.1535,0.4207,0.2538,0.1594,0.1594,0.4207,0.4207
+21,living curtains pearl,other (mostly descriptive),0.0,0.4934,0.4542,0.7073,0.4542,0.7073,0.8196,0.6721,0.6721,0.8196,0.8196
+22,light and navy blue decorative pillow,other (mostly descriptive),0.3857,0.5034,0.55,0.6808,0.55,0.6808,0.6057,0.7318,0.7318,0.7113,0.7113
+23,stoneford end tables white and wood,rare word (product name or typo),1.0,0.9266,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+24,wood coffee table set by storage,other (mostly descriptive),0.7462,0.7284,0.7211,0.8031,0.7211,0.8031,0.739,0.6805,0.6805,0.745,0.745
+25,sunflower,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+26,leather chairs,other (mostly descriptive),1.0,0.9682,1.0,0.802,1.0,0.802,0.8914,0.8474,0.8474,0.7809,0.7809
+28,rooster decor,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+29,bathroom vanity knobs,other (mostly descriptive),0.7968,0.1428,0.2727,0.2201,0.2727,0.2201,0.3914,0.7273,0.7273,0.2201,0.2201
+31,burnt orange curtains,other (mostly descriptive),0.166,0.4967,0.4413,0.3511,0.4413,0.3511,0.5753,0.5151,0.5151,0.1713,0.1713
+32,dark gray dresser,other (mostly descriptive),0.617,0.0985,0.2077,0.6281,0.2077,0.6281,0.1552,0.6308,0.6308,0.8199,0.8199
+34,bar stool with backrest,other (mostly descriptive),0.6613,0.6691,0.7452,1.0,0.7452,1.0,0.7256,0.6815,0.6815,0.9364,0.9364
+35,enclosed shoe rack,other (mostly descriptive),0.61,0.3248,0.4334,0.6323,0.4334,0.6323,0.5203,0.5694,0.5694,0.6734,0.6734
+37,bar stool 24 inches height,number or size,0.6104,0.7265,0.7333,0.776,0.7333,0.776,0.7329,0.7214,0.7214,0.7477,0.7477
+39,door jewelry organizer,other (mostly descriptive),0.7882,0.6245,0.6651,0.738,0.6651,0.738,0.7037,0.7162,0.7162,0.6731,0.6731
+41,closet pull out valet rod,other (mostly descriptive),0.7727,0.9261,0.8864,0.8253,0.8864,0.8253,0.9322,0.9243,0.9243,0.8253,0.8253
+42,toddler couch fold out,other (mostly descriptive),0.3858,0.5688,0.5554,0.593,0.6247,0.5903,0.6674,0.5586,0.6672,0.5497,0.5903
+43,solid teak end table,other (mostly descriptive),0.9633,0.7302,0.8375,0.8309,0.8375,0.8309,0.8041,0.9261,0.9261,0.826,0.826
+44,chrome shower head and valve,other (mostly descriptive),0.612,0.64,0.6961,0.7534,0.6961,0.7534,0.7066,0.7679,0.7679,0.7534,0.7534
+46,beach blue headboard,other (mostly descriptive),0.0,0.4914,0.3001,0.438,0.3001,0.438,0.4554,0.4636,0.4636,0.4817,0.4817
+49,moen matte black hooks,other (mostly descriptive),0.6212,0.4,0.4983,0.6529,0.4983,0.6529,0.4374,0.5894,0.5894,0.6529,0.6529
+52,westling coffee table,rare word (product name or typo),0.7799,1.0,0.9306,1.0,0.9306,1.0,1.0,1.0,1.0,1.0,1.0
+53,carolyn console table,rare word (product name or typo),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+55,tollette teal outdoor rug,rare word (product name or typo),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+56,royal blue counter height chairs,other (mostly descriptive),0.6164,0.8522,0.8007,0.7156,0.8007,0.7156,0.9364,1.0,1.0,0.7792,0.7792
+57,jordanna solid wood rocking,rare word (product name or typo),1.0,0.8936,1.0,0.8455,1.0,0.8455,0.9399,1.0,1.0,0.8455,0.8455
+59,broadway lever,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+60,capricorn chest,other (mostly descriptive),0.6046,0.5259,0.5397,0.5286,0.5397,0.5286,0.6974,0.571,0.571,0.5719,0.5719
+61,overstreet rustic pub stools,rare word (product name or typo),0.9479,0.7975,0.9399,1.0,0.9399,1.0,0.7653,0.7554,0.7554,0.8196,0.8196
+62,7qt slow cooker,number or size,0.5983,0.7965,0.7508,0.892,0.7508,0.892,0.8455,0.7274,0.7274,0.892,0.892
+63,monthly calendar,other (mostly descriptive),1.0,0.9633,1.0,0.9103,1.0,0.9103,1.0,1.0,1.0,0.9103,0.9103
+64,zachary 72.5,number or size,0.5648,0.0,0.1917,0.3608,0.1917,0.3608,0.0,0.0,0.0,0.4852,0.4852
+65,gnome fairy garden,other (mostly descriptive),0.7345,0.7345,0.7676,0.7125,0.7676,0.7125,0.722,0.7636,0.7636,0.7443,0.7443
+67,osgood mirror,rare word (product name or typo),0.9364,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+68,nautical platters,other (mostly descriptive),0.7552,0.9682,0.88,0.7226,0.88,0.7226,0.9682,0.8632,0.8632,0.7226,0.7226
+69,wall sconce with usb port,other (mostly descriptive),0.5868,0.5158,0.6587,0.6557,0.6587,0.6557,0.5734,0.7142,0.7142,0.7853,0.7853
+70,annex dresser,rare word (product name or typo),0.8525,1.0,1.0,0.9223,1.0,0.9223,1.0,1.0,1.0,0.9098,0.9098
+71,infant girl crib bedding,other (mostly descriptive),0.6389,0.8876,0.7979,0.8342,0.7979,0.8342,0.8437,0.779,0.779,0.8342,0.8342
+72,fold in half table,other (mostly descriptive),0.9337,0.8974,0.9633,1.0,0.9633,1.0,0.9227,0.9653,0.9653,1.0,1.0
+73,certified international melamine,other (mostly descriptive),1.0,0.5677,0.4983,0.469,0.4983,0.469,0.9364,0.8553,0.8553,0.8201,0.8201
+74,serta kleinmon,rare word (product name or typo),0.769,0.9147,0.8696,0.8967,0.8696,0.8967,0.7257,0.9147,0.9147,0.8967,0.8967
+76,46 inch closet door,number or size,0.2722,0.2325,0.277,0.6549,0.277,0.6549,0.4083,0.5724,0.5724,0.6549,0.6549
+79,palram harmony greenhouses,other (mostly descriptive),0.2727,1.0,0.7034,1.0,0.7034,1.0,1.0,0.9052,0.9052,1.0,1.0
+81,orren ellis l shape desk,other (mostly descriptive),0.2201,0.4307,0.3985,0.724,0.3985,0.724,0.864,0.8656,0.8656,0.789,0.789
+82,bathroom vanity with counter space,other (mostly descriptive),0.612,0.467,0.5705,0.6012,0.5705,0.6012,0.6918,0.6526,0.6526,0.6026,0.6026
+83,wall art fiji,rare word (product name or typo),0.137,0.11,0.2201,0.1514,0.2201,0.1514,0.1389,0.2122,0.2122,0.0851,0.0851
+84,full metal bed rose gold,other (mostly descriptive),0.0601,0.497,0.2615,0.411,0.2615,0.411,0.5753,0.4612,0.4612,0.4685,0.4685
+85,3/4 size mattress,number or size,0.0694,0.2528,0.2368,0.359,0.2368,0.359,0.4928,0.5455,0.5455,0.35,0.35
+90,filaret outdoor sofa,rare word (product name or typo),0.5527,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+93,outdoor sectional dining,other (mostly descriptive),0.5976,0.1124,0.2811,0.3287,0.2811,0.3287,0.2676,0.4996,0.4996,0.3287,0.3287
+94,kohler whitehaven farmhouse kitchen sink,other (mostly descriptive),0.6395,0.7001,0.6939,0.7001,0.6939,0.7001,0.6896,0.6896,0.6896,0.7001,0.7001
+95,entertainment stand end table,other (mostly descriptive),0.4207,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5
+96,bar room wall decor,other (mostly descriptive),0.8529,0.8945,0.9633,1.0,0.9633,1.0,0.9608,0.886,0.886,1.0,1.0
+98,gracie oaks 62 oller 14 ceiling fan,number or size,0.9052,1.0,1.0,0.8604,1.0,0.8604,1.0,1.0,1.0,1.0,1.0
+99,arched christmas tree,other (mostly descriptive),0.9149,0.9364,0.9337,1.0,0.9337,1.0,1.0,1.0,1.0,1.0,1.0
+101,48 in entry table with side by side drawer,number or size,0.1959,0.5893,0.4513,0.6877,0.4513,0.6877,0.6395,0.4901,0.4901,0.502,0.502
+102,flamingo,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+103,kitchen anti fatigue mats,other (mostly descriptive),0.9653,0.9003,1.0,0.8061,1.0,0.8061,0.9286,0.9682,0.9682,0.8061,0.8061
+104,flour and sugar containers,other (mostly descriptive),0.6311,0.6684,0.6848,0.6938,0.6848,0.6938,0.6577,0.662,0.662,0.6938,0.6938
+105,outdoor movie screen,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+107,front porch furniture sets,other (mostly descriptive),0.2232,0.522,0.4818,0.3607,0.4818,0.3607,0.5728,0.5964,0.5964,0.37,0.37
+108,ayesha curry kitchen,other (mostly descriptive),0.7649,1.0,0.8938,1.0,0.8938,1.0,1.0,1.0,1.0,1.0,1.0
+110,mila task chair,rare word (product name or typo),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+111,delta trinsic,rare word (product name or typo),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+112,pineapple,other (mostly descriptive),1.0,1.0,1.0,0.89,1.0,0.89,1.0,1.0,1.0,0.89,0.89
+113,led light strip,other (mostly descriptive),1.0,0.945,0.9633,0.9669,0.9633,0.9669,0.945,0.9653,0.9653,0.9669,0.9669
+114,geralyn upholstered storage platform bed,rare word (product name or typo),0.8306,0.8306,0.8306,0.8306,0.8306,0.8306,0.8306,0.8306,0.8306,0.8306,0.8306
+116,brockham solid blackout thermal grommet curtain panels,rare word (product name or typo),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+117,tall storage cabinet,other (mostly descriptive),0.6133,0.3766,0.4717,0.4793,0.4717,0.4793,0.5223,0.5363,0.5363,0.5472,0.5472
+119,welcome sign,other (mostly descriptive),0.7852,0.9608,0.8877,1.0,0.8877,1.0,0.9261,0.8711,0.8711,1.0,1.0
+121,upholstered bed,other (mostly descriptive),0.945,0.8201,0.8604,0.89,0.8604,0.89,0.863,1.0,1.0,0.89,0.89
+124,unique coffee tables,other (mostly descriptive),0.6689,0.7125,0.7579,0.5351,0.7579,0.5351,0.7119,0.736,0.736,0.685,0.685
+125,boho bed frame,other (mostly descriptive),0.2589,0.476,0.4194,0.2739,0.4194,0.2739,0.7857,0.5385,0.5385,0.4486,0.4486
+126,leather dining chairs,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+127,wine bar,other (mostly descriptive),0.7722,1.0,1.0,0.9195,1.0,0.9195,1.0,1.0,1.0,0.9195,0.9195
+128,block coffee table,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+130,entertainment console,other (mostly descriptive),0.4052,0.5426,0.5694,0.5511,0.5694,0.5511,0.6056,0.5361,0.5361,0.6427,0.6427
+131,kids chair,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+132,farmhouse cabinet,other (mostly descriptive),0.4885,0.8151,0.8151,0.7433,0.8151,0.7433,0.687,0.7458,0.7458,0.7433,0.7433
+133,outdoor light fixtures,other (mostly descriptive),0.5389,0.9216,0.9306,0.9149,0.9306,0.9149,0.9669,1.0,1.0,0.9149,0.9149
+135,low profile loveseat recliner,other (mostly descriptive),0.9315,0.5685,0.7665,0.8701,0.7665,0.8701,0.5723,0.772,0.772,0.8701,0.8701
+136,black fluffy stool,other (mostly descriptive),0.2934,0.9149,0.5631,0.3719,0.5631,0.3719,1.0,0.5017,0.5017,0.3786,0.3786
+138,glass doors for bath,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+139,auburn throw pillows,rare word (product name or typo),0.5751,0.9337,0.8701,0.7015,0.8701,0.7015,0.9364,0.7564,0.7564,0.7975,0.7975
+140,wire basket with dividers,other (mostly descriptive),0.7702,0.7341,0.809,0.8202,0.809,0.8202,0.7814,0.8202,0.8202,0.8202,0.8202
+142,kitchen wooden stand,other (mostly descriptive),0.0667,0.0,0.0,0.3449,0.0,0.3449,0.3512,0.1693,0.1693,0.3488,0.3488
+143,queen wingback chair,other (mostly descriptive),0.473,0.6807,0.6807,0.6335,0.6807,0.6335,0.6807,0.7258,0.7258,0.6807,0.6807
+144,rug plum,other (mostly descriptive),1.0,0.89,0.9526,0.9669,0.9526,0.9669,0.9608,0.9608,0.9608,0.9682,0.9682
+145,liberty hardware francisco,other (mostly descriptive),0.5042,0.596,0.5942,0.6606,0.5942,0.6606,0.3321,0.5427,0.5427,0.6288,0.6288
+146,laundry vanity cabinet,other (mostly descriptive),0.3262,0.4676,0.5026,0.3954,0.5026,0.3954,0.4232,0.5147,0.5147,0.374,0.374
+147,drum picture,other (mostly descriptive),0.5795,0.785,0.7156,0.8669,0.7156,0.8669,0.8669,0.7152,0.7152,0.9337,0.9337
+149,mid century modern,other (mostly descriptive),0.9337,0.9633,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9306,0.9306
+150,dumbbells,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+152,wishbone chair,rare word (product name or typo),0.6793,0.6432,0.7616,0.7269,0.7616,0.7269,0.61,0.7587,0.7587,0.7269,0.7269
+157,velvet chaise,other (mostly descriptive),0.8106,0.7072,0.7101,0.6634,0.7101,0.6634,0.7569,0.7362,0.7362,0.6634,0.6634
+159,meditation,other (mostly descriptive),1.0,0.9337,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+160,marble,other (mostly descriptive),0.8669,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9306,0.9306
+162,turquoise chair,other (mostly descriptive),0.222,0.5821,0.5439,0.4565,0.5439,0.4565,0.5734,0.5941,0.5941,0.5197,0.5197
+163,dual monitor stand,other (mostly descriptive),0.9052,0.9208,0.9653,1.0,0.9653,1.0,0.9227,1.0,1.0,1.0,1.0
+166,feather wall art,other (mostly descriptive),0.6469,1.0,0.888,0.9306,0.888,0.9306,0.8522,0.89,0.89,0.9306,0.9306
+167,camper,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+171,nectar queen mattress,rare word (product name or typo),0.791,0.639,0.858,1.0,0.858,1.0,0.858,1.0,1.0,1.0,1.0
+172,picasso,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+173,bedroom accessories,other (mostly descriptive),0.0501,0.1407,0.0888,0.0424,0.0888,0.0424,0.0544,0.0,0.0,0.0407,0.0407
+175,basket planter,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+182,penny round tile,other (mostly descriptive),1.0,0.9653,1.0,0.9574,1.0,0.9574,1.0,1.0,1.0,0.9574,0.9574
+183,farmhouse bread box,other (mostly descriptive),0.7063,0.6831,0.7517,0.7867,0.7517,0.7867,0.688,0.7701,0.7701,0.7867,0.7867
+184,sugar canister,other (mostly descriptive),0.9302,0.7651,0.8094,0.9574,0.8094,0.9574,0.7597,0.7887,0.7887,0.9574,0.9574
+185,lunch bag,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,0.9633,1.0,1.0,1.0,1.0
+186,board game storage cabinet,other (mostly descriptive),0.3917,0.6395,0.6133,0.4938,0.6133,0.4938,0.6818,0.6859,0.6859,0.5382,0.5382
+188,"bedroom wall decor floral, multicolored with some teal (prints)",other (mostly descriptive),0.0,0.1958,0.0981,0.0874,0.0981,0.0874,0.235,0.3037,0.3037,0.1709,0.1709
+189,big basket for dirty cloths,other (mostly descriptive),0.595,0.3652,0.3465,0.4565,0.3465,0.4565,0.4263,0.3979,0.3979,0.4565,0.4565
+190,benjiamino faux leather power lift chair,rare word (product name or typo),0.6065,0.6065,0.6065,0.6065,0.6065,0.6065,0.6065,0.6065,0.6065,0.6065,0.6065
+191,biycicle plant stands,rare word (product name or typo),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+193,belchertown table lamp,rare word (product name or typo),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+194,black frame 22 x 36,number or size,0.2305,0.9052,0.8237,0.3885,0.8237,0.3885,0.9337,0.7779,0.7779,0.5405,0.5405
+195,black freestanding tub  with faucet,other (mostly descriptive),0.8306,0.8332,0.9055,0.8839,0.9055,0.8839,0.8462,0.809,0.809,0.8839,0.8839
+197,desk for kids tjat ate 10 year old,number or size,0.7917,0.2884,0.6406,0.8669,0.6406,0.8669,0.2279,0.6047,0.6047,0.8988,0.8988
+198,cake plates with tops,other (mostly descriptive),0.6104,0.4666,0.5553,0.5841,0.5553,0.5841,0.3697,0.525,0.525,0.5191,0.5191
+199,blue faux throw with pillows,other (mostly descriptive),0.9216,0.9364,0.9337,0.89,0.9337,0.89,0.9052,0.89,0.89,0.89,0.89
+200,ceramic tile sea shell,other (mostly descriptive),0.7862,0.9896,1.0,1.0,1.0,1.0,0.9081,1.0,1.0,1.0,1.0
+201,delta trinsic double towel hook in champagne bronze,rare word (product name or typo),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+202,full mattress padded liner,other (mostly descriptive),0.6063,0.8755,0.8976,0.4154,0.8976,0.4154,0.85,0.9132,0.9132,1.0,1.0
+203,ge top loading washer 4.5,number or size,0.6466,0.7785,0.7399,0.9257,0.7399,0.9257,0.7785,0.6907,0.6907,0.9257,0.9257
+205,ines shag rug w003096809,number or size,0.9682,0.893,0.9322,0.9682,0.9322,0.9682,0.8984,0.9003,0.9003,0.9351,0.9351
+206,grill cover 73,number or size,1.0,0.8868,1.0,1.0,1.0,1.0,0.838,1.0,1.0,1.0,1.0
+208,"fawkes 36"" blue vanity",number or size,1.0,0.9364,1.0,1.0,1.0,1.0,0.7885,1.0,1.0,1.0,1.0
+209,door pulls bronze matte 4 inch,number or size,0.3125,0.4885,0.5541,0.4537,0.5541,0.4537,0.7949,0.7242,0.7242,0.5353,0.5353
+210,love seat wide faux leather tuxedo arm sofa,other (mostly descriptive),0.7372,0.8116,0.7968,0.8241,0.9279,0.8685,0.7281,0.7268,0.8823,0.8241,0.8685
+211,memory foam rug galveston,rare word (product name or typo),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9306,0.9306
+214,light wood nightstand with silver accents,other (mostly descriptive),0.7257,0.9337,0.89,1.0,0.89,1.0,1.0,0.9216,0.9216,1.0,1.0
+215,king adjustable bed including mattress,other (mostly descriptive),0.4572,0.4574,0.4608,0.5,0.4608,0.5,0.4653,0.4682,0.4682,0.5,0.5
+216,music plug wall plate,other (mostly descriptive),0.5687,0.8013,0.7267,0.5347,0.7267,0.5347,0.9022,0.7031,0.7031,0.5347,0.5347
+220,sheets for twinxl,other (mostly descriptive),0.4986,0.7661,0.7264,0.5364,0.7264,0.5364,0.7742,0.7462,0.7462,0.5682,0.5682
+221,small space dining table and chairs sets,other (mostly descriptive),0.9669,0.9574,0.9574,0.8988,0.9574,0.8988,0.9315,0.9608,0.9608,0.8988,0.8988
+222,small loving roomtables,rare word (product name or typo),0.0,0.0,0.0,0.0,0.0,0.0,0.0663,0.0636,0.0636,0.0,0.0
+223,wisdom stone river 3-3/4,number or size,0.0543,0.2423,0.2224,0.4857,0.2224,0.4857,0.3103,0.3514,0.3514,0.4982,0.4982
+224,twin over full bunk beds cool desins,rare word (product name or typo),0.421,0.6936,0.675,0.5129,0.675,0.5129,0.5386,0.6072,0.6072,0.5932,0.5932
+225,white splashproof shiplap wallpaper,rare word (product name or typo),0.8079,0.6466,0.7107,0.3824,0.7107,0.3824,0.7508,0.791,0.791,0.4458,0.4458
+226,power lift chair,other (mostly descriptive),0.8968,0.8711,0.9306,0.888,0.9306,0.888,0.8632,0.945,0.945,0.8363,0.8363
+231,anti fatigue mat,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+232,storage dresser,other (mostly descriptive),0.7015,0.8974,0.89,0.8604,0.89,0.8604,0.8205,0.8263,0.8263,0.8604,0.8604
+233,kelly clarkson light fixtures,other (mostly descriptive),1.0,0.9179,0.9653,1.0,0.9653,1.0,0.9574,1.0,1.0,1.0,1.0
+235,bathroom wastebasket,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+236,3 piece rug set with runners,number or size,0.6264,0.795,0.7302,0.8426,0.7302,0.8426,0.8406,0.6957,0.6957,0.8426,0.8426
+238,outdoor seat/back cushion,other (mostly descriptive),0.7839,0.7517,0.9526,1.0,0.9526,1.0,0.8552,1.0,1.0,1.0,1.0
+239,bathroom single faucet,other (mostly descriptive),0.89,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+240,eiffel tower wall art,other (mostly descriptive),0.9608,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+241,decorative wall clocks,other (mostly descriptive),0.8184,0.7891,0.8155,0.8885,0.8155,0.8885,0.888,0.8437,0.8437,0.8885,0.8885
+244,pull out sleeper loveseat,other (mostly descriptive),0.1497,0.3439,0.378,0.1208,0.378,0.1208,0.3101,0.5125,0.5125,0.2357,0.2357
+245,anchor decor,other (mostly descriptive),0.8474,1.0,0.9669,1.0,0.9669,1.0,1.0,1.0,1.0,1.0,1.0
+246,clear shower curtain,other (mostly descriptive),0.6479,0.5477,0.6935,0.8137,0.6935,0.8137,0.6247,0.815,0.815,0.8137,0.8137
+247,beaded curtains,other (mostly descriptive),0.9083,1.0,0.9653,1.0,0.9653,1.0,1.0,0.9653,0.9653,1.0,1.0
+249,bistro table and chairs,other (mostly descriptive),0.9669,0.9266,0.9337,0.89,0.9337,0.89,1.0,1.0,1.0,0.9052,0.9052
+253,antique brass faucet,other (mostly descriptive),0.5492,0.4328,0.549,0.6954,0.549,0.6954,0.5397,0.562,0.562,0.7785,0.7785
+257,living room coffee table sets,other (mostly descriptive),0.9337,1.0,1.0,0.9669,1.0,0.9669,1.0,1.0,1.0,0.9669,0.9669
+258,breakfast bar table,other (mostly descriptive),0.2685,0.6524,0.6531,0.7608,0.6531,0.7608,0.5959,0.8263,0.8263,0.7608,0.7608
+259,nursery end table,other (mostly descriptive),0.8318,1.0,1.0,1.0,1.0,1.0,1.0,0.9306,0.9306,0.8643,0.8643
+261,semi flush foyer light,other (mostly descriptive),0.9526,0.9633,0.9335,0.9306,0.9335,0.9306,0.9608,1.0,1.0,0.9306,0.9306
+262,bathroom freestanding cabinet,other (mostly descriptive),0.6203,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+263,small curtain rods,other (mostly descriptive),0.0636,0.8494,0.8124,0.4329,0.8124,0.4329,0.831,0.6411,0.6411,0.5146,0.5146
+264,cortez pillow,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+265,candace wingback upholstered bed,rare word (product name or typo),0.9337,1.0,0.9364,0.9337,0.9364,0.9337,1.0,0.8669,0.8669,1.0,1.0
+267,dolomite subway tile,rare word (product name or typo),0.9489,0.9532,1.0,1.0,1.0,1.0,1.0,0.946,0.946,0.9302,0.9302
+268,betty resin free standing umbrella,rare word (product name or typo),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+269,donaldson teak couch,rare word (product name or typo),0.3854,0.9266,0.8415,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+271,chinese flower stand,other (mostly descriptive),0.744,0.3914,0.5012,0.5117,0.5012,0.5117,0.3133,0.5478,0.5478,0.5117,0.5117
+272,oliver parsons,other (mostly descriptive),0.0,0.5342,0.4074,0.8205,0.4074,0.8205,0.4932,0.4073,0.4073,0.8205,0.8205
+273,stainless steel free standing shower caddy,other (mostly descriptive),0.734,0.7986,0.7705,0.8246,0.7705,0.8246,0.7889,0.7643,0.7643,0.8246,0.8246
+274,gowdy height adjustable standing desk,rare word (product name or typo),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+276,chaves l-shape floating desk with hutch,rare word (product name or typo),1.0,0.9216,0.9216,1.0,0.9216,1.0,1.0,1.0,1.0,1.0,1.0
+277,barstool patio sets,other (mostly descriptive),0.531,0.6122,0.6733,0.6749,0.6733,0.6749,0.6454,0.7014,0.7014,0.6749,0.6749
+279,marlon tufted queen bed,rare word (product name or typo),1.0,1.0,1.0,1.0,1.0,1.0,0.9431,1.0,1.0,1.0,1.0
+280,johan desk by laurel foundry,rare word (product name or typo),0.3933,0.469,0.469,0.5638,0.469,0.5638,0.4374,0.469,0.469,0.5638,0.5638
+281,brunk ship wheel,rare word (product name or typo),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+282,grantola wall mirror,rare word (product name or typo),0.8788,0.9223,0.9302,1.0,0.9302,1.0,0.8702,0.9223,0.9223,1.0,1.0
+283,gaia driftwood table,rare word (product name or typo),0.6708,0.7669,0.7548,0.6968,0.7548,0.6968,0.6968,0.7692,0.7692,0.761,0.761
+284,family lamp,other (mostly descriptive),0.5373,0.5305,0.5501,0.4401,0.5501,0.4401,0.5847,0.7156,0.7156,0.5063,0.5063
+286,hitchcock mid-century wall shelf,rare word (product name or typo),1.0,0.9216,1.0,1.0,1.0,1.0,0.9216,1.0,1.0,1.0,1.0
+287,cover set for outdoor furniture,other (mostly descriptive),0.7337,0.945,0.8568,1.0,0.8568,1.0,1.0,1.0,1.0,1.0,1.0
+288,round outdoor patio cover,other (mostly descriptive),1.0,0.9364,1.0,1.0,1.0,1.0,1.0,0.9337,0.9337,1.0,1.0
+290,mission double vanity,other (mostly descriptive),1.0,0.7975,0.89,0.7264,0.89,0.7264,0.839,0.8454,0.8454,0.7314,0.7314
+291,front door cabinet with doors,other (mostly descriptive),0.3568,0.3092,0.3301,0.2887,0.3301,0.2887,0.355,0.3508,0.3508,0.3192,0.3192
+293,wood floor protector mat,other (mostly descriptive),0.6145,0.5395,0.5491,0.4902,0.5491,0.4902,0.4965,0.5883,0.5883,0.4902,0.4902
+294,moen multi function dual shower head,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+297,seat cushions desk,other (mostly descriptive),0.2354,0.6897,0.6132,0.4596,0.6132,0.4596,0.2984,0.2333,0.2333,0.4503,0.4503
+304,merlyn 6,number or size,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+305,ligth bulb,rare word (product name or typo),1.0,0.7417,0.8643,0.7799,0.8643,0.7799,0.8365,1.0,1.0,1.0,1.0
+306,mobley zero gravity adjustable bed with wireless remote,rare word (product name or typo),0.9489,1.0,1.0,1.0,1.0,1.0,1.0,0.9788,0.9788,1.0,1.0
+307,real touch roses floral arrangements in glass vase,other (mostly descriptive),0.8416,0.8416,0.8504,0.8784,0.8504,0.8784,0.8416,0.8504,0.8504,0.8784,0.8784
+308,led 60,number or size,0.8978,0.4352,0.6942,0.8978,0.6942,0.8978,0.4554,0.7985,0.7985,0.8978,0.8978
+310,meade mirror,rare word (product name or typo),0.9456,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+311,odum velvet,rare word (product name or typo),0.8246,0.8189,0.8189,0.8221,0.8189,0.8221,0.6687,0.8266,0.8266,0.8221,0.8221
+312,coat rack for bedroom,other (mostly descriptive),0.6081,0.6595,0.6834,0.8107,0.6834,0.8107,0.6184,0.673,0.673,0.776,0.776
+313,malachi sled,rare word (product name or typo),0.9297,0.6911,0.7441,0.8043,0.7441,0.8043,0.4887,0.5636,0.5636,0.8043,0.8043
+314,body pillow and case,other (mostly descriptive),0.5,0.4682,0.5,0.4653,0.5,0.4653,0.4669,0.5,0.5,0.4669,0.4669
+315,medium clips,other (mostly descriptive),0.9472,0.9451,0.9736,0.867,0.9736,0.867,0.9818,0.9895,0.9895,0.867,0.867
+316,rolande heavy duty power lift assist recliner,rare word (product name or typo),1.0,1.0,1.0,1.0,1.0,1.0,0.8765,0.9334,0.9334,1.0,1.0
+317,hulmeville writing desk with hutch,rare word (product name or typo),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+318,sunjoy lantern,other (mostly descriptive),0.7058,0.6721,0.7498,0.4215,0.7498,0.4215,0.7675,0.8196,0.8196,0.5935,0.5935
+319,landis wall mounted bathroom shelves,rare word (product name or typo),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+323,hub leaning full length mirror,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+325,outdoor waterproof chest,other (mostly descriptive),0.11,0.2229,0.2181,0.3292,0.2181,0.3292,0.3679,0.3258,0.3258,0.4203,0.4203
+326,bowersville ladder writing desk,rare word (product name or typo),1.0,0.9223,0.9357,0.8862,0.9357,0.8862,0.9357,0.9302,0.9302,0.8862,0.8862
+327,kohler purist brushed bronze,other (mostly descriptive),0.5569,0.5178,0.5164,0.5569,0.5164,0.5569,0.5506,0.5164,0.5164,0.5164,0.5164
+329,wayfair tension rod,other (mostly descriptive),1.0,0.8409,1.0,1.0,1.0,1.0,0.8525,1.0,1.0,0.9532,0.9532
+332,attleboro drum coffee table,rare word (product name or typo),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+333,stainless steel colander set,other (mostly descriptive),0.7164,0.9241,0.8955,0.945,0.8955,0.945,0.8894,0.9227,0.9227,0.945,0.945
+335,canadian,other (mostly descriptive),1.0,0.9306,1.0,1.0,1.0,1.0,0.9364,1.0,1.0,1.0,1.0
+336,mystic swivel,other (mostly descriptive),0.5167,0.6979,0.6111,0.8862,0.6111,0.8862,0.6903,0.8862,0.8862,0.8862,0.8862
+338,mahone porch rocking chair,rare word (product name or typo),0.9302,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+339,ruckus chair,rare word (product name or typo),0.7997,0.8365,0.8347,0.9219,0.8347,0.9219,0.7968,0.8467,0.8467,0.9219,0.9219
+341,canvas map art,other (mostly descriptive),1.0,0.9306,0.9574,1.0,0.9574,1.0,0.9608,0.9682,0.9682,1.0,1.0
+345,oriental vanity,other (mostly descriptive),1.0,1.0,1.0,0.9337,1.0,0.9337,0.9266,1.0,1.0,0.9266,0.9266
+346,nesting tray set,other (mostly descriptive),0.9608,0.9574,0.9608,0.9653,0.9608,0.9653,1.0,1.0,1.0,0.9653,0.9653
+347,olive green console table,other (mostly descriptive),0.0851,1.0,0.9337,0.7015,0.9337,0.7015,1.0,1.0,1.0,1.0,1.0
+351,white bathroom vanity black hardware,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+352,amarillo,other (mostly descriptive),1.0,0.9337,1.0,1.0,1.0,1.0,0.9266,1.0,1.0,1.0,1.0
+353,pennfield playhouse,rare word (product name or typo),1.0,0.8034,0.9431,1.0,0.9431,1.0,0.8936,1.0,1.0,1.0,1.0
+355,argenteuil,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+356,platform bed side table,other (mostly descriptive),0.8643,0.8611,0.89,0.8237,0.89,0.8237,0.9337,1.0,1.0,1.0,1.0
+357,tall free standing pet gate,other (mostly descriptive),0.8422,0.8071,0.8147,0.6735,0.8147,0.6735,0.7739,0.8118,0.8118,0.6735,0.6735
+359,french molding,other (mostly descriptive),0.1014,0.5389,0.5435,0.6539,0.5435,0.6539,0.6832,0.8414,0.8414,0.6908,0.6908
+360,huntsville sectional sofa,rare word (product name or typo),0.5115,0.11,0.2618,0.426,0.2618,0.426,0.0851,0.2745,0.2745,0.3347,0.3347
+361,kisner,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,0.9364,1.0,1.0,1.0,1.0
+362,brushed gold wall decor,other (mostly descriptive),0.8572,1.0,1.0,0.8611,1.0,0.8611,1.0,1.0,1.0,1.0,1.0
+363,fortunat coffee table,rare word (product name or typo),0.7294,0.7058,0.7294,0.7058,0.7294,0.7058,0.8196,0.8196,0.8196,0.8196,0.8196
+364,croscill ashton,rare word (product name or typo),0.8611,0.8048,0.89,0.7511,0.89,0.7511,0.6021,0.8166,0.8166,0.7511,0.7511
+365,gas detector,other (mostly descriptive),0.64,0.8464,0.7376,0.5661,0.7376,0.5661,0.8839,0.8042,0.8042,0.5661,0.5661
+366,drudge report,rare word (product name or typo),,,,,,,,,,,
+368,pasta tools,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+369,wrought tv stand,other (mostly descriptive),0.7359,0.7359,0.7359,0.7359,0.7359,0.7359,0.7359,0.7359,0.7359,0.7359,0.7359
+371,milk cow chair,other (mostly descriptive),0.0711,0.2291,0.2426,0.4196,0.2426,0.4196,0.317,0.4022,0.4022,0.5309,0.5309
+375,pastel pink desk chair,other (mostly descriptive),0.5175,0.767,0.9306,0.7034,0.9306,0.7034,0.8553,0.9306,0.9306,0.7818,0.7818
+376,island estate coffee table,other (mostly descriptive),0.953,0.8951,0.9423,1.0,0.9423,1.0,0.9785,0.983,0.983,1.0,1.0
+377,glinda upholstered bench,rare word (product name or typo),1.0,1.0,1.0,0.9337,1.0,0.9337,1.0,1.0,1.0,1.0,1.0
+378,cliffside 5 light candle style drum chandelier,number or size,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+379,urban outfitters duvet,rare word (product name or typo),1.0,1.0,1.0,1.0,1.0,1.0,0.8007,0.9337,0.9337,1.0,1.0
+381,farmhouse hood vent,other (mostly descriptive),0.9306,1.0,1.0,0.9364,1.0,0.9364,0.9266,0.863,0.863,0.9364,0.9364
+383,minnestrista,rare word (product name or typo),0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+386,alter furniture,other (mostly descriptive),0.3149,0.0948,0.1952,0.3938,0.1952,0.3938,0.0,0.0,0.0,0.5017,0.5017
+387,self enclosed planters,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,0.9337,1.0,1.0,1.0,1.0
+388,outdoor sectional doning,other (mostly descriptive),0.3788,0.2934,0.458,0.4915,0.458,0.4915,0.4035,0.5774,0.5774,0.4915,0.4915
+389,brush nickel faucet bathroom,other (mostly descriptive),0.7552,0.2558,0.5263,0.6823,0.5263,0.6823,0.5822,0.6688,0.6688,0.6823,0.6823
+390,cushion replacement insert,other (mostly descriptive),0.7315,0.791,1.0,0.688,1.0,0.688,0.863,1.0,1.0,1.0,1.0
+392,china clock,other (mostly descriptive),0.4775,1.0,0.8669,1.0,0.8669,1.0,1.0,1.0,1.0,1.0,1.0
+393,propane gas dryer,other (mostly descriptive),0.6875,0.8611,0.7975,0.7799,0.7975,0.7799,1.0,1.0,1.0,0.7799,0.7799
+394,gray leather cocktail table,other (mostly descriptive),0.4937,0.5225,0.6275,0.4284,0.6275,0.4284,0.5541,0.684,0.684,0.5175,0.5175
+395,pantry grey,other (mostly descriptive),0.2051,0.0636,0.0734,0.0734,0.0734,0.0734,0.1299,0.11,0.11,0.0694,0.0694
+397,maryford queen tufted bed,rare word (product name or typo),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+401,glass lsmp shades,rare word (product name or typo),0.4557,0.6521,0.6418,0.4585,0.6418,0.4585,0.5583,0.7066,0.7066,0.4585,0.4585
+404,large cushion outdoor chair,other (mostly descriptive),0.5893,0.585,0.6395,0.5284,0.6395,0.5284,0.585,0.6395,0.6395,0.5222,0.5222
+405,queen ann style living room chair,other (mostly descriptive),1.0,0.5771,0.6988,0.7065,0.6988,0.7065,0.7421,0.7917,0.7917,0.6948,0.6948
+406,refrigerator with ice an water in door,other (mostly descriptive),0.4987,0.6565,0.6544,0.5,0.6544,0.5,0.6898,0.6911,0.6911,0.5,0.5
+407,huge bookcase,other (mostly descriptive),0.61,0.5,0.5367,0.555,0.5367,0.555,0.5,0.555,0.555,0.6245,0.6245
+408,girl reading statue,other (mostly descriptive),0.9608,0.9682,0.9633,1.0,0.9633,1.0,1.0,0.9682,0.9682,1.0,1.0
+409,teal chair,other (mostly descriptive),0.184,0.4682,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5
+410,pool floats,other (mostly descriptive),0.8851,0.8711,0.8677,0.9003,0.8677,0.9003,0.8861,0.945,0.945,0.9003,0.9003
+411,outdoor clock,other (mostly descriptive),1.0,1.0,1.0,0.9608,1.0,0.9608,1.0,1.0,1.0,0.9608,0.9608
+413,burruss patio sectional with cushions,rare word (product name or typo),0.8085,0.8701,0.8293,0.8581,0.8293,0.8581,0.8733,0.8319,0.8319,0.8059,0.8059
+414,shower hooks,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+415,toilet paper stand,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+417,twin bed frame,other (mostly descriptive),0.6193,0.7448,0.6495,0.7839,0.6495,0.7839,0.6751,0.7095,0.7095,0.7819,0.7819
+418,writing desk,other (mostly descriptive),0.9682,1.0,1.0,0.9633,1.0,0.9633,1.0,1.0,1.0,0.9633,0.9633
+420,tile backsplash,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+421,dining room tables,other (mostly descriptive),0.7788,0.89,0.9052,0.8486,0.9052,0.8486,1.0,0.9337,0.9337,1.0,1.0
+424,wayfair comforters,other (mostly descriptive),0.0847,0.4567,0.3592,0.5998,0.3592,0.5998,0.9863,0.9456,0.9456,0.7343,0.7343
+426,outdoor storage,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+427,lowes tile,other (mostly descriptive),0.2462,0.7753,0.7656,0.8007,0.7656,0.8007,0.7728,0.6746,0.6746,0.791,0.791
+428,kitchen storage cabinet,other (mostly descriptive),0.6281,0.2491,0.4196,0.2844,0.4196,0.2844,0.3231,0.4664,0.4664,0.2934,0.2934
+430,30 inch bathroom vanity,number or size,0.9633,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+431,shoe bench entryway,other (mostly descriptive),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+432,butcher block island,other (mostly descriptive),0.9526,1.0,0.9653,1.0,0.9653,1.0,1.0,1.0,1.0,1.0,1.0
+435,shoe closet,other (mostly descriptive),0.7413,0.6516,0.6738,0.7525,0.6738,0.7525,0.7676,0.7967,0.7967,0.7206,0.7206
+436,full bed with trundle,other (mostly descriptive),0.6795,0.7824,0.8912,0.6652,0.8912,0.6652,0.7284,0.9306,0.9306,0.6937,0.6937
+438,indoor water fountain,other (mostly descriptive),1.0,1.0,1.0,0.9306,1.0,0.9306,1.0,1.0,1.0,0.9306,0.9306
+440,wood bar stools,other (mostly descriptive),0.707,0.7597,0.8657,0.9132,0.8657,0.9132,0.7304,0.8782,0.8782,0.945,0.945
+442,above toilet cabinet,other (mostly descriptive),0.9526,1.0,0.9682,0.945,0.9682,0.945,0.9633,1.0,1.0,0.945,0.945
+445,chaise lounge couch,other (mostly descriptive),0.7753,1.0,0.9364,1.0,0.8512,0.9364,1.0,0.9364,0.8721,1.0,0.8971
+446,card table,other (mostly descriptive),0.9149,0.9682,1.0,0.9306,1.0,0.9306,1.0,1.0,1.0,0.9306,0.9306
+447,tall buffet cabinet,other (mostly descriptive),0.4775,0.4757,0.5857,0.4444,0.5857,0.4444,0.4701,0.5857,0.5857,0.4871,0.4871
+448,bed side table,other (mostly descriptive),0.0,0.1408,0.1233,0.0,0.1233,0.0,0.0744,0.0392,0.0392,0.0,0.0
+449,living room designs,other (mostly descriptive),0.2305,0.4153,0.4518,0.3152,0.4518,0.3152,0.5654,0.4189,0.4189,0.3183,0.3183
+452,day bed indian,rare word (product name or typo),0.0784,1.0,0.7722,0.6555,0.8611,0.8318,0.9052,0.5861,0.8553,0.5482,0.7506
+453,midcentury tv unit,other (mostly descriptive),0.1795,0.3961,0.3135,0.3346,0.3135,0.3346,0.2345,0.292,0.292,0.4176,0.4176
+456,wall design shelf,other (mostly descriptive),0.8453,0.7295,0.8097,0.789,0.8097,0.789,0.701,0.9243,0.9243,0.7083,0.7083
+457,5 gang light switch,number or size,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+458,bubble guppies chair,rare word (product name or typo),0.4833,0.863,0.6727,0.7827,0.6727,0.7827,1.0,0.7952,0.7952,0.7975,0.7975
+462,large bases,other (mostly descriptive),0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+463,bistro sets patio,other (mostly descriptive),0.8621,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+465,white abstract,other (mostly descriptive),0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+466,rock climbing wall kids,other (mostly descriptive),0.7132,0.6977,0.7554,0.7132,0.7554,0.7132,0.7554,0.7073,0.7073,0.6898,0.6898
+467,town & country living curtains,other (mostly descriptive),0.3917,0.4427,0.4351,0.7453,0.4351,0.7453,0.7511,0.7094,0.7094,0.8166,0.8166
+469,garage sports storage rack,other (mostly descriptive),1.0,0.9322,1.0,1.0,1.0,1.0,0.8563,0.9653,0.9653,1.0,1.0
+471,adjustable height artist stool,other (mostly descriptive),0.9334,0.8765,0.8973,1.0,0.8973,1.0,1.0,1.0,1.0,1.0,1.0
+472,window wall accent,other (mostly descriptive),0.9682,0.7506,0.9364,0.7184,0.9364,0.7184,0.9337,1.0,1.0,0.782,0.782
+473,chair pillow cushion,other (mostly descriptive),0.6325,0.8864,0.8972,0.8007,0.8972,0.8007,0.8912,0.7949,0.7949,1.0,1.0
+474,48 inch bathroom vanity with trough sink,number or size,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+475,rattan truck,other (mostly descriptive),1.0,0.0,0.1396,0.0,0.1396,0.0,0.8643,1.0,1.0,0.0,0.0
+480,pictures to hang over fireplace,other (mostly descriptive),0.1672,0.0,0.3434,0.2893,0.3434,0.2893,0.2893,0.4776,0.4776,0.3236,0.3236
+481,emma headboard,rare word (product name or typo),0.2235,0.6773,0.5072,0.3085,0.5072,0.3085,0.7627,0.7058,0.7058,0.685,0.685
+482,48 inch kitchen hood,number or size,1.0,0.853,0.8984,0.9653,0.8984,0.9653,0.8163,0.8637,0.8637,0.9653,0.9653
+483,rustic twig,other (mostly descriptive),0.7441,0.7802,0.8271,0.7971,0.8271,0.7971,0.7802,0.8159,0.8159,0.7971,0.7971
+484,nespresso vertuo next premium by breville with aeroccino,rare word (product name or typo),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+485,pedistole sink,rare word (product name or typo),0.1389,0.0784,0.0734,0.0,0.0734,0.0,0.0784,0.0,0.0,0.0,0.0
+486,54 in bench cushion,number or size,0.8553,1.0,1.0,0.9306,1.0,0.9306,1.0,0.9306,0.9306,0.9306,0.9306

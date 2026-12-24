@@ -1,0 +1,20 @@
+# phrase = word to add
+#
+# A search for "small couch for a reading corner" becomes
+# "small couch or loveseat for a reading corner".
+# Phrases match whole words and simple plurals. Restart the server after editing.
+# Run scripts/check_synonyms.py to see what each line does to the results.
+
+small couch = loveseat
+small sofa = loveseat
+love seat = loveseat
+settee = loveseat
+couch = sofa
+bedside table = nightstand
+night stand = nightstand
+chest of drawers = dresser
+footstool = ottoman
+bookshelves = bookcase
+media console = tv stand
+garbage can = trash can
+day bed = daybed
