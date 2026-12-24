@@ -1,0 +1,7 @@
+fastembed>=0.7
+qdrant-client>=1.10
+pandas
+numpy
+snowballstemmer
+streamlit
+pytest
