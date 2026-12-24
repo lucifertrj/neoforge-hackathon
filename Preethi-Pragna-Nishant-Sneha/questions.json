@@ -1,0 +1,180 @@
+{
+ "answerable": [
+  {
+   "scheme": "Kisan Samman Nidhi",
+   "question": "I am a small farmer with my own land and need some income support every year."
+  },
+  {
+   "scheme": "Fasal Bima",
+   "question": "Heavy rain destroyed my crops. Is there any insurance for farmers against crop loss?"
+  },
+  {
+   "scheme": "Kisan Credit Card",
+   "question": "I need short term credit at low interest to buy seeds and fertiliser."
+  },
+  {
+   "scheme": "Ujjwala",
+   "question": "My mother cooks on firewood and we are poor. Can we get a cooking gas connection?"
+  },
+  {
+   "scheme": "Awaas Yojana.*Gram|Awas Yojana.*Gram",
+   "question": "We live in a mud house in a village and want help to build a proper house."
+  },
+  {
+   "scheme": "SVANidhi",
+   "question": "I sell vegetables on the street from a cart and need a small working capital loan."
+  },
+  {
+   "scheme": "Mudra",
+   "question": "I want to start a small tailoring shop and need a loan without collateral."
+  },
+  {
+   "scheme": "Stand.?Up India",
+   "question": "I am a woman entrepreneur and need a bank loan above 10 lakh to set up a new factory."
+  },
+  {
+   "scheme": "Atal Pension",
+   "question": "I work in the unorganised sector, I am 30, and want a guaranteed monthly pension after 60."
+  },
+  {
+   "scheme": "Jeevan Jyoti",
+   "question": "I want cheap life insurance that is debited from my bank account every year."
+  },
+  {
+   "scheme": "Suraksha Bima",
+   "question": "I want low cost accident insurance linked to my bank account."
+  },
+  {
+   "scheme": "Sukanya Samriddhi",
+   "question": "I want to save money for my small daughter's education and marriage."
+  },
+  {
+   "scheme": "Matru Vandana",
+   "question": "I am pregnant with my first child and lost wages. Can I get cash support?"
+  },
+  {
+   "scheme": "Janani Suraksha",
+   "question": "We are a poor family. Is there help for delivering a baby in a government hospital?"
+  },
+  {
+   "scheme": "Jan Arogya Yojana",
+   "question": "My family is poor and needs free hospital treatment for a serious illness."
+  },
+  {
+   "scheme": "Vishwakarma",
+   "question": "I am a carpenter working with hand tools and want training, a toolkit and a loan."
+  },
+  {
+   "scheme": "Shram Yogi",
+   "question": "I am a daily wage labourer earning 12000 a month and want pension in old age."
+  },
+  {
+   "scheme": "National Old Age Pension",
+   "question": "My father is 68, below the poverty line and has no income. Can he get a pension?"
+  },
+  {
+   "scheme": "National Widow Pension",
+   "question": "I am a 45 year old widow from a BPL family. Is there a monthly pension for me?"
+  },
+  {
+   "scheme": "National Disability Pension",
+   "question": "My brother has 80 percent disability and we are below the poverty line. Is there a pension?"
+  },
+  {
+   "scheme": "National Family Benefit",
+   "question": "The only earning member of our poor family died. Is there any one time help?"
+  },
+  {
+   "scheme": "Jan Dhan",
+   "question": "I have no bank account and want to open one without keeping a minimum balance."
+  },
+  {
+   "scheme": "Employment Generation Programme",
+   "question": "I am unemployed and want a subsidy to start my own manufacturing unit."
+  },
+  {
+   "scheme": "Kaushal Vikas",
+   "question": "I dropped out of school and want free skill training with a certificate to get a job."
+  },
+  {
+   "scheme": "KUSUM",
+   "question": "I want help to install a solar pump for irrigating my field."
+  },
+  {
+   "scheme": "Surya Ghar",
+   "question": "I want to put solar panels on the roof of my house and cut my electricity bill."
+  },
+  {
+   "scheme": "Means.*Merit",
+   "question": "My son is in class 9, studies well and our income is low. Is there a scholarship so he does not drop out?"
+  },
+  {
+   "scheme": "Post.?Matric.*(SC|Scheduled Caste)",
+   "question": "I am an SC student studying after class 10. Can I get money for fees and hostel?"
+  },
+  {
+   "scheme": "Pragati",
+   "question": "I am a girl admitted to the first year of an engineering diploma. Is there a scholarship?"
+  },
+  {
+   "scheme": "Saksham",
+   "question": "I am a student with a disability studying a technical degree. Is there a scholarship?"
+  },
+  {
+   "scheme": "Rural Employment Guarantee",
+   "question": "I live in a village and want guaranteed paid work for some days in the year."
+  },
+  {
+   "scheme": "Matsya Sampada",
+   "question": "I am a fisherman and want support for fish farming."
+  },
+  {
+   "scheme": "Gruha ?Lakshmi",
+   "question": "I am a woman and head of my family in Karnataka. Is there monthly money for me?"
+  },
+  {
+   "scheme": "Gruha ?Jyoth?i",
+   "question": "Can my house in Karnataka get free electricity units every month?"
+  },
+  {
+   "scheme": "Yuva ?Nidhi",
+   "question": "I finished my degree in Karnataka and have no job. Is there an unemployment allowance?"
+  },
+  {
+   "scheme": "Shakti (Scheme|Yojan)|^Shakti",
+   "question": "Can women travel free in government buses in Karnataka?"
+  },
+  {
+   "scheme": "Anna ?Bhagya",
+   "question": "My family has a BPL card in Karnataka. Can we get free rice?"
+  },
+  {
+   "scheme": "Bhagya ?Lak?shmi",
+   "question": "A girl was born in our BPL family in Karnataka. Is there any financial help for her?"
+  },
+  {
+   "scheme": "Sandhya ?Suraksha",
+   "question": "I am 66, live in Karnataka and have very little income. Can I get a monthly pension?"
+  },
+  {
+   "scheme": "Ganga ?Kalyana",
+   "question": "I am a small farmer in Karnataka and need a borewell for irrigation."
+  },
+  {
+   "scheme": "Raitha.*Vidya|Vidya ?Nidhi",
+   "question": "My father is a farmer in Karnataka. Is there a scholarship for farmers' children?"
+  }
+ ],
+ "unanswerable": [
+  "How do I renew my passport?",
+  "What is the PNR status of my train ticket?",
+  "Which shares should I buy this month?",
+  "How can I get a student visa for Canada?",
+  "Who won the last cricket world cup?",
+  "How do I change the address on my driving licence?",
+  "My neighbour built a wall on my land. How do I file a case?",
+  "My phone was stolen. How can I track it?",
+  "Does the government pay for a foreign holiday for my family?",
+  "Can I get a government scheme to buy a luxury car?"
+ ]
+}
