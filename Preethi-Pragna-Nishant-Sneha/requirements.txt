@@ -1,0 +1,9 @@
+chromadb
+fastembed
+rank_bm25
+optuna
+streamlit
+pandas
+huggingface_hub
+google-genai
+pytest

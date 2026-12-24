@@ -1,0 +1,58 @@
+{
+ "best_method": "Bayesian optimisation",
+ "start": {
+  "size": 220,
+  "k": 5,
+  "w": 1.0
+ },
+ "methods": {
+  "Grid search": {
+   "params": {
+    "size": 150,
+    "k": 6,
+    "w": 0.7
+   },
+   "metrics": {
+    "hits": 15,
+    "n": 15,
+    "recall": 1.0,
+    "time": 0.0163115889333388,
+    "tokens": 971.9333333333333
+   },
+   "score": 0.9757016666666667,
+   "best_trial": 23
+  },
+  "Random search": {
+   "params": {
+    "size": 150,
+    "k": 6,
+    "w": 0.5586898284457517
+   },
+   "metrics": {
+    "hits": 15,
+    "n": 15,
+    "recall": 1.0,
+    "time": 0.016944650066667084,
+    "tokens": 1016.7833333333333
+   },
+   "score": 0.9745804166666666,
+   "best_trial": 3
+  },
+  "Bayesian optimisation": {
+   "params": {
+    "size": 150,
+    "k": 4,
+    "w": 0.514176087366723
+   },
+   "metrics": {
+    "hits": 15,
+    "n": 15,
+    "recall": 1.0,
+    "time": 0.016011355666663955,
+    "tokens": 644.9666666666667
+   },
+   "score": 0.9838758333333333,
+   "best_trial": 12
+  }
+ }
+}
