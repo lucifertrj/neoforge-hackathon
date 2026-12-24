@@ -1,0 +1,465 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg-void: #000000;
+  --bg-surface: #050505;
+  --bg-elevated: #0a0a0a;
+  --border-hairline: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.34);
+  --border-max: rgba(255, 255, 255, 0.85);
+  --ink: #ffffff;
+  --ink-muted: #8a8a8e;
+  --ink-dim: #52525b;
+  --status-ok: #10b981;
+  --status-pending: #f59e0b;
+  --status-blocked: #ef4444;
+  --status-data: #38bdf8;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: "Geist", "Inter", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: #000000;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 1px solid #ffffff;
+    outline-offset: 4px;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Pure black architectural grid — razor subtle */
+.nx-grid-bg {
+  position: relative;
+  isolation: isolate;
+  background-color: #000000;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Subtle breathing vignette (keeps pure black, zero faded grey wash) */
+.nx-grid-bg::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 60% 45% at 50% 0%,
+    rgba(255, 255, 255, 0.04),
+    transparent 70%
+  );
+}
+
+/* Subtle film-grain micro-texture for studio-grade depth */
+.nx-grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Crisp dark surfaces */
+.nx-glass {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.nx-glass-interactive {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #030303;
+  transition: border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.28s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nx-glass-interactive:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: #070707;
+}
+
+.nx-interactive-card {
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  background-image: radial-gradient(
+    360px circle at var(--spot-x) var(--spot-y),
+    var(--spot-color),
+    transparent 65%
+  );
+  transition: border-color 0.25s ease,
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease;
+}
+
+.nx-interactive-card:hover {
+  border-color: rgba(255, 255, 255, 0.26);
+}
+
+.nx-tilt-card {
+  transform: perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.nx-board-interaction {
+  --board-rx: 0deg;
+  --board-ry: 0deg;
+  perspective: 1600px;
+}
+
+.nx-board-inner {
+  transform: rotateX(var(--board-rx)) rotateY(var(--board-ry));
+  transform-style: preserve-3d;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Shimmer */
+.nx-shimmer {
+  background: linear-gradient(100deg, #0a0a0a 20%, #1a1a1a 50%, #0a0a0a 80%);
+  background-size: 220% 100%;
+  animation: nx-shimmer 1.7s linear infinite;
+}
+
+@keyframes nx-shimmer {
+  to {
+    background-position: -220% 0;
+  }
+}
+
+@keyframes nx-scroll-line {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.nx-scroll-pulse {
+  animation: nx-scroll-line 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Tasteful broken-bulb filament flicker (restrained, mostly steady on) */
+@keyframes nx-bulb-flicker {
+  0%, 36%, 44%, 78%, 83%, 100% {
+    opacity: 1;
+    text-shadow: 0 0 28px rgba(255, 255, 255, 0.14);
+  }
+  37.5% {
+    opacity: 0.42;
+    text-shadow: none;
+  }
+  39% {
+    opacity: 0.92;
+    text-shadow: 0 0 18px rgba(255, 255, 255, 0.12);
+  }
+  40.5% {
+    opacity: 0.25;
+    text-shadow: none;
+  }
+  42% {
+    opacity: 0.88;
+    text-shadow: 0 0 16px rgba(255, 255, 255, 0.1);
+  }
+  79.5% {
+    opacity: 0.58;
+    text-shadow: none;
+  }
+  81% {
+    opacity: 0.96;
+    text-shadow: 0 0 22px rgba(255, 255, 255, 0.12);
+  }
+}
+
+.nx-bulb-flicker {
+  display: inline-block;
+  animation: nx-bulb-flicker 7.5s linear infinite;
+}
+
+/* Signature Custom Cursor: Black circle with crisp white outline -> bubbles up & inverts near objects */
+.nx-cursor {
+  position: fixed;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  border: 1.5px solid #ffffff;
+  background-color: #000000;
+  pointer-events: none;
+  transform-origin: center;
+  will-change: transform, background-color, border-color;
+  transition: background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s ease;
+}
+
+.nx-cursor--active {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  mix-blend-mode: difference;
+}
+
+.nx-cursor--dot {
+  position: fixed;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body:has(.nx-has-custom-cursor),
+  body:has(.nx-has-custom-cursor) button,
+  body:has(.nx-has-custom-cursor) a,
+  body:has(.nx-has-custom-cursor) [role="button"],
+  body:has(.nx-has-custom-cursor) input,
+  body:has(.nx-has-custom-cursor) select,
+  body:has(.nx-has-custom-cursor) textarea {
+    cursor: none !important;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .nx-cursor,
+  .nx-cursor--dot {
+    display: none !important;
+  }
+}
+
+/* Minimal Transparent Outline-Only Buttons — ZERO solid white backgrounds */
+.nx-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: transparent;
+  color: #ffffff;
+  padding: 0.82rem 1.35rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+  transition: border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.28s ease,
+    background-color 0.28s ease,
+    letter-spacing 0.28s ease;
+}
+
+.nx-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.nx-button > * {
+  position: relative;
+  z-index: 1;
+}
+
+.nx-button:hover {
+  border-color: #ffffff;
+  color: #000000;
+}
+
+.nx-button:hover::before {
+  transform: scaleY(1);
+}
+
+.nx-button-outline {
+  border-color: rgba(255, 255, 255, 0.42);
+  background: transparent;
+  color: #ffffff;
+}
+
+.nx-button-quiet {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: #a1a1aa;
+}
+
+.nx-button-quiet:hover {
+  border-color: rgba(255, 255, 255, 0.65);
+  color: #000000;
+}
+
+/* Corner registration crosshairs */
+.nx-crosshair {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  opacity: 0.45;
+}
+.nx-crosshair::before,
+.nx-crosshair::after {
+  content: "";
+  position: absolute;
+  background: #ffffff;
+}
+.nx-crosshair::before {
+  top: 4px;
+  left: 0;
+  width: 9px;
+  height: 1px;
+}
+.nx-crosshair::after {
+  left: 4px;
+  top: 0;
+  width: 1px;
+  height: 9px;
+}
+
+/* Forms & tables */
+input,
+textarea,
+select {
+  color-scheme: dark;
+}
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  outline: none;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+thead th {
+  color: #71717a;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+tbody tr {
+  transition: background-color 0.16s ease;
+}
+tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* Retune workspace utility classes to pure monochrome */
+[class*="from-violet-"] {
+  --tw-gradient-from: #18181b var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(24 24 27 / 0) var(--tw-gradient-to-position) !important;
+}
+[class*="via-indigo-"] {
+  --tw-gradient-via: #0f0f11 var(--tw-gradient-via-position) !important;
+}
+[class*="to-sky-"],
+[class*="to-indigo-"] {
+  --tw-gradient-to: #050505 var(--tw-gradient-to-position) !important;
+}
+[class*="border-violet-"] {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+[class*="hover:border-violet-"]:hover {
+  border-color: rgba(255, 255, 255, 0.45) !important;
+}
+[class*="text-violet-"] {
+  color: #e4e4e7 !important;
+}
+[class*="shadow-[0_0_"] {
+  box-shadow: none !important;
+}
+[class*="bg-violet-"] {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+[class*="hover:bg-violet-"]:hover {
+  background-color: rgba(255, 255, 255, 0.11) !important;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.42);
+}
+
+@media (max-width: 720px) {
+  .nx-grid-bg {
+    background-size: 48px 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
