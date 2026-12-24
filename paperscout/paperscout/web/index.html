@@ -102,6 +102,73 @@
   .banner.info { background: #eef4fb; border: 1px solid #cfe0f3; color: var(--ink); }
   .nclog { font-family: ui-monospace, Consolas, monospace; font-size: 12px; background: #f6f8fa; border-radius: 6px;
            padding: 8px 10px; white-space: pre-wrap; max-height: 180px; overflow-y: auto; color: var(--muted); }
+  .askwrap { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 900px) { .askwrap { grid-template-columns: 1fr; } .side { position: static; }
+    .vlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } .vitem small { display: none; }
+    .cols { grid-template-columns: 1fr !important; } .ubub { max-width: 90%; } }
+  .side { position: sticky; top: 70px; display: flex; flex-direction: column; gap: 12px; }
+  .sidecard { padding: 12px; }
+  .sidehead { font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted);
+              margin-bottom: 8px; display: flex; gap: 8px; align-items: center; }
+  .sidehead .small { text-transform: none; letter-spacing: 0; font-weight: 400; }
+  .vlist { display: flex; flex-direction: column; gap: 6px; }
+  .vitem { display: grid; grid-template-columns: 18px 1fr; gap: 4px 8px; align-items: start; padding: 8px 10px;
+           border: 1px solid var(--line); border-radius: 8px; cursor: pointer; background: #fff; transition: .15s; }
+  .vitem:hover { border-color: #c4cfdd; }
+  .vitem.on { border-color: var(--accent); background: var(--accent-soft); }
+  .vitem.view { box-shadow: inset 3px 0 0 var(--accent); }
+  .vitem input { margin: 3px 0 0; accent-color: var(--accent); }
+  .vitem b { font-size: 14px; } .vitem small { grid-column: 2; color: var(--muted); font-size: 12px; line-height: 1.35; }
+  .vtag { display: inline-block; font-size: 11px; font-weight: 700; color: #fff; background: var(--accent); border-radius: 4px;
+          padding: 0 5px; margin-right: 5px; }
+  #m-pick, #m-cloud input { margin-top: 4px; font-size: 14px; padding: 7px 9px; }
+  .mainpane { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .pipecard { padding: 12px 14px; }
+  .pipe { display: flex; align-items: center; justify-content: center; gap: 0; overflow-x: auto; padding: 10px 2px 4px; }
+  .pipe > * { flex-shrink: 1; }
+  .fork { min-width: 0; }
+  .stage { flex: 0 1 auto; min-width: 70px; max-width: 132px; border: 1.5px solid var(--line); border-radius: 9px; background: #fff;
+           padding: 6px 8px; font-size: 11.5px; line-height: 1.25; text-align: center; transition: .2s; }
+  .stage b { display: block; font-size: 12.5px; color: var(--ink); }
+  .stage small { color: var(--muted); }
+  .stage.q { background: var(--ink); border-color: var(--ink); } .stage.q b { color: #fff; } .stage.q small { color: #c9d1dc; }
+  .stage.end { background: var(--ok-soft); border-color: #b8e0c7; }
+  .stage.loop { border-style: dashed; }
+  .stage.hit { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 3px #1f4e8c1a; }
+  .stage.off { opacity: .35; }
+  .stage.run { animation: pulse 1.1s ease-in-out infinite; }
+  @keyframes pulse { 50% { border-color: var(--accent); box-shadow: 0 0 0 4px #1f4e8c22; } }
+  .arrow { flex: 0 0 auto; width: 18px; height: 2px; background: #b9c3d1; position: relative; margin: 0 3px; }
+  .arrow::after { content: ""; position: absolute; right: -1px; top: -4px; border: 5px solid transparent; border-left: 7px solid #b9c3d1; border-right: 0; }
+  .arrow.hit { background: var(--accent); } .arrow.hit::after { border-left-color: var(--accent); }
+  .fork { display: flex; flex-direction: column; gap: 6px; flex: 0 0 auto; }
+  .fork .lane { display: flex; align-items: center; }
+  .fork .lane > i { font-style: normal; font-size: 11px; color: var(--muted); width: 58px; text-align: right; margin-right: 6px; }
+  .chat { display: flex; flex-direction: column; gap: 18px; min-height: 200px; padding-bottom: 8px; }
+  .empty { text-align: center; padding: 30px 20px 10px; }
+  .empty h2 { font-size: 22px; } .empty p { max-width: 560px; margin: 6px auto 16px; }
+  .starters { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; text-align: left; }
+  .starters button { font: inherit; font-size: 13px; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 9px;
+                     padding: 9px 11px; cursor: pointer; color: var(--ink); }
+  .starters button:hover { border-color: var(--accent); }
+  .starters button small { display: block; color: var(--accent); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .turn { display: flex; flex-direction: column; gap: 10px; }
+  .ubub { align-self: flex-end; max-width: 75%; background: var(--accent); color: #fff; padding: 10px 14px;
+          border-radius: 14px 14px 4px 14px; white-space: pre-wrap; }
+  .cols { display: grid; gap: 12px; align-items: stretch; }
+  .bot { background: var(--card); border: 1px solid var(--line); border-radius: 4px 14px 14px 14px; padding: 12px 14px;
+         display: flex; flex-direction: column; min-width: 0; }
+  .bot .who { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .bot .path { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
+  .bot .path span { background: var(--accent-soft); color: var(--accent); border-radius: 5px; padding: 1px 6px; }
+  .bot .path em { font-style: normal; color: #9aa5b4; }
+  .bot .answer { flex: 1; }
+  .bot .foot { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; }
+  .typing span { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #9aa5b4; margin-right: 3px;
+                 animation: blink 1.2s infinite; } .typing span:nth-child(2) { animation-delay: .2s; } .typing span:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 50% { opacity: .2; } }
+  .composer { position: sticky; bottom: 12px; padding: 10px 12px; box-shadow: 0 6px 24px #1c23301a; }
+  .composer textarea { min-height: 48px; border: 0; padding: 4px 2px; outline: none !important; }
   .field { margin-bottom: 12px; } .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
 </style>
 </head>
@@ -123,29 +190,53 @@
 <main>
   <!-- ASK -->
   <section id="ask" class="on">
-    <h2>Ask the papers</h2>
-    <p class="lead">Ask a question about the collection. Pick one or more versions to run the same question through them
-      side by side and compare answers, references, steps and cost.</p>
-    <div class="flow">
-      <div><b>1 · Route</b>Code reads the question: one paper, a comparison, a missing paper, or "which papers…".</div>
-      <div><b>2 · Find where to look</b>The search index, one paper's sections, the knowledge graph, or arXiv.</div>
-      <div><b>3 · Read</b>Only the passages that matter. A missing paper is downloaded and indexed first.</div>
-      <div><b>4 · Answer</b>Every claim cites (paper, section). Citations of papers never read are dropped.</div>
-    </div>
-    <div id="llm-banner"></div>
-    <div class="card">
-      <textarea id="q" placeholder="e.g. How do EvoMemBench and Evo-Memory differ in the way they evaluate agent memory?"></textarea>
-      <div class="row" style="margin-top:10px">
-        <select id="examples" style="max-width:560px"><option value="">Try an example question…</option></select>
+    <div class="askwrap">
+      <aside class="side">
+        <div class="card sidecard">
+          <div class="sidehead">Versions <span class="small muted">pick 1 to 5 to compare</span></div>
+          <div id="versions" class="vlist"></div>
+        </div>
+        <div class="card sidecard">
+          <div class="sidehead">Model <span id="m-dot" class="dot"></span></div>
+          <select id="m-pick"><option>checking…</option></select>
+          <div id="m-cloud" style="display:none">
+            <input type="text" id="m-name" placeholder="model name">
+            <input type="password" id="m-key" placeholder="paste your API key">
+          </div>
+          <div class="row" style="margin-top:8px"><button class="ghost" id="m-apply">Use this model</button>
+            <span id="m-res" class="small"></span></div>
+          <div class="small muted" style="margin-top:6px">Local models run on this computer through Ollama, free.
+            A cloud key stays in <code>.env</code> on this computer.</div>
+        </div>
+      </aside>
+
+      <div class="mainpane">
+        <div class="card pipecard">
+          <div class="row" style="justify-content:space-between">
+            <div class="sidehead" style="margin:0">Pipeline · <span id="pipe-name" style="text-transform:none;letter-spacing:0;color:var(--ink)">…</span></div>
+            <div class="small muted" id="pipe-hint">Click a version on the left to see its pipeline</div>
+          </div>
+          <div id="pipe" class="pipe"></div>
+        </div>
+        <div id="llm-banner"></div>
+        <div id="chat" class="chat">
+          <div class="empty" id="chat-empty">
+            <h2>Ask the papers</h2>
+            <p class="muted">Each question runs through every version you picked. Their answers appear side by side, each
+              with its references, the path it took through its pipeline, and what it cost.</p>
+            <div id="starters" class="starters"></div>
+          </div>
+        </div>
+        <div class="composer card">
+          <textarea id="q" rows="2" placeholder="Ask about the collection, e.g. How do EvoMemBench and Evo-Memory differ in the way they evaluate agent memory?"></textarea>
+          <div class="row" style="margin-top:8px">
+            <select id="examples" style="flex:1;min-width:200px"><option value="">Example questions…</option></select>
+            <button class="ghost" id="clear" title="Clear the conversation">Clear</button>
+            <button class="primary" id="go">Ask <span id="go-n"></span></button>
+          </div>
+        </div>
       </div>
-      <div class="versions" id="versions"></div>
-      <div class="row">
-        <button class="primary" id="go">Ask the selected versions</button>
-        <span class="muted small" id="go-note">Versions run one after another. Questions about papers that are not in the
-          collection take 30 to 60 seconds, because the agent downloads and reads the paper.</span>
-      </div>
     </div>
-    <div class="grid" id="answers"></div>
   </section>
 
   <!-- PAPERS -->
@@ -287,27 +378,115 @@ async function loadStatus() {
 }
 
 // ask
+const TAG = {baseline: "RAG", solution_a: "A", solution_b: "B", solution_c: "C", solution_d: "D"};
+// Each version's pipeline. A stage is [key, title, note]; "fork" is a branch (the router); loop marks a repeated step.
+const PIPES = {
+  baseline: [["q", "Question"], ["search", "Search index", "hybrid, top 5"], ["read", "Top passages", "with paper + section"], ["end", "Answer", "cites (paper, section)"]],
+  solution_a: [["q", "Question"], ["search", "Search", "top 8"], ["grade", "Grade", "LLM keeps relevant ones"],
+               ["rewrite", "Rewrite once", "if too few are relevant"], ["arxiv", "arXiv fallback", "if still nothing"], ["end", "Answer"]],
+  solution_b: [["q", "Question"], ["agent", "LLM picks a tool", "up to 5 calls", "loop"],
+               {fork: [["tools", [["search_index", "search_index"], ["read_section", "read_section"], ["search_arxiv", "search_arxiv"]]]]}, ["end", "Answer"]],
+  solution_c: [["q", "Question"], ["route", "Router", "code, no LLM"],
+               {fork: [["single", [["rag", "Plain RAG", "one paper"]]],
+                       ["compare / new", [["agent", "Guarded agent", "must read each paper", "loop"], ["add", "Fetch missing paper", "arXiv → index"]]]]},
+               ["check", "Citation check", "drops unread papers"], ["end", "Answer"]],
+  solution_d: [["q", "Question"], ["route", "Router", "code, no LLM"],
+               {fork: [["which papers", [["graph", "Graph lookup", "name → papers"], ["dym", "Did you mean?", "retry on a miss", "loop"], ["evidence", "Read evidence", "linked passages only"]]],
+                       ["otherwise", [["c", "Solution C", "router + agent"]]]]},
+               ["end", "Answer", "cited, checked"]],
+};
+let VIEW = "solution_d";
+function stageHtml([k, t, note, loop], hits) {
+  const cls = ["stage", k === "q" ? "q" : "", k === "end" ? "end" : "", loop ? "loop" : "",
+               hits ? (hits.has(k) || k === "q" || k === "end" ? "hit" : "off") : ""].join(" ");
+  return `<div class="${cls}" data-k="${k}"><b>${esc(t)}${loop ? " ↻" : ""}</b>${note ? `<small>${esc(note)}</small>` : ""}</div>`;
+}
+function pipeHtml(id, hits) {
+  const arrow = on => `<div class="arrow ${on ? "hit" : ""}"></div>`;
+  return PIPES[id].map((st, i) => {
+    const pre = i ? arrow(hits) : "";
+    if (st.fork) return pre + `<div class="fork">${st.fork.map(([label, stages]) => {
+        const laneOn = hits && stages.some(x => hits.has(x[0]));
+        return `<div class="lane"><i>${esc(label)}</i>${stages.map((x, j) => (j ? arrow(laneOn) : "") + stageHtml(x, hits)).join("")}</div>`;
+      }).join("")}</div>`;
+    return pre + stageHtml(st, hits);
+  }).join("");
+}
+function drawPipe(id, running) {
+  VIEW = id;
+  const v = VERSIONS.find(x => x.id === id);
+  $("#pipe-name").textContent = v ? v.name : id;
+  $("#pipe").innerHTML = pipeHtml(id);
+  if (running) $("#pipe").querySelectorAll(".stage").forEach(e => e.classList.add("run"));
+  document.querySelectorAll(".vitem").forEach(x => x.classList.toggle("view", x.dataset.id === id));
+}
+// Which stages a result actually went through, read from its trace.
+function stagesHit(id, r) {
+  const hit = new Set(), tr = r.trace || [], tools = tr.map(t => t.tool).filter(Boolean);
+  const path = [];
+  if (id === "baseline") { ["search", "read"].forEach(k => hit.add(k)); path.push("search", "top passages"); }
+  if (id === "solution_a") {
+    hit.add("search"); hit.add("grade"); path.push("search", "grade");
+    if (tr.some(t => String(t.step).startsWith("rewrite"))) { hit.add("rewrite"); path.push("rewrite"); }
+    if (tr.some(t => t.step === "search_arxiv")) { hit.add("arxiv"); path.push("arXiv"); }
+  }
+  if (id === "solution_b") { hit.add("agent"); tools.forEach(t => hit.add(t)); path.push(...tools); }
+  if (id === "solution_c" || (id === "solution_d" && r.lane && !r.lane.startsWith("graph"))) {
+    if (id === "solution_d") { hit.add("route"); hit.add("c"); path.push("route: not a list question", "→ C"); }
+    else { hit.add("route"); hit.add("check"); }
+    const kind = r.route?.kind;
+    if (kind) path.push(`route: ${kind}`);
+    if (kind === "single" || tr.some(t => String(t.step).startsWith("plain RAG"))) { hit.add("rag"); path.push("plain RAG"); }
+    else { hit.add("agent"); path.push(...tools); if (tools.includes("add_paper")) hit.add("add"); }
+  } else if (id === "solution_d") {
+    ["route", "graph", "evidence"].forEach(k => hit.add(k));
+    path.push("route: which papers", ...tools);
+    if (tr.some(t => t.step === "locate" && Object.values(t.names || {}).includes("not found"))) hit.add("dym");
+    if (tr.some(t => t.step === "intersect")) path.push("intersect");
+  }
+  return {hit, path: path.slice(0, 9).concat(path.length > 9 ? [`+${path.length - 9} more`] : [])};
+}
+
 async function initAsk() {
   VERSIONS = await api("/api/versions");
-  const pre = new Set(["baseline", "solution_d"]);
-  $("#versions").innerHTML = VERSIONS.map(v => `<label class="${pre.has(v.id) ? "on" : ""}">
-      <input type="checkbox" value="${v.id}" ${pre.has(v.id) ? "checked" : ""}><b>${esc(v.name)}</b><small>${esc(v.about)}</small></label>`).join("");
-  $("#versions").querySelectorAll("input").forEach(i => i.onchange = () => i.parentElement.classList.toggle("on", i.checked));
+  const pre = new Set(JSON.parse(localStorage.getItem("ps-versions") || '["baseline","solution_d"]'));
+  $("#versions").innerHTML = VERSIONS.map(v => `<label class="vitem ${pre.has(v.id) ? "on" : ""}" data-id="${v.id}">
+      <input type="checkbox" value="${v.id}" ${pre.has(v.id) ? "checked" : ""}>
+      <b><span class="vtag">${TAG[v.id] || ""}</span>${esc(v.name.replace(/^[^:]*:\s*/, ""))}</b><small>${esc(v.about)}</small></label>`).join("");
+  $("#versions").querySelectorAll(".vitem").forEach(l => {
+    const i = l.querySelector("input");
+    i.onchange = () => { l.classList.toggle("on", i.checked); countPicked();
+      localStorage.setItem("ps-versions", JSON.stringify(picked().map(v => v.id))); };
+    l.onmouseenter = () => drawPipe(l.dataset.id);
+    l.onclick = e => { if (e.target !== i) drawPipe(l.dataset.id); };
+  });
+  countPicked(); drawPipe(VIEW);
   await loadExamples();
 }
+const picked = () => [...$("#versions").querySelectorAll("input:checked")].map(i => VERSIONS.find(v => v.id === i.value));
+function countPicked() { const n = picked().length; $("#go-n").textContent = n > 1 ? `${n} versions` : n ? "" : "(pick a version)"; }
+
 async function loadExamples() {
   const ex = await api("/api/examples");
   const groups = {single: "Single fact", compare: "Comparison", new: "Needs a paper that is not indexed",
                   "held-out": "Held-out", list: "Which papers … (many papers)"};
   $("#examples").style.display = ex.length ? "" : "none";
-  $("#examples").innerHTML = `<option value="">Try an example question…</option>` +
+  $("#examples").innerHTML = `<option value="">Example questions…</option>` +
     Object.entries(groups).map(([t, label]) => `<optgroup label="${label}">` +
       ex.filter(e => e.type === t).map(e => `<option value="${esc(e.question)}">${esc(e.question)}</option>`).join("") + `</optgroup>`).join("");
-  $("#examples").onchange = e => { if (e.target.value) $("#q").value = e.target.value; };
+  $("#examples").onchange = e => { if (e.target.value) { $("#q").value = e.target.value; $("#q").focus(); } };
+  const pick = t => ex.find(e => e.type === t);
+  $("#starters").innerHTML = [["single", "One fact from one paper"], ["compare", "Compare two papers"],
+      ["new", "A paper that is not in the collection"], ["list", "Which papers …"]]
+    .map(([t, label]) => pick(t) && `<button data-q="${esc(pick(t).question)}"><small>${label}</small>${esc(pick(t).question)}</button>`)
+    .filter(Boolean).join("");
+  $("#starters").querySelectorAll("button").forEach(b => b.onclick = () => { $("#q").value = b.dataset.q; $("#q").focus(); });
 }
 
 function renderAnswer(text) {
   // Light Markdown (what the LLM writes): **bold**, "- " and "1. " lists, line breaks. Every arXiv id becomes a link.
+  // [2608.15008](2608.15008, 3 Experiment Design) -> 2608.15008 (3 Experiment Design)
+  text = String(text || "").replace(/\[(\d{4}\.\d{4,5})\]\(\s*\1?\s*,?\s*([^)]*)\)/g, (m, id, sec) => sec.trim() ? `${id} (${sec.trim()})` : id);
   const lines = esc(text).split("\n");
   let html = "", list = null;
   for (const raw of lines) {
@@ -321,35 +500,85 @@ function renderAnswer(text) {
              .replace(/(^|[^\d.\/])(\d{4}\.\d{4,5})(?![\d])/g, (m, pre, id) => `${pre}${arxiv(id)}`);
 }
 
-function card(v, r) {
-  if (!r) return `<div class="card"><h3>${esc(v.name)}</h3><div class="muted"><span class="spinner"></span> thinking…</div></div>`;
-  if (r.error) return `<div class="card"><h3>${esc(v.name)}</h3><div class="banner bad">${esc(r.error)}</div></div>`;
+function bubble(v, r) {
+  const who = `<div class="who"><span class="vtag">${TAG[v.id] || ""}</span>${esc(v.name.replace(/^[^:]*:\s*/, ""))}</div>`;
+  if (!r) return `<div class="bot">${who}<div class="typing"><span></span><span></span><span></span></div>
+    <div class="small muted" style="margin-top:6px">${v.waiting ? "waiting for its turn…" : "working…"}</div></div>`;
+  if (r.error) return `<div class="bot">${who}<div class="banner bad">${esc(r.error)}</div></div>`;
+  const {path} = stagesHit(v.id, r);
   const chips = [`<span class="chip">${r.tokens.toLocaleString()} tokens</span>`, `<span class="chip">${r.seconds}s</span>`,
                  `<span class="chip">${r.llm_calls} LLM call${r.llm_calls === 1 ? "" : "s"}</span>`];
-  if (r.route?.kind) chips.unshift(`<span class="chip accent">route: ${esc(r.route.kind)}</span>`);
-  if (r.lane) chips.unshift(`<span class="chip accent">${esc(r.lane)}</span>`);
   if (r.dropped_citations?.length) chips.push(`<span class="chip warn">dropped ${r.dropped_citations.length} unread citation(s)</span>`);
   const refs = (r.references || []).map(x => `<li>${arxiv(x.paper_id)} ${esc(x.title || "")}${x.section ? ` · <span class="muted">${esc(x.section)}</span>` : ""}</li>`).join("");
-  return `<div class="card"><h3>${esc(v.name)}</h3><div class="chips">${chips.join("")}</div>
+  return `<div class="bot" data-v="${v.id}">${who}
+    <div class="path" title="The path this answer took through its pipeline">${path.map(p => `<span>${esc(p)}</span>`).join("<em>→</em>")}</div>
     <div class="answer">${renderAnswer(r.answer)}</div>
-    ${refs ? `<b class="small">References</b><ol class="refs">${refs}</ol>` : `<div class="muted small">No references.</div>`}
-    ${r.trace?.length ? `<details><summary>Steps (${r.trace.length})</summary><pre>${esc(r.trace.map(t => JSON.stringify(t)).join("\n"))}</pre></details>` : ""}</div>`;
+    <div class="foot"><div class="chips">${chips.join("")}</div>
+    ${refs ? `<details open><summary>References (${(r.references || []).length})</summary><ol class="refs">${refs}</ol></details>` : `<div class="muted small" style="margin-top:6px">No references.</div>`}
+    ${r.trace?.length ? `<details><summary>Every step (${r.trace.length})</summary><pre>${esc(r.trace.map(t => JSON.stringify(t)).join("\n"))}</pre></details>` : ""}</div></div>`;
 }
 
 $("#go").onclick = async () => {
-  const q = $("#q").value.trim();
-  const picked = [...$("#versions").querySelectorAll("input:checked")].map(i => VERSIONS.find(v => v.id === i.value));
-  if (!q || !picked.length) return;
-  $("#go").disabled = true;
-  const out = {};
-  const draw = () => $("#answers").innerHTML = picked.map(v => card(v, out[v.id])).join("");
-  draw();
-  for (const v of picked) {
+  const q = $("#q").value.trim(), vs = picked();
+  if (!q) { $("#q").focus(); return; }
+  if (!vs.length) return;
+  $("#go").disabled = true; $("#q").value = ""; $("#chat-empty")?.remove();
+  const turn = document.createElement("div"); turn.className = "turn";
+  turn.innerHTML = `<div class="ubub">${esc(q)}</div><div class="cols" style="grid-template-columns:repeat(${vs.length}, minmax(0, 1fr))"></div>`;
+  $("#chat").appendChild(turn);
+  const cols = turn.querySelector(".cols"), out = {};
+  const draw = cur => { cols.innerHTML = vs.map(v => bubble({...v, waiting: v.id !== cur}, out[v.id])).join("");
+    cols.querySelectorAll(".bot[data-v]").forEach(b => b.onmouseenter = () => {
+      const id = b.dataset.v; drawPipe(id); markHits(id, out[id]); }); };
+  turn.scrollIntoView({behavior: "smooth", block: "start"});
+  for (const v of vs) {
+    draw(v.id); drawPipe(v.id, true);
     try { out[v.id] = await api("/api/ask", {question: q, version: v.id}); }
     catch (e) { out[v.id] = {error: e.message}; }
-    draw();
+    draw(null); drawPipe(v.id); if (!out[v.id].error) markHits(v.id, out[v.id]);
   }
   $("#go").disabled = false; loadStatus();
+};
+function markHits(id, r) { if (r && !r.error) $("#pipe").innerHTML = pipeHtml(id, stagesHit(id, r).hit);
+  $("#pipe-hint").textContent = r && !r.error ? "Highlighted: the path the last answer took" : "Click a version on the left to see its pipeline"; }
+$("#q").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#go").click(); } };
+$("#clear").onclick = () => { $("#chat").innerHTML = `<div class="empty" id="chat-empty"><h2>Ask the papers</h2>
+  <p class="muted">Each question runs through every version you picked, side by side.</p><div id="starters" class="starters"></div></div>`; loadExamples(); };
+
+// model picker on the Ask page
+const CLOUD = {openrouter: "OpenRouter", openai: "OpenAI", groq: "Groq"};
+async function initModelPicker() {
+  const local = await api("/api/local-models").catch(() => []);
+  const s = STATUS?.llm || {};
+  const opts = [`<optgroup label="On this computer (Ollama, free)">` +
+      (local.length ? local.map(m => `<option value="local:${esc(m.name)}">${esc(m.name)} · ${m.gb} GB</option>`).join("")
+                    : `<option value="local:qwen2.5:7b">qwen2.5:7b (Ollama not running)</option>`) + `</optgroup>`,
+    `<optgroup label="Cloud, with your API key">` + Object.entries(CLOUD).map(([k, n]) =>
+      `<option value="cloud:${k}">${n}</option>`).join("") + `</optgroup>`];
+  $("#m-pick").innerHTML = opts.join("");
+  const curLocal = s.base_url?.includes("localhost:11434");
+  const cur = curLocal ? `local:${s.model}` : `cloud:${Object.keys(CLOUD).find(k => PRESETS[k]?.base_url === s.base_url) || "openrouter"}`;
+  if ([...$("#m-pick").options].some(o => o.value === cur)) $("#m-pick").value = cur;
+  if (!curLocal) $("#m-name").value = s.model || "";
+  $("#m-dot").className = "dot " + (s.ok ? "ok" : "bad");
+  $("#m-pick").onchange = modelFields; modelFields(true);
+}
+function modelFields(keepName) {
+  const v = $("#m-pick").value, cloud = v.startsWith("cloud:");
+  $("#m-cloud").style.display = cloud ? "" : "none";
+  if (cloud && keepName !== true) $("#m-name").value = PRESETS[v.slice(6)]?.model || "";
+  $("#m-key").placeholder = STATUS?.llm?.key && !["not needed", "set"].includes(STATUS.llm.key) && !STATUS.llm.base_url.includes("localhost")
+    ? `key saved (${STATUS.llm.key}); paste to replace` : "paste your API key";
+}
+$("#m-apply").onclick = async () => {
+  const v = $("#m-pick").value; $("#m-res").innerHTML = `<span class="spinner"></span>`;
+  const body = v.startsWith("local:")
+    ? {base_url: PRESETS.ollama.base_url, model: v.slice(6), api_key: "", save: true}
+    : {base_url: PRESETS[v.slice(6)].base_url, model: $("#m-name").value.trim(), api_key: $("#m-key").value.trim(), save: true};
+  try { const r = await api("/api/settings", body);
+    $("#m-res").innerHTML = r.ok ? `<span class="chip ok">connected</span>` : `<span class="chip bad" title="${esc(r.error)}">${esc(r.error.slice(0, 60))}</span>`;
+    $("#m-key").value = ""; await loadStatus(); initModelPicker(); }
+  catch (e) { $("#m-res").innerHTML = `<span class="chip bad">${esc(e.message.slice(0, 60))}</span>`; }
 };
 
 // collections
@@ -595,7 +824,7 @@ $("#save").onclick = async () => {
   $("#key").value = ""; loadStatus();
 };
 
-initAsk(); loadStatus();
+initAsk(); loadStatus().then(initModelPicker);
 </script>
 </body>
 </html>

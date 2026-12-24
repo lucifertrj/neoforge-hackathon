@@ -68,6 +68,16 @@ def _llm_check() -> dict:
         return {"ok": False, "error": str(e)[:200]}
 
 
+@app.get("/api/local-models")
+def local_models():
+    """Models installed in a local Ollama, for the model picker. Empty if Ollama is not running."""
+    try:
+        r = requests.get("http://localhost:11434/api/tags", timeout=3)
+        return [{"name": m["name"], "gb": round(m.get("size", 0) / 1e9, 1)} for m in r.json().get("models", [])]
+    except Exception:  # noqa: BLE001
+        return []
+
+
 @app.get("/api/status")
 def status():
     g = graph.load()
