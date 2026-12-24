@@ -16,10 +16,11 @@ from datetime import datetime
 from . import tools
 from .config import TRACE_DIR
 from .llm import Usage, chat
+from .library import topic
 
 MAX_TOOL_CALLS = 5
 
-SYSTEM = """You are a research assistant for a collection of papers about memory in LLM agents.
+SYSTEM = """You are a research assistant for a collection of papers about {TOPIC}.
 You have tools:
 - search_index(query): search passages in the indexed papers. Start here.
 - read_section(paper_id, section): read a whole section of one indexed paper, when a passage is not enough
@@ -61,7 +62,7 @@ def call_tool(name: str, args: dict):
 
 def run(question: str, save_trace: bool = True) -> dict:
     t0, usage, trace = time.time(), Usage(), []
-    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": question}]
+    messages = [{"role": "system", "content": SYSTEM.replace("{TOPIC}", topic())}, {"role": "user", "content": question}]
     tool_calls = 0
     final = ""
     while True:

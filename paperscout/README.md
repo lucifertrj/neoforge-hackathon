@@ -33,7 +33,7 @@ computer.
 | Tab | What you can do |
 |---|---|
 | Ask | Ask your own question, or pick one of the evaluation questions. Tick several versions to run the same question through each and compare answers, references, steps, tokens and seconds side by side. |
-| Papers | Search arXiv for papers on any topic and add them with one click: each is downloaded, parsed, indexed and added to the graph, and every version can use it right away. |
+| Papers | Shows the collection in use. The **default collection** is the 24 papers on memory in LLM agents that every result here was measured on. Add papers to it from an arXiv search, or **start a new collection on another topic**: type a topic and a number of papers, and it fetches, parses, indexes and graphs them (about 3 minutes for 6 to 15 papers). Every version then answers from it, and the agents are told its topic. Switch back to the default any time. |
 | Knowledge graph | The actual graph, drawn: papers and the benchmarks, methods and datasets they mention, linked. Drag, zoom, hover to see a node's links, click for the evidence sentences. Misspell a name in the lookup to see the "did you mean" feedback Solution D's agent gets. |
 | Results | The evaluation tables, and every question's answers from every version, with hand scores. |
 | Settings | Switch between local Ollama and an API key, and test the connection. |
@@ -121,6 +121,9 @@ python -m paperscout.solution_b_agent "How do EvoMemBench and Evo-Memory differ 
 python -m paperscout.solution_c_router_agent "In the Generative Agents paper, which scores are combined to retrieve memories?"
 python -m paperscout.solution_d_graph_agent "Which papers in the collection evaluate on the LoCoMo benchmark?"
 python -m paperscout.app                    # the website
+
+python -m paperscout.library "protein structure prediction" --papers 15   # a new collection on another topic
+PAPERSCOUT_DATA=data/collections/protein-structure-prediction python -m paperscout.solution_d_graph_agent "Which papers use AlphaFold?"
 
 python evals/run.py                                    # the 12 questions, all five versions (about 30 minutes locally)
 python evals/run.py --set fresh baseline solution_c solution_d   # 6 held-out questions

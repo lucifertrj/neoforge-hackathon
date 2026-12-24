@@ -26,6 +26,7 @@ import time
 from . import tools
 from .baseline import answer_from, show
 from .llm import Usage, chat
+from .library import topic
 
 MAX_TOOL_CALLS = 5  # the case study: "Cap the loop at 5 tool calls"
 NAME_TOKEN = re.compile(r"\b[A-Z][A-Za-z0-9]*[A-Z0-9\-][A-Za-z0-9\-]*[A-Za-z0-9]\b")
@@ -56,7 +57,7 @@ def route(question: str) -> dict:
     return {"kind": kind, "indexed": indexed, "external": external}
 
 
-SYSTEM = """You are a research assistant for a collection of papers about memory in LLM agents.
+SYSTEM = """You are a research assistant for a collection of papers about {TOPIC}.
 Tools:
 - search_index(query, paper_id?): passages from indexed papers; give paper_id to search inside one paper.
 - read_section(paper_id, section): a whole section of an indexed paper.
@@ -125,7 +126,7 @@ def run_single(question: str, r: dict, usage: Usage) -> dict:
 def run_agent(question: str, r: dict, usage: Usage) -> dict:
     lines = [f"- {name} -> {pid} (indexed)" for pid, name in r["indexed"].items()]
     lines += [f"- {name} -> NOT indexed: use find_on_arxiv, then add_paper" for name in r["external"]]
-    messages = [{"role": "system", "content": SYSTEM},
+    messages = [{"role": "system", "content": SYSTEM.replace("{TOPIC}", topic())},
                 {"role": "user", "content": question + "\n\nPapers named in the question:\n" + "\n".join(lines)}]
     trace, seen, calls, nudges, forced = [], set(), 0, 0, 0
     added: list[str] = []

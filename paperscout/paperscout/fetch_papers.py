@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -80,8 +81,11 @@ def main() -> None:
         papers = json.loads(listed.read_text(encoding="utf-8"))
         print(f"downloading the {len(papers)} papers listed in {listed.name}")
     else:
-        papers = search(args.query, args.max)
-        print(f"arXiv returned {len(papers)} papers")
+        # Ask for extra and keep papers with modern IDs (2007 on, like 2401.01234): old IDs such as
+        # physics/9708012 have a slash and are mostly scans without usable text.
+        found = search(args.query, args.max * 2)
+        papers = [p for p in found if re.fullmatch(r"\d{4}\.\d{4,5}", p["paper_id"])][: args.max]
+        print(f"arXiv returned {len(found)} papers; using {len(papers)}")
     for p in papers:
         out = PDF_DIR / f"{p['paper_id']}.pdf"
         if out.exists():

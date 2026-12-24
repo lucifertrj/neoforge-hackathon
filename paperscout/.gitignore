@@ -10,3 +10,4 @@ __pycache__/
 data/live_papers.json
 data/graph.*.json
 data/live_chunks.jsonl
+data/collections/

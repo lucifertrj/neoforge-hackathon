@@ -12,7 +12,9 @@ except ImportError:  # python-dotenv is optional
     pass
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = ROOT / "data"
+# The collection in use. data/ is the default collection; other topics live in data/collections/<name>/
+# (see library.py). PAPERSCOUT_DATA points at another collection's folder.
+DATA_DIR = Path(os.getenv("PAPERSCOUT_DATA") or ROOT / "data")
 PDF_DIR = DATA_DIR / "pdfs"
 PARSED_DIR = DATA_DIR / "parsed"
 # Which parser's output to use: "docling" (the case study's choice) or "pymupdf" (fast fallback).

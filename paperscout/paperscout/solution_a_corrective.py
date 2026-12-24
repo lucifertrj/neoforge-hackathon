@@ -20,6 +20,7 @@ from . import index
 from .baseline import answer_from, show
 from .llm import Usage, chat
 from .tools import search_arxiv
+from .library import topic
 
 GRADE = """Question: {q}
 
@@ -29,7 +30,7 @@ Passages:
 Which passages contain information that helps answer the question?
 Reply with the passage numbers only, comma separated, or NONE."""
 
-REWRITE = """The search query "{q}" found few useful passages in a collection of research papers about memory in LLM agents.
+REWRITE = """The search query "{q}" found few useful passages in a collection of research papers about {TOPIC}.
 Write ONE better search query: use the technical terms a paper would use. Reply with the query only."""
 
 
@@ -48,7 +49,7 @@ def run(question: str) -> dict:
     steps.append({"step": "retrieve+grade", "query": query, "retrieved": len(chunks), "relevant": len(relevant)})
 
     if len(relevant) < 2:
-        query = (chat([{"role": "user", "content": REWRITE.format(q=question)}], usage).content or question).strip().strip('"')
+        query = (chat([{"role": "user", "content": REWRITE.format(q=question, TOPIC=topic())}], usage).content or question).strip().strip('"')
         seen = {c["chunk_id"] for c in relevant}
         more = [c for c in index.search(query, 8) if c["chunk_id"] not in seen]
         relevant += grade(question, more, usage)

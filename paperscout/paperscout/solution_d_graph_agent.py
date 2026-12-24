@@ -27,11 +27,12 @@ from .baseline import show
 from .llm import Usage, chat
 from .solution_c_router_agent import TOOLS as C_TOOLS
 from .solution_c_router_agent import _summary, call_tool as c_call_tool, route
+from .library import topic
 
 MAX_TOOL_CALLS = 5  # the case study: "Cap the loop at 5 tool calls"
 LIST_Q = re.compile(r"^\s*(which|what|list|name)\b.*\b(papers|works|studies|methods|benchmarks)\b", re.I)
 
-SYSTEM = """You are a research assistant for a collection of papers about memory in LLM agents.
+SYSTEM = """You are a research assistant for a collection of papers about {TOPIC}.
 The collection is also a knowledge graph: papers are linked to the benchmarks, methods, datasets and models they
 mention, and to the other papers they name. Use the graph to find which papers discuss something, then
 read those passages.
@@ -140,7 +141,7 @@ def run_graph(question: str) -> dict:
         lines.append(f"- Papers that mention ALL of {list_targets} (computed from the graph): {common}. "
                      f"List only these.")
         intersect = {"step": "intersect", "targets": list_targets, "papers": common}
-    messages = [{"role": "system", "content": SYSTEM},
+    messages = [{"role": "system", "content": SYSTEM.replace("{TOPIC}", topic())},
                 {"role": "user", "content": question + "\n\nWhat the graph says about the names in the question:\n"
                                             + ("\n".join(lines) or "- (no names found; use search_index)")}]
 

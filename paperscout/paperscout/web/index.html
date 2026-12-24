@@ -98,6 +98,10 @@
   .glegend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
   .glegend i.dash { width: 16px; height: 0; border-top: 2px dashed var(--accent); border-radius: 0; }
   #gres { max-height: 720px; overflow-y: auto; }
+  .collbox h3 { font-size: 18px; }
+  .banner.info { background: #eef4fb; border: 1px solid #cfe0f3; color: var(--ink); }
+  .nclog { font-family: ui-monospace, Consolas, monospace; font-size: 12px; background: #f6f8fa; border-radius: 6px;
+           padding: 8px 10px; white-space: pre-wrap; max-height: 180px; overflow-y: auto; color: var(--muted); }
   .field { margin-bottom: 12px; } .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
 </style>
 </head>
@@ -147,11 +151,37 @@
   <!-- PAPERS -->
   <section id="papers">
     <h2>Papers</h2>
-    <p class="lead">The collection: 24 arXiv papers on memory in LLM agents. Search arXiv for papers on any topic and add them:
-      each one is downloaded, parsed, indexed and added to the knowledge graph, and every version can use it.</p>
+    <div class="card collbox" id="collbox">
+      <div class="row" style="justify-content:space-between;align-items:flex-start">
+        <div><div class="small muted">Collection in use</div><h3 id="cur-name" style="margin:2px 0">…</h3>
+          <div class="small" id="cur-desc"></div></div>
+        <div class="row"><label class="small muted">Switch to</label><select id="coll-pick" style="width:auto"></select></div>
+      </div>
+      <div class="banner info" id="default-note" style="margin-top:10px">
+        <b>This is the default collection:</b> the 24 arXiv papers on memory in LLM agents that every result in this
+        project was measured on. You can use it as it is, or change it in two ways:
+        <ol style="margin:6px 0 0 18px;padding:0">
+          <li><b>Add papers to it</b>: search arXiv below and click "Add to collection".</li>
+          <li><b>Start a new collection on another topic</b>: the box below fetches papers on your topic and builds a
+            separate collection. The default one is kept, and you can switch back any time.</li>
+        </ol></div>
+    </div>
+
+    <div class="card" style="margin:14px 0">
+      <h3>Start a new collection on another topic</h3>
+      <p class="small muted" style="margin-top:0">Fetches papers from arXiv, then parses, indexes and builds the knowledge
+        graph for them. About 1 to 3 minutes for 15 papers. Every version then answers from this collection.</p>
+      <div class="row">
+        <input type="text" id="nc-topic" placeholder="Topic, e.g. retrieval augmented generation evaluation" style="flex:2;min-width:240px">
+        <label class="small muted">Papers <input type="number" id="nc-n" value="15" min="5" max="30" style="width:70px"></label>
+        <button class="primary" id="nc-go">Build collection</button>
+      </div>
+      <div id="nc-progress" style="margin-top:10px"></div>
+    </div>
+
     <div class="two">
       <div class="card">
-        <h3>Search arXiv</h3>
+        <h3>Add papers to this collection</h3><p class="small muted" style="margin-top:0">Each one is downloaded, parsed, indexed and added to the knowledge graph.</p>
         <div class="row"><input type="text" id="axq" placeholder="e.g. retrieval augmented generation evaluation" style="flex:1">
           <button class="primary" id="axgo">Search</button></div>
         <div class="list" id="axres" style="margin-top:10px"></div>
@@ -236,7 +266,7 @@ document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => show(b.
 function show(tab) {
   document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x.dataset.tab === tab));
   document.querySelectorAll("main section").forEach(s => s.classList.toggle("on", s.id === tab));
-  if (tab === "papers") loadPapers();
+  if (tab === "papers") { loadCollections(); loadPapers(); }
   if (tab === "graph") loadGraphTop();
   if (tab === "results") loadResults();
 }
@@ -247,7 +277,7 @@ async function loadStatus() {
     STATUS = await api("/api/status"); PRESETS = STATUS.presets;
     const l = STATUS.llm;
     $("#status").innerHTML = `<span class="dot ${l.ok ? "ok" : "bad"}"></span>
-      <span>${esc(l.model)} · ${l.ok ? "connected" : "not connected"} · ${STATUS.papers + STATUS.added_papers} papers</span>`;
+      <span>${esc(l.model)} · ${l.ok ? "connected" : "not connected"} · ${STATUS.collection?.default ? "default collection" : esc(STATUS.collection?.name || "")}, ${STATUS.papers + STATUS.added_papers} papers</span>`;
     $("#llm-banner").innerHTML = l.ok ? "" :
       `<div class="banner bad">The LLM is not reachable (${esc(l.error)}). Open <a href="#" onclick="show('settings');return false">Settings</a>
        to use local Ollama or paste an API key.</div>`;
@@ -263,9 +293,13 @@ async function initAsk() {
   $("#versions").innerHTML = VERSIONS.map(v => `<label class="${pre.has(v.id) ? "on" : ""}">
       <input type="checkbox" value="${v.id}" ${pre.has(v.id) ? "checked" : ""}><b>${esc(v.name)}</b><small>${esc(v.about)}</small></label>`).join("");
   $("#versions").querySelectorAll("input").forEach(i => i.onchange = () => i.parentElement.classList.toggle("on", i.checked));
+  await loadExamples();
+}
+async function loadExamples() {
   const ex = await api("/api/examples");
   const groups = {single: "Single fact", compare: "Comparison", new: "Needs a paper that is not indexed",
                   "held-out": "Held-out", list: "Which papers … (many papers)"};
+  $("#examples").style.display = ex.length ? "" : "none";
   $("#examples").innerHTML = `<option value="">Try an example question…</option>` +
     Object.entries(groups).map(([t, label]) => `<optgroup label="${label}">` +
       ex.filter(e => e.type === t).map(e => `<option value="${esc(e.question)}">${esc(e.question)}</option>`).join("") + `</optgroup>`).join("");
@@ -316,6 +350,44 @@ $("#go").onclick = async () => {
     draw();
   }
   $("#go").disabled = false; loadStatus();
+};
+
+// collections
+async function loadCollections() {
+  const c = await api("/api/collections");
+  const cur = c.all.find(x => x.id === c.current) || c.all[0];
+  $("#cur-name").textContent = cur.default ? "Default collection" : cur.name;
+  $("#cur-desc").textContent = `${cur.papers} papers · topic: ${cur.topic}${cur.default ? " · used for every result in this project" : ""}`;
+  $("#default-note").style.display = cur.default ? "" : "none";
+  $("#coll-pick").innerHTML = c.all.map(x => `<option value="${esc(x.id)}" ${x.id === c.current ? "selected" : ""} ${x.ready ? "" : "disabled"}>
+    ${esc(x.default ? "Default collection (memory in LLM agents)" : x.name)} · ${x.papers} papers${x.ready ? "" : " (building)"}</option>`).join("");
+  showBuild(c.build);
+  return c;
+}
+$("#coll-pick").onchange = async e => {
+  const el = e.target; el.disabled = true;
+  try { await api("/api/collections/use", {id: el.value}); G.loaded = null; await loadCollections(); loadPapers(); loadStatus(); loadExamples(); }
+  finally { el.disabled = false; }
+};
+let BUILD_TIMER = null;
+function showBuild(b) {
+  const box = $("#nc-progress");
+  if (!b || (!b.running && !b.log.length)) { box.innerHTML = ""; return; }
+  const head = b.running ? `<span class="spinner"></span> <b>${esc(b.step)}…</b>`
+    : b.error ? `<span class="chip bad">Failed</span> ${esc(b.error)}`
+    : `<span class="chip ok">Ready</span> <button class="primary" id="nc-use">Use the new collection</button>`;
+  box.innerHTML = `<div class="row">${head}</div><div class="nclog" style="margin-top:8px">${esc(b.log.join("\n"))}</div>`;
+  if (!b.running && !b.error && $("#nc-use")) $("#nc-use").onclick = async () => {
+    await api("/api/collections/use", {id: b.id}); G.loaded = null; await loadCollections(); loadPapers(); loadStatus(); loadExamples(); };
+  clearTimeout(BUILD_TIMER);
+  if (b.running) BUILD_TIMER = setTimeout(async () => { const c = await api("/api/collections"); showBuild(c.build);
+    if (!c.build.running) loadCollections(); }, 2000);
+  $("#nc-go").disabled = b.running;
+}
+$("#nc-go").onclick = async () => {
+  const topic = $("#nc-topic").value.trim(); if (!topic) { $("#nc-topic").focus(); return; }
+  try { showBuild(await api("/api/collections/build", {topic, papers: +$("#nc-n").value || 15})); }
+  catch (e) { $("#nc-progress").innerHTML = `<div class="banner bad">${esc(e.message)}</div>`; }
 };
 
 // papers

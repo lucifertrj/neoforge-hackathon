@@ -17,7 +17,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
-from . import graph, llm, tools
+from . import library, graph, llm, tools
 from .config import DATA_DIR, ROOT
 
 WEB = Path(__file__).resolve().parent / "web"
@@ -74,6 +74,7 @@ def status():
     s = llm.SETTINGS
     key = s["api_key"]
     return {"papers": len(tools.papers()), "added_papers": len(tools.live_papers()),
+            "collection": {"id": library.current_id(), **library.info(library.config.DATA_DIR)},
             "graph": {"entities": len(g["entities"]), "papers": len(g["papers"])},
             "llm": {"base_url": s["base_url"], "model": s["model"],
                     "key": (key[:4] + "..." + key[-4:]) if len(key) > 12 else ("set" if key not in ("", "none", "ollama") else "not needed"),
@@ -117,6 +118,8 @@ def versions():
 @app.get("/api/examples")
 def examples():
     out = []
+    if library.current_id() != "default":  # the example questions are about the default collection's papers
+        return out
     for f, label in (("questions.jsonl", None), ("fresh.jsonl", "held-out"), ("graph.jsonl", None)):
         p = EVALS / f
         if p.exists():
@@ -186,6 +189,43 @@ def reset():
     with LOCK:
         tools.reset_live()
     return {"ok": True}
+
+
+# ---------- collections: the default one, or a new one on another topic ----------
+
+@app.get("/api/collections")
+def collections():
+    return {"current": library.current_id(), "all": library.list_all(), "build": library.BUILD}
+
+
+class NewCollection(BaseModel):
+    topic: str
+    papers: int = 15
+    name: str = ""
+
+
+@app.post("/api/collections/build")
+def collection_build(c: NewCollection):
+    if not c.topic.strip():
+        raise HTTPException(400, "give a topic")
+    try:
+        library.build_in_background(c.topic.strip(), max(5, min(c.papers, 30)), c.name.strip() or None)
+    except RuntimeError as e:
+        raise HTTPException(409, str(e))
+    return library.BUILD
+
+
+class Use(BaseModel):
+    id: str
+
+
+@app.post("/api/collections/use")
+def collection_use(u: Use):
+    with LOCK:
+        try:
+            return library.use(u.id)
+        except ValueError as e:
+            raise HTTPException(404, str(e))
 
 
 # ---------- knowledge graph ----------
