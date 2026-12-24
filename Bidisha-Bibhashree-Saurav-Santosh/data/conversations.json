@@ -1,0 +1,452 @@
+[
+  {
+    "session_id": "s01",
+    "user_id": "student_01",
+    "timestamp": "2026-08-03T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I find recursion difficult. I can't see how a function calling itself ever stops."
+      },
+      {
+        "role": "assistant",
+        "content": "The base case stops it. Let's trace a countdown."
+      }
+    ]
+  },
+  {
+    "session_id": "s02",
+    "user_id": "student_01",
+    "timestamp": "2026-08-06T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I learn best with visual explanations, especially diagrams and videos."
+      },
+      {
+        "role": "assistant",
+        "content": "I'll draw call stacks and flowcharts for you."
+      }
+    ]
+  },
+  {
+    "session_id": "s03",
+    "user_id": "student_01",
+    "timestamp": "2026-08-09T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I'm preparing for my Python programming exam on 20 November 2026."
+      },
+      {
+        "role": "assistant",
+        "content": "Noted. We can plan revision around that date."
+      }
+    ]
+  },
+  {
+    "session_id": "s04",
+    "user_id": "student_01",
+    "timestamp": "2026-08-12T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Hi! I had pizza for lunch, it was great."
+      },
+      {
+        "role": "assistant",
+        "content": "Sounds tasty. What shall we study?"
+      }
+    ]
+  },
+  {
+    "session_id": "s05",
+    "user_id": "student_01",
+    "timestamp": "2026-08-15T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "In loops I keep making off-by-one mistakes with range()."
+      },
+      {
+        "role": "assistant",
+        "content": "range(n) stops before n. Let's test a few."
+      }
+    ]
+  },
+  {
+    "session_id": "s06",
+    "user_id": "student_01",
+    "timestamp": "2026-08-18T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "My career goal is to get a data analyst internship."
+      },
+      {
+        "role": "assistant",
+        "content": "SQL and Python will both matter for that."
+      }
+    ]
+  },
+  {
+    "session_id": "s07",
+    "user_id": "student_01",
+    "timestamp": "2026-08-21T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "SQL joins confuse me, mainly left join versus inner join."
+      },
+      {
+        "role": "assistant",
+        "content": "Inner keeps matches; left keeps every left row."
+      }
+    ]
+  },
+  {
+    "session_id": "s08",
+    "user_id": "student_01",
+    "timestamp": "2026-08-24T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I'm beginning to understand recursion. The factorial base case makes sense."
+      },
+      {
+        "role": "assistant",
+        "content": "Good. Try summing a list recursively next."
+      }
+    ]
+  },
+  {
+    "session_id": "s09",
+    "user_id": "student_01",
+    "timestamp": "2026-08-27T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I have a headache today, so keep answers short just for today."
+      },
+      {
+        "role": "assistant",
+        "content": "Sure, short answers today."
+      }
+    ]
+  },
+  {
+    "session_id": "s10",
+    "user_id": "student_01",
+    "timestamp": "2026-08-30T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I mix up return and print inside functions."
+      },
+      {
+        "role": "assistant",
+        "content": "return hands a value back; print only displays it."
+      }
+    ]
+  },
+  {
+    "session_id": "s11",
+    "user_id": "student_01",
+    "timestamp": "2026-09-02T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I usually study in the evenings for about 45 minutes."
+      },
+      {
+        "role": "assistant",
+        "content": "One focused topic per evening works well."
+      }
+    ]
+  },
+  {
+    "session_id": "s12",
+    "user_id": "student_01",
+    "timestamp": "2026-09-05T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "In databases I get 1NF, but I struggle with third normal form (3NF)."
+      },
+      {
+        "role": "assistant",
+        "content": "3NF removes transitive dependencies."
+      }
+    ]
+  },
+  {
+    "session_id": "s13",
+    "user_id": "student_01",
+    "timestamp": "2026-09-08T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Did you see the cricket match yesterday? What a finish."
+      },
+      {
+        "role": "assistant",
+        "content": "I hope it was a fun one. Back to studying?"
+      }
+    ]
+  },
+  {
+    "session_id": "s14",
+    "user_id": "student_01",
+    "timestamp": "2026-09-11T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I started a machine learning course; the first topic is linear regression."
+      },
+      {
+        "role": "assistant",
+        "content": "It fits a line by minimising squared error."
+      }
+    ]
+  },
+  {
+    "session_id": "s15",
+    "user_id": "student_01",
+    "timestamp": "2026-09-14T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I understand recursion now. I solved tree traversal on my own."
+      },
+      {
+        "role": "assistant",
+        "content": "Excellent. We can move to harder recursive problems."
+      }
+    ]
+  },
+  {
+    "session_id": "s16",
+    "user_id": "student_01",
+    "timestamp": "2026-09-17T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Update: my Python exam has moved to 27 November 2026."
+      },
+      {
+        "role": "assistant",
+        "content": "Updated. You have an extra week."
+      }
+    ]
+  },
+  {
+    "session_id": "s17",
+    "user_id": "student_01",
+    "timestamp": "2026-09-20T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Loops are fine now; I no longer make range() mistakes."
+      },
+      {
+        "role": "assistant",
+        "content": "Great progress."
+      }
+    ]
+  },
+  {
+    "session_id": "s18",
+    "user_id": "student_01",
+    "timestamp": "2026-09-23T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I've improved in SQL joins and solved all the join exercises."
+      },
+      {
+        "role": "assistant",
+        "content": "Well done. Subqueries are a good next step."
+      }
+    ]
+  },
+  {
+    "session_id": "s19",
+    "user_id": "student_01",
+    "timestamp": "2026-09-26T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "In machine learning, overfitting is really hard for me."
+      },
+      {
+        "role": "assistant",
+        "content": "It means the model memorised noise."
+      }
+    ]
+  },
+  {
+    "session_id": "s20",
+    "user_id": "student_01",
+    "timestamp": "2026-09-29T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Videos are too slow for me now. I prefer written step-by-step code examples."
+      },
+      {
+        "role": "assistant",
+        "content": "I'll use written code walkthroughs."
+      }
+    ]
+  },
+  {
+    "session_id": "s21",
+    "user_id": "student_01",
+    "timestamp": "2026-10-02T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I've switched: I now study early in the morning, not in the evenings."
+      },
+      {
+        "role": "assistant",
+        "content": "Morning sessions it is."
+      }
+    ]
+  },
+  {
+    "session_id": "s22",
+    "user_id": "student_01",
+    "timestamp": "2026-10-05T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I watched a movie last night, nothing to do with studies."
+      },
+      {
+        "role": "assistant",
+        "content": "Nice break. Ready when you are."
+      }
+    ]
+  },
+  {
+    "session_id": "s23",
+    "user_id": "student_01",
+    "timestamp": "2026-10-08T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "My goal has changed: I now want to become a data engineer."
+      },
+      {
+        "role": "assistant",
+        "content": "Then pipelines and SQL depth matter."
+      }
+    ]
+  },
+  {
+    "session_id": "s24",
+    "user_id": "student_01",
+    "timestamp": "2026-10-11T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "SQL window functions are my new difficulty."
+      },
+      {
+        "role": "assistant",
+        "content": "Start with ROW_NUMBER() over a partition."
+      }
+    ]
+  },
+  {
+    "session_id": "s25",
+    "user_id": "student_01",
+    "timestamp": "2026-10-14T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I now clearly understand the difference between return and print."
+      },
+      {
+        "role": "assistant",
+        "content": "Nice, that unlocks cleaner functions."
+      }
+    ]
+  },
+  {
+    "session_id": "s26",
+    "user_id": "student_01",
+    "timestamp": "2026-10-17T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I'm getting better at overfitting now that I've tried regularisation."
+      },
+      {
+        "role": "assistant",
+        "content": "Compare training and validation error too."
+      }
+    ]
+  },
+  {
+    "session_id": "s27",
+    "user_id": "student_01",
+    "timestamp": "2026-10-20T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "My laptop is in repair this week, so I'm reading on my phone."
+      },
+      {
+        "role": "assistant",
+        "content": "I'll keep code blocks narrow."
+      }
+    ]
+  },
+  {
+    "session_id": "s28",
+    "user_id": "student_01",
+    "timestamp": "2026-10-23T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Dynamic programming is tough; memoization especially is hard for me."
+      },
+      {
+        "role": "assistant",
+        "content": "Cache results of repeated calls."
+      }
+    ]
+  },
+  {
+    "session_id": "s29",
+    "user_id": "student_01",
+    "timestamp": "2026-10-26T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I understand third normal form (3NF) now."
+      },
+      {
+        "role": "assistant",
+        "content": "Good. BCNF is the next refinement."
+      }
+    ]
+  },
+  {
+    "session_id": "s30",
+    "user_id": "student_01",
+    "timestamp": "2026-10-29T18:00:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I scored 72% in a mock test and lost most marks on file handling."
+      },
+      {
+        "role": "assistant",
+        "content": "Let's revise open(), read and write modes."
+      }
+    ]
+  }
+]

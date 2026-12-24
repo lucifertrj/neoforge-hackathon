@@ -1,0 +1,54 @@
+{
+  "synthetic": {
+    "run_at": "2026-12-23T18:01:42+00:00",
+    "model": null,
+    "questions": 28,
+    "runs": [
+      {
+        "approach": "full_history",
+        "status": "NOT RUN",
+        "reason": "no answers generated (set GEMINI_API_KEY and GEMINI_MODEL); context size estimated only",
+        "records": [],
+        "errors": [],
+        "metrics": null,
+        "total_questions": 28,
+        "ingest_s": 2.7309000003583606e-05,
+        "estimated_context_tokens": 1117.5357142857142,
+        "context_leaks": 0
+      },
+      {
+        "approach": "vector_retrieval",
+        "status": "NOT RUN",
+        "reason": "cannot import 'eval_bridge' (ImportError: team files missing from project root: memory_engine.py, memory_store.py); see eval/README.md",
+        "records": [],
+        "errors": [],
+        "metrics": null,
+        "total_questions": 28
+      },
+      {
+        "approach": "recall_memory",
+        "status": "NOT RUN",
+        "reason": "cannot import 'eval_bridge' (ImportError: team files missing from project root: memory_engine.py, memory_store.py); see eval/README.md",
+        "records": [],
+        "errors": [],
+        "metrics": null,
+        "total_questions": 28
+      },
+      {
+        "approach": "mem0",
+        "status": "NOT RUN",
+        "reason": "package not installed (pip install mem0ai)",
+        "records": [],
+        "errors": [],
+        "metrics": null,
+        "total_questions": 28
+      }
+    ]
+  },
+  "longmemeval": {
+    "run_at": "2026-12-23T18:01:47+00:00",
+    "model": null,
+    "blocker": "data/longmemeval_s_cleaned.json not found. Download it from https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/main/longmemeval_s_cleaned.json",
+    "runs": []
+  }
+}

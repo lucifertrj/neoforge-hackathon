@@ -1,0 +1,170 @@
+[
+  {
+    "question_id": "031748ae_abs",
+    "question_type": "knowledge-update",
+    "question": "How many engineers do I lead when I just started my new role as Software Engineer Manager?",
+    "answer": "The information provided is not enough. You mentioned starting the role as Senior Software Engineer but not Software Engineer Manager."
+  },
+  {
+    "question_id": "0862e8bf_abs",
+    "question_type": "single-session-user",
+    "question": "What is the name of my hamster?",
+    "answer": "You did not mention this information. You mentioned your cat Luna but not your hamster."
+  },
+  {
+    "question_id": "09ba9854_abs",
+    "question_type": "multi-session",
+    "question": "How much will I save by taking the bus from the airport to my hotel instead of a taxi?",
+    "answer": "The information provided is not enough. You did not mention how much will the bus take."
+  },
+  {
+    "question_id": "0ddfec37_abs",
+    "question_type": "knowledge-update",
+    "question": "How many autographed football have I added to my collection in the first three months of collection?",
+    "answer": "The information provided is not enough. You mentioned collecting autographed baseball but not football."
+  },
+  {
+    "question_id": "01493427",
+    "question_type": "knowledge-update",
+    "question": "How many new postcards have I added to my collection since I started collecting again?",
+    "answer": "25"
+  },
+  {
+    "question_id": "031748ae",
+    "question_type": "knowledge-update",
+    "question": "How many engineers do I lead when I just started my new role as Senior Software Engineer? How many engineers do I lead now?",
+    "answer": "When you just started your new role as Senior Software Engineer, you led 4 engineers. Now, you lead 5 engineers"
+  },
+  {
+    "question_id": "06db6396",
+    "question_type": "knowledge-update",
+    "question": "How many projects have I completed since starting painting classes?",
+    "answer": "5"
+  },
+  {
+    "question_id": "07741c44",
+    "question_type": "knowledge-update",
+    "question": "Where do I initially keep my old sneakers?",
+    "answer": "under my bed"
+  },
+  {
+    "question_id": "00ca467f",
+    "question_type": "multi-session",
+    "question": "How many doctor's appointments did I go to in March?",
+    "answer": 2
+  },
+  {
+    "question_id": "0100672e",
+    "question_type": "multi-session",
+    "question": "How much did I spend on each coffee mug for my coworkers?",
+    "answer": "$12"
+  },
+  {
+    "question_id": "078150f1",
+    "question_type": "multi-session",
+    "question": "How much more money did I raise than my initial goal in the charity cycling event?",
+    "answer": "$50"
+  },
+  {
+    "question_id": "099778bb",
+    "question_type": "multi-session",
+    "question": "What percentage of leadership positions do women hold in the my company?",
+    "answer": "20%"
+  },
+  {
+    "question_id": "0e5e2d1a",
+    "question_type": "single-session-assistant",
+    "question": "I wanted to follow up on our previous conversation about binaural beats for anxiety and depression. Can you remind me how many subjects were in the study published in the journal Music and Medicine that found significant reductions in symptoms of depression, anxiety, and stress?",
+    "answer": "38 subjects"
+  },
+  {
+    "question_id": "1568498a",
+    "question_type": "single-session-assistant",
+    "question": "I'm looking back at our previous chess game and I was wondering, what was the move you made after 27. Kg2 Bd5+?",
+    "answer": "28. Kg3"
+  },
+  {
+    "question_id": "16c90bf4",
+    "question_type": "single-session-assistant",
+    "question": "I'm looking back at our previous conversation about the Seco de Cordero recipe from Ancash. You mentioned using a light or medium-bodied beer, but I was wondering if you could remind me what type of beer you specifically recommended?",
+    "answer": "I recommended using a Pilsner or Lager for the recipe."
+  },
+  {
+    "question_id": "18dcd5a5",
+    "question_type": "single-session-assistant",
+    "question": "I'm going back to our previous chat about the Lost Temple of the Djinn one-shot. Can you remind me how many mummies the party will face in the temple?",
+    "answer": "4"
+  },
+  {
+    "question_id": "06878be2",
+    "question_type": "single-session-preference",
+    "question": "Can you suggest some accessories that would complement my current photography setup?",
+    "answer": "The user would prefer suggestions of Sony-compatible accessories or high-quality photography gear that can enhance their photography experience. They may not prefer suggestions of other brands' equipment or low-quality gear."
+  },
+  {
+    "question_id": "06f04340",
+    "question_type": "single-session-preference",
+    "question": "What should I serve for dinner this weekend with my homegrown ingredients?",
+    "answer": "The user would prefer dinner suggestions that incorporate their homegrown cherry tomatoes and herbs like basil and mint, highlighting recipes that showcase their garden produce. They might not prefer suggestions that do not utilize these specific ingredients or do not emphasize the use of homegrown elements."
+  },
+  {
+    "question_id": "07b6f563",
+    "question_type": "single-session-preference",
+    "question": "Can you suggest some useful accessories for my phone?",
+    "answer": "The user would prefer suggestions of accessories that are compatible with an iPhone 13 Pro, such as high-quality screen protectors, durable cases, portable power banks, or phone wallet cases. They may not prefer suggestions of accessories that are not compatible with Apple products or do not enhance the functionality or protection of their phone."
+  },
+  {
+    "question_id": "09d032c9",
+    "question_type": "single-session-preference",
+    "question": "I've been having trouble with the battery life on my phone lately. Any tips?",
+    "answer": "The user would prefer responses that build upon their previous mention of purchasing a portable power bank, such as suggestions on how to optimize its use, like ensuring it's fully charged before use. They might also appreciate tips on utilizing battery-saving features on their phone. The user may not prefer responses that suggest alternative solutions or unrelated advice."
+  },
+  {
+    "question_id": "001be529",
+    "question_type": "single-session-user",
+    "question": "How long did I wait for the decision on my asylum application?",
+    "answer": "over a year"
+  },
+  {
+    "question_id": "0862e8bf",
+    "question_type": "single-session-user",
+    "question": "What is the name of my cat?",
+    "answer": "Luna"
+  },
+  {
+    "question_id": "118b2229",
+    "question_type": "single-session-user",
+    "question": "How long is my daily commute to work?",
+    "answer": "45 minutes each way"
+  },
+  {
+    "question_id": "15745da0",
+    "question_type": "single-session-user",
+    "question": "How long have I been collecting vintage cameras?",
+    "answer": "three months"
+  },
+  {
+    "question_id": "08f4fc43",
+    "question_type": "temporal-reasoning",
+    "question": "How many days had passed between the Sunday mass at St. Mary's Church and the Ash Wednesday service at the cathedral?",
+    "answer": "30 days. 31 days (including the last day) is also acceptable."
+  },
+  {
+    "question_id": "0bb5a684",
+    "question_type": "temporal-reasoning",
+    "question": "How many days before the team meeting I was preparing for did I attend the workshop on 'Effective Communication in the Workplace'?",
+    "answer": "7 days. 8 days (including the last day) is also acceptable."
+  },
+  {
+    "question_id": "0bc8ad92",
+    "question_type": "temporal-reasoning",
+    "question": "How many months have passed since I last visited a museum with a friend?",
+    "answer": 5
+  },
+  {
+    "question_id": "0bc8ad93",
+    "question_type": "temporal-reasoning",
+    "question": "I mentioned visiting a museum two months ago. Did I visit with a friend or not?",
+    "answer": "No, you did not visit with a friend."
+  }
+]
