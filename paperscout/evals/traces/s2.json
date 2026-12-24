@@ -1,0 +1,24 @@
+{
+  "id": "s2",
+  "type": "single",
+  "question": "How many memory methods does EvoMemBench compare, and along which two axes is the benchmark organised?",
+  "trace": [
+    {
+      "step": 1,
+      "tool": "search_index",
+      "args": {
+        "query": "EvoMemBench comparison"
+      },
+      "result_summary": "2605.18421 / Limitations; 2605.18421 / 5. Open access to data and code; 2605.18421 / 11. Safeguards; 2605.18421 / 10. Broader impacts; 2605.18421 / 13. New assets"
+    },
+    {
+      "step": "answer",
+      "text": "I could not find this information directly in the papers indexed. The EvoMemBench benchmark compares multiple agent-memory methods (2605.18421, Limitations), but the specific number of memory methods compared or the axes along which it is organized are not detailed in these passages."
+    }
+  ],
+  "answer": "I could not find this information directly in the papers indexed. The EvoMemBench benchmark compares multiple agent-memory methods (2605.18421, Limitations), but the specific number of memory methods compared or the axes along which it is organized are not detailed in these passages.",
+  "tool_calls": 1,
+  "llm_calls": 2,
+  "tokens": 1861,
+  "seconds": 4.8
+}

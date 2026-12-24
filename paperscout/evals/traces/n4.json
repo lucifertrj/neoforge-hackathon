@@ -1,0 +1,24 @@
+{
+  "id": "n4",
+  "type": "new",
+  "question": "In the A-MEM paper, how are new memory notes linked to existing ones, and what idea is the design based on?",
+  "trace": [
+    {
+      "step": 1,
+      "tool": "search_index",
+      "args": {
+        "query": "A-MEM memory linking existing notes design basis"
+      },
+      "result_summary": "2609.34545 / 15 Appendix Contents; 2610.35089 / 2.2 Foundations, Forms, and Roles of Memory; 2602.14038 / A.2. Baselines; 2610.35089 / 4.1.3 Memory Systems and Databases; 2602.14038 / Front matter"
+    },
+    {
+      "step": "answer",
+      "text": "In the A-MEM paper, memory notes are linked as a network of interconnected nodes (2602.14038, Appendix Contents). This design is based on the idea of using dedicated agents to manage note creation, linking, and retrieval, enabling dynamic memory evolution through reflection and integration of new information (2602.14038, Front matter)."
+    }
+  ],
+  "answer": "In the A-MEM paper, memory notes are linked as a network of interconnected nodes (2602.14038, Appendix Contents). This design is based on the idea of using dedicated agents to manage note creation, linking, and retrieval, enabling dynamic memory evolution through reflection and integration of new information (2602.14038, Front matter).",
+  "tool_calls": 1,
+  "llm_calls": 2,
+  "tokens": 2297,
+  "seconds": 6.0
+}

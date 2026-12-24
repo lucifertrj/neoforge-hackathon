@@ -1,0 +1,24 @@
+{
+  "id": "n1",
+  "type": "new",
+  "question": "In the original MemGPT paper, how does virtual context management move information between the context window and external storage?",
+  "trace": [
+    {
+      "step": 1,
+      "tool": "search_index",
+      "args": {
+        "query": "virtual context management MemGPT context window external storage"
+      },
+      "result_summary": "2507.22925 / 6 Limitations; 2503.21760 / 3.2 Memory Retrieval; 2507.22925 / 2.1 Memory for LLM Agents; 2609.34545 / 15 Appendix Contents; 2507.22925 / 1 Introduction"
+    },
+    {
+      "step": "answer",
+      "text": "In MemGPT, virtual context management uses a layered memory architecture similar to an operating system, integrating limited internal context with external storage (2507.22925, 1 Introduction). This allows dynamic data management and effective processing of long documents and multi-turn dialogues by moving information between the context window and external storage as needed."
+    }
+  ],
+  "answer": "In MemGPT, virtual context management uses a layered memory architecture similar to an operating system, integrating limited internal context with external storage (2507.22925, 1 Introduction). This allows dynamic data management and effective processing of long documents and multi-turn dialogues by moving information between the context window and external storage as needed.",
+  "tool_calls": 1,
+  "llm_calls": 2,
+  "tokens": 2462,
+  "seconds": 6.4
+}

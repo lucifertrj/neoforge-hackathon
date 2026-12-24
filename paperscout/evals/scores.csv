@@ -1,0 +1,49 @@
+id,type,approach,label,note
+s1,single,baseline,correct,Names all four layers.
+s2,single,baseline,partial,"Axes right, but says ""multiple"" methods instead of 15."
+s3,single,baseline,correct,95% injection and 70% attack success.
+s4,single,baseline,correct,65.1% Set-F1; prospective memory.
+c1,compare,baseline,partial,Describes Evo-Memory only through EvoMemBench's related-work text; never reads Evo-Memory (not indexed).
+c2,compare,baseline,correct,Static crafted prompts vs adaptive distribution-estimating queries. Both facts come from the ADAM paper.
+c3,compare,baseline,correct,Semantic levels for efficient retrieval vs team/individual memories with validity.
+c4,compare,baseline,partial,Broadly right but cites nothing and guesses from the names; breaks the citation rule.
+n1,new,baseline,partial,Vague secondhand description of MemGPT from other papers; cites them as if they were MemGPT.
+n2,new,baseline,refused,Honest: the indexed papers don't answer this.
+n3,new,baseline,refused,Honest: the indexed papers don't answer this.
+n4,new,baseline,partial,Network of linked notes (secondhand); misses the Zettelkasten idea.
+s1,single,solution_a,correct,Names all four layers.
+s2,single,solution_a,partial,"Axes right, but says ""multiple"" methods instead of 15."
+s3,single,solution_a,correct,95% / 70%.
+s4,single,solution_a,correct,65.1% Set-F1; prospective memory.
+c1,compare,solution_a,partial,Secondhand view of Evo-Memory again.
+c2,compare,solution_a,correct,Same content as the baseline.
+c3,compare,solution_a,correct,Clear contrast of the two hierarchies.
+c4,compare,solution_a,refused,Grader dropped the useful passages; then pointed to both right papers on arXiv but gave no answer.
+n1,new,solution_a,refused,Honest refusal and pointed to the right paper (MemGPT 2310.08560).
+n2,new,solution_a,refused,Honest refusal but the arXiv suggestions are the wrong papers.
+n3,new,solution_a,correct,Query rewrite found a survey (2610.35089) that lists LongMemEval's five abilities correctly.
+n4,new,solution_a,partial,Network of linked notes (secondhand); misses Zettelkasten.
+s1,single,solution_b,partial,Says four levels but names the document analogy instead of the layers.
+s2,single,solution_b,refused,Wrong refusal: one weak search; the answer is in the paper.
+s3,single,solution_b,correct,95% / 70%.
+s4,single,solution_b,wrong,"Says 0.729; the paper's best is 65.1% F1."
+c1,compare,solution_b,partial,One search; Evo-Memory described secondhand.
+c2,compare,solution_b,correct,Substance right; MEXTRA claim cited to the ADAM paper.
+c3,compare,solution_b,correct,Clear contrast.
+c4,compare,solution_b,partial,PM-Bench right; H2HMem metric claim (top-k accuracy) is doubtful.
+n1,new,solution_b,partial,Secondhand MemGPT description; never called search_arxiv.
+n2,new,solution_b,refused,Honest refusal; never called search_arxiv.
+n3,new,solution_b,wrong,Invents five abilities (persistence; personalization; ...). Real list: extraction; multi-session; temporal; updates; abstention.
+n4,new,solution_b,partial,Secondhand; misses Zettelkasten.
+s1,single,solution_c,correct,Names all four layers.
+s2,single,solution_c,correct,"15 methods and both axes; hybrid search found the passage with the number, which dense search missed."
+s3,single,solution_c,correct,95% / 70%.
+s4,single,solution_c,correct,65.1% F1; prospective memory.
+c1,compare,solution_c,correct,Reads Evo-Memory's own section 3 (streaming task sequences); first approach to use both papers firsthand.
+c2,compare,solution_c,correct,MEXTRA from its own paper; ADAM's adaptive querying from ADAM.
+c3,compare,solution_c,correct,Semantic levels vs validity-aware team/individual memory; both from their own papers.
+c4,compare,solution_c,correct,"Prospective memory vs multimodal human-human memory, each from its own paper (does not list recall/reasoning/application)."
+n1,new,solution_c,partial,"Added MemGPT and read it: paging between main context and external storage, OS analogy. Misses recall/archival storage and function calls. Guard fired twice."
+n2,new,solution_c,correct,"Added the original paper (2304.03442): recency, relevance, importance, equally weighted."
+n3,new,solution_c,correct,"Added LongMemEval (2410.10813): all five abilities right. Guard fired twice and code forced the read once."
+n4,new,solution_c,partial,"Added A-MEM: link generation by embedding similarity plus LLM analysis, from its own section 3.2. Misses the Zettelkasten idea."

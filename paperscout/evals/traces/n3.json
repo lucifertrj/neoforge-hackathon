@@ -1,0 +1,24 @@
+{
+  "id": "n3",
+  "type": "new",
+  "question": "Which five core memory abilities does the LongMemEval benchmark test?",
+  "trace": [
+    {
+      "step": 1,
+      "tool": "search_index",
+      "args": {
+        "query": "LongMemEval benchmark core memory abilities"
+      },
+      "result_summary": "2610.35089 / 7 Benchmarks; 2608.15008 / Method; 2608.15008 / 1 Introduction; 2608.15008 / G EMMA -4-26B; 2608.15008 / Method"
+    },
+    {
+      "step": "answer",
+      "text": "The LongMemEval benchmark tests five core memory abilities: persistence, temporal reasoning, personalization, multimodal grounding, and hallucination control (2610.35089, 7 Benchmarks)."
+    }
+  ],
+  "answer": "The LongMemEval benchmark tests five core memory abilities: persistence, temporal reasoning, personalization, multimodal grounding, and hallucination control (2610.35089, 7 Benchmarks).",
+  "tool_calls": 1,
+  "llm_calls": 2,
+  "tokens": 2983,
+  "seconds": 5.0
+}

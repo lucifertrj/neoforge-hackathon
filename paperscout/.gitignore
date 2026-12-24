@@ -1,0 +1,13 @@
+# Downloaded papers and everything built from them: rebuild with the commands in README.md
+data/pdfs/
+data/parsed/
+data/chunks.*.jsonl
+data/qdrant-*/
+.env
+__pycache__/
+*.pyc
+.venv/
+data/live_papers.json
+data/graph.*.json
+data/live_chunks.jsonl
+data/collections/

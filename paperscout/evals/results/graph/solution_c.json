@@ -1,0 +1,451 @@
+[
+  {
+    "approach": "solution_c_router_agent",
+    "question": "Which papers in the collection use or discuss the LoCoMo benchmark?",
+    "route": {
+      "kind": "new",
+      "indexed": {},
+      "external": [
+        "LoCoMo"
+      ]
+    },
+    "answer": "The LoCoMo-Plus benchmark is designed to evaluate cognitive memory in LLM agents under conditions of semantic disconnect, where models must retain and apply latent user-specific information even when downstream queries are not semantically similar to the original cues. This extends beyond factual recall tested by existing benchmarks like LoCoMo (2602.10715, 3 Problem Definition).",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2602.10715",
+        "title": "Locomo-Plus: Beyond-Factual Cognitive Memory Evaluation Framework for LLM Agents",
+        "section": "",
+        "url": "https://arxiv.org/abs/2602.10715"
+      }
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "tool": "find_on_arxiv",
+        "args": {
+          "name": "LoCoMo"
+        },
+        "result": "2602.10715 / Locomo-Plus: Beyond-Factual Cognitive Memory ; 2604.11563 / Synthius-Mem: Brain-Inspired Hallucination-Re; 2610.05343 / MemStrata: 95% and 90.91% Source-Aware Accura; 2611.19199 / What Moves a LoCoMo Score? Memory Context, An"
+      },
+      {
+        "step": "guard",
+        "missing": [
+          "add and read the paper LoCoMo (find_on_arxiv, then add_paper, then search_index with its paper_id)"
+        ]
+      },
+      {
+        "step": 2,
+        "tool": "find_on_arxiv",
+        "args": {
+          "name": "LoCoMo"
+        },
+        "result": "2602.10715 / Locomo-Plus: Beyond-Factual Cognitive Memory ; 2604.11563 / Synthius-Mem: Brain-Inspired Hallucination-Re; 2610.05343 / MemStrata: 95% and 90.91% Source-Aware Accura; 2611.19199 / What Moves a LoCoMo Score? Memory Context, An"
+      },
+      {
+        "step": "guard",
+        "missing": [
+          "add and read the paper LoCoMo (find_on_arxiv, then add_paper, then search_index with its paper_id)"
+        ]
+      },
+      {
+        "step": 3,
+        "tool": "add_paper",
+        "args": {
+          "arxiv_id": "2602.10715"
+        },
+        "result": "{'paper_id': '2602.10715', 'title': 'Locomo-Plus: Beyond-Factual Cognitive Memory Evaluation Framework for LLM Agents', 'status': 'added (29 chunks)', 'sections': ['Front matter', '2 Tencent', 'Abstract', '1 Introduction', 'Evaluation', 'Evaluation', 'Evaluation Scope', '2 Related Work', '2.1 Benchm"
+      },
+      {
+        "step": "forced after guard",
+        "tool": "add_paper",
+        "args": {
+          "arxiv_id": "2602.10715"
+        },
+        "result": "already indexed"
+      }
+    ],
+    "tool_calls": 3,
+    "nudges": 2,
+    "forced": 1,
+    "dropped_citations": [],
+    "llm_calls": 7,
+    "tokens": 17072,
+    "seconds": 44.9,
+    "id": "g1",
+    "type": "list",
+    "paper_hit": false,
+    "says_not_found": false,
+    "recall": 0.0,
+    "extra": [
+      "2602.10715"
+    ]
+  },
+  {
+    "approach": "solution_c_router_agent",
+    "question": "Which papers in the collection discuss or compare against MemGPT?",
+    "route": {
+      "kind": "new",
+      "indexed": {},
+      "external": [
+        "MemGPT"
+      ]
+    },
+    "answer": "The paper \"MemGPT: Towards LLMs as Operating Systems\" (2310.08560) discusses experiments comparing MemGPT with other methods in document analysis tasks. Specifically, it mentions that while GPT-3.5 and GPT-4 struggle with nested key-value retrieval tasks, MemGPT is the only approach capable of consistently completing such tasks beyond two nesting levels (2310.08560, 3.2). Additionally, in document QA tasks, MemGPT outperforms fixed-context baselines by actively retrieving documents from archival storage, allowing it to handle larger effective context lengths than what is possible within a single LLM context window (2310.08560, 3.2).",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2310.08560",
+        "title": "MemGPT: Towards LLMs as Operating Systems",
+        "section": "",
+        "url": "https://arxiv.org/abs/2310.08560"
+      }
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "tool": "find_on_arxiv",
+        "args": {
+          "name": "MemGPT"
+        },
+        "result": "2310.08560 / MemGPT: Towards LLMs as Operating Systems"
+      },
+      {
+        "step": 2,
+        "tool": "add_paper",
+        "args": {
+          "arxiv_id": "2310.08560"
+        },
+        "result": "{'paper_id': '2310.08560', 'title': 'MemGPT: Towards LLMs as Operating Systems', 'status': 'added (32 chunks)', 'sections': ['Front matter', 'Abstract', '1. Introduction', '2. MemGPT (MemoryGPT)', '2.1. Main context ( prompt tokens )', '2.2. Queue Manager', '2.3. Function executor (handling of compl"
+      },
+      {
+        "step": "guard",
+        "missing": [
+          "add and read the paper MemGPT (find_on_arxiv, then add_paper, then search_index with its paper_id)"
+        ]
+      },
+      {
+        "step": 3,
+        "tool": "add_paper",
+        "args": {
+          "arxiv_id": "2310.08560"
+        },
+        "result": "{'paper_id': '2310.08560', 'status': 'already indexed', 'sections': ['Front matter', 'Abstract', '1. Introduction', '2. MemGPT (MemoryGPT)', '2.1. Main context ( prompt tokens )', '2.2. Queue Manager', '2.3. Function executor (handling of completion tokens )', '2.4. Control flow and function chainin"
+      },
+      {
+        "step": 4,
+        "tool": "search_index",
+        "args": {
+          "paper_id": "2310.08560",
+          "query": "compare against MemGPT"
+        },
+        "result": "2310.08560 / 3.2. MemGPT for document analysis; 2310.08560 / 3.2. MemGPT for document analysis; 2310.08560 / 3.2. MemGPT for document analysis; 2310.08560 / 3.2. MemGPT for document analysis; 2310.08560 / 3.2. MemGPT for document analysis"
+      }
+    ],
+    "tool_calls": 4,
+    "nudges": 1,
+    "forced": 0,
+    "dropped_citations": [],
+    "llm_calls": 6,
+    "tokens": 8093,
+    "seconds": 31.5,
+    "id": "g2",
+    "type": "list",
+    "paper_hit": false,
+    "says_not_found": false,
+    "recall": 0.0,
+    "extra": [
+      "2310.08560"
+    ]
+  },
+  {
+    "approach": "solution_c_router_agent",
+    "question": "Which papers in the collection mention HotpotQA, and what do they use it for?",
+    "route": {
+      "kind": "new",
+      "indexed": {},
+      "external": [
+        "HotpotQA"
+      ]
+    },
+    "answer": "The paper \"HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering\" (1809.09600) introduces HotpotQA as a dataset designed to train QA systems to perform complex reasoning and provide explanations. It includes questions that require finding and reasoning over multiple supporting documents.\n\nIn the experiments section, the authors tested their model against leading QA systems using the architecture described in Clark and Gardner (2017). Their implementation achieved performance very close to what the authors reported on SQuAD. The results show that as the scope of context expands from distractor setting to full wiki setting, the difficulty increases significantly, posing a challenge for existing retrieval-based question answering techniques.\n\nThe paper also establishes human performance on the dataset by sampling 1,000 examples and having multiple Turkers provide answers and supporting facts. Human performance is notably higher than that of the model in all settings, indicating the complexity of the tasks involved. (1809.09600, 5.1 Model Architecture and Training), (1809.09600, 5.2 Results), (1809.09600, 5.3 Establishing Human Performance)",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "1809.09600",
+        "title": "HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering",
+        "section": "",
+        "url": "https://arxiv.org/abs/1809.09600"
+      }
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "tool": "find_on_arxiv",
+        "args": {
+          "name": "HotpotQA"
+        },
+        "result": "1809.09600 / HotpotQA: A Dataset for Diverse, Explainable ; 2004.06753 / A Simple Yet Strong Pipeline for HotpotQA"
+      },
+      {
+        "step": 2,
+        "tool": "add_paper",
+        "args": {
+          "arxiv_id": "1809.09600"
+        },
+        "result": "{'paper_id': '1809.09600', 'title': 'HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering', 'status': 'added (31 chunks)', 'sections': ['Front matter', 'H OTPOT QA: A Dataset for Diverse, Explainable', 'Abstract', '1 Introduction', '2 Data Collection', '3 Processing and Benchmar"
+      },
+      {
+        "step": 3,
+        "tool": "add_paper",
+        "args": {
+          "arxiv_id": "2004.06753"
+        },
+        "result": "{'paper_id': '2004.06753', 'title': 'A Simple Yet Strong Pipeline for HotpotQA', 'status': 'added (20 chunks)', 'sections': ['Front matter', 'A Simple Yet Strong Pipeline for HotpotQA', 'Abstract', '1 Introduction', '2 Related Work', '3 Pipeline Model: Q UARK', '3.1 Sentence Scoring Module', '3.2 Qu"
+      },
+      {
+        "step": "guard",
+        "missing": [
+          "add and read the paper HotpotQA (find_on_arxiv, then add_paper, then search_index with its paper_id)"
+        ]
+      },
+      {
+        "step": 4,
+        "tool": "add_paper",
+        "args": {
+          "arxiv_id": "1809.09600"
+        },
+        "result": "{'paper_id': '1809.09600', 'status': 'already indexed', 'sections': ['Front matter', 'H OTPOT QA: A Dataset for Diverse, Explainable', 'Abstract', '1 Introduction', '2 Data Collection', '3 Processing and Benchmark Settings', 'Examples', '4 Dataset Analysis', '5 Experiments', '5.1 Model Architecture "
+      },
+      {
+        "step": 5,
+        "tool": "search_index",
+        "args": {
+          "paper_id": "1809.09600"
+        },
+        "result": "1809.09600 / 5.1 Model Architecture and Training; 1809.09600 / 5.2 Results; 1809.09600 / 7 Conclusions; 1809.09600 / 5.3 Establishing Human Performance; 1809.09600 / H OTPOT QA: A Dataset for Diverse, Explainabl"
+      }
+    ],
+    "tool_calls": 5,
+    "nudges": 1,
+    "forced": 0,
+    "dropped_citations": [],
+    "llm_calls": 5,
+    "tokens": 7923,
+    "seconds": 67.9,
+    "id": "g3",
+    "type": "list",
+    "paper_hit": false,
+    "says_not_found": false,
+    "recall": 0.0,
+    "extra": [
+      "1809.09600"
+    ]
+  },
+  {
+    "approach": "solution_c_router_agent",
+    "question": "Which papers in the collection discuss the LongMemEval benchmark?",
+    "route": {
+      "kind": "new",
+      "indexed": {},
+      "external": [
+        "LongMemEval"
+      ]
+    },
+    "answer": "The LongMemEval benchmark (2410.10813) introduces a comprehensive evaluation for chat assistants' long-term memory capabilities, focusing on five core abilities: information extraction, multi-session reasoning, temporal reasoning, knowledge updates, and abstention. The experimental setup involves three large language models (LLMs): GPT-4o, Llama 3.1 70B Instruct, and Llama 3.1 8B Instruct. For the retrieval process, dense retrieval with the Stella V5 model is used, and summaries are extracted using Llama 3.1 8B Instruct. The benchmark requires synthesizing information across multiple sessions, necessitating a structured JSON format and the Chain-of-Note (CoN) reading approach to handle long contexts effectively.",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2410.10813",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "",
+        "url": "https://arxiv.org/abs/2410.10813"
+      }
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "tool": "find_on_arxiv",
+        "args": {
+          "name": "LongMemEval"
+        },
+        "result": "2410.10813 / LongMemEval: Benchmarking Chat Assistants on ; 2605.12493 / LongMemEval-V2: Evaluating Long-Term Agent Me; 2606.10241 / Regimes: An Auditable, Held-Out-Gated Improve; 2610.05343 / MemStrata: 95% and 90.91% Source-Aware Accura; 2611.30500 / Why Calibrated BM25 Filtering Barely Reduced "
+      },
+      {
+        "step": "guard",
+        "missing": [
+          "add and read the paper LongMemEval (find_on_arxiv, then add_paper, then search_index with its paper_id)"
+        ]
+      },
+      {
+        "step": 2,
+        "tool": "add_paper",
+        "args": {
+          "arxiv_id": "2410.10813"
+        },
+        "result": "{'paper_id': '2410.10813', 'title': 'LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory', 'status': 'added (71 chunks)', 'sections': ['Front matter', 'A BSTRACT', '1 I NTRODUCTION', '2 R ELATED W ORK', '3 L ONG M EM E VAL', '4 A U NIFIED V IEW OF L ONG -T ERM M EMORY A SSISTAN"
+      },
+      {
+        "step": 3,
+        "tool": "search_index",
+        "args": {
+          "paper_id": "2410.10813"
+        },
+        "result": "2410.10813 / Background Sampling; 2410.10813 / 5 E XPERIMENT R ESULTS; 2410.10813 / 5 E XPERIMENT R ESULTS; 2410.10813 / Front matter; 2410.10813 / A H UMAN S TUDY ON C OMMERCIAL M EMORY C HATB"
+      }
+    ],
+    "tool_calls": 3,
+    "nudges": 1,
+    "forced": 0,
+    "dropped_citations": [],
+    "llm_calls": 5,
+    "tokens": 10058,
+    "seconds": 64.7,
+    "id": "g4",
+    "type": "list",
+    "paper_hit": false,
+    "says_not_found": false,
+    "recall": 0.0,
+    "extra": [
+      "2410.10813"
+    ]
+  },
+  {
+    "approach": "solution_c_router_agent",
+    "question": "Which papers in the collection discuss both LoCoMo and LongMemEval?",
+    "route": {
+      "kind": "single",
+      "indexed": {
+        "2410.10813": "LongMemEval"
+      },
+      "external": []
+    },
+    "answer": "[4] discusses LoCoMo and [2] mentions LongMemEval, but neither explicitly links them together. The indexed papers don't answer this.",
+    "references": [
+      {
+        "n": 2,
+        "paper_id": "2410.10813",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "A H UMAN S TUDY ON C OMMERCIAL M EMORY C HATBOTS",
+        "url": "https://arxiv.org/abs/2410.10813"
+      },
+      {
+        "n": 4,
+        "paper_id": "2602.10715",
+        "title": "Locomo-Plus: Beyond-Factual Cognitive Memory Evaluation Framework for LLM Agents",
+        "section": "6.1 Experimental Setup and Model Coverage",
+        "url": "https://arxiv.org/abs/2602.10715"
+      }
+    ],
+    "trace": [
+      {
+        "step": "plain RAG (hybrid)",
+        "paper": "2410.10813"
+      }
+    ],
+    "llm_calls": 1,
+    "tokens": 2881,
+    "seconds": 5.8,
+    "id": "g5",
+    "type": "list",
+    "paper_hit": false,
+    "says_not_found": true,
+    "recall": 0.0,
+    "extra": [
+      "2410.10813",
+      "2602.10715"
+    ]
+  },
+  {
+    "approach": "solution_c_router_agent",
+    "question": "Which papers in the collection discuss graph-based retrieval methods such as GraphRAG or HippoRAG?",
+    "route": {
+      "kind": "new",
+      "indexed": {},
+      "external": [
+        "GraphRAG",
+        "HippoRAG"
+      ]
+    },
+    "answer": "GraphRAG enhances retrieval-augmented generation by integrating graph-structured data, offering unique advantages in capturing relational knowledge (2501.00309, 1 Introduction). Unlike conventional RAG which relies on semantic/lexical similarity, GraphRAG leverages graph-based machine learning techniques to traverse and retrieve relevant information along relational paths. This approach is particularly useful for tasks involving complex geometric or hierarchical structures, where simple text-based methods fall short (2501.00309, 1 Introduction). However, designing appropriate GraphRAG systems faces challenges due to the diverse formats of graph-structured data and the interdependent nature of information within graphs (2501.00309, 1 Introduction). These differences necessitate specialized retrievers and generators capable of handling complex structural nuances and multi-hop reasoning (2501.00309, 1 Introduction). Overall, GraphRAG provides a powerful framework for integrating relational knowledge into RAG systems, enhancing their performance in various real-world applications.",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2501.00309",
+        "title": "Retrieval-Augmented Generation with Graphs (GraphRAG)",
+        "section": "",
+        "url": "https://arxiv.org/abs/2501.00309"
+      }
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "tool": "find_on_arxiv",
+        "args": {
+          "name": "GraphRAG"
+        },
+        "result": "2501.14050 / GraphRAG under Fire; 2604.16401 / GraphRAG-Router: Learning Cost-Efficient Rout; 2610.37237 / GraphRAGProv: GraphRAG Meets How-Provenance; 2501.00309 / Retrieval-Augmented Generation with Graphs (G; 2503.06474 / ROGRAG: A Robustly Optimized GraphRAG Framewo"
+      },
+      {
+        "step": 2,
+        "tool": "find_on_arxiv",
+        "args": {
+          "name": "HippoRAG"
+        },
+        "result": "2405.14831 / HippoRAG: Neurobiologically Inspired Long-Ter"
+      },
+      {
+        "step": "guard",
+        "missing": [
+          "add and read the paper GraphRAG (find_on_arxiv, then add_paper, then search_index with its paper_id)"
+        ]
+      },
+      {
+        "step": 3,
+        "tool": "find_on_arxiv",
+        "args": {
+          "name": "GraphRAG"
+        },
+        "result": "2501.14050 / GraphRAG under Fire; 2604.16401 / GraphRAG-Router: Learning Cost-Efficient Rout; 2610.37237 / GraphRAGProv: GraphRAG Meets How-Provenance; 2501.00309 / Retrieval-Augmented Generation with Graphs (G; 2503.06474 / ROGRAG: A Robustly Optimized GraphRAG Framewo"
+      },
+      {
+        "step": 4,
+        "tool": "add_paper",
+        "args": {
+          "arxiv_id": "2501.00309"
+        },
+        "result": "{'paper_id': '2501.00309', 'title': 'Retrieval-Augmented Generation with Graphs (GraphRAG)', 'status': 'added (170 chunks)', 'sections': ['Front matter', 'Abstract', '1 Introduction', '2 A Holistic Framework of GraphRAG', '2.1 Problem Setting and Notations', '2.3.1 Name Entity Recognition', '2.3.2 R"
+      },
+      {
+        "step": 5,
+        "tool": "read_section",
+        "args": {
+          "paper_id": "2501.00309",
+          "section": "1"
+        },
+        "result": "{'paper_id': '2501.00309', 'title': '', 'section': '1 Introduction'}"
+      },
+      {
+        "step": 5,
+        "tool": "search_index",
+        "args": {},
+        "result": "{'error': 'tool call limit reached'}"
+      }
+    ],
+    "tool_calls": 5,
+    "nudges": 1,
+    "forced": 0,
+    "dropped_citations": [],
+    "llm_calls": 4,
+    "tokens": 9236,
+    "seconds": 82.4,
+    "id": "g6",
+    "type": "list",
+    "paper_hit": false,
+    "says_not_found": false,
+    "recall": 0.0,
+    "extra": [
+      "2501.00309"
+    ]
+  }
+]

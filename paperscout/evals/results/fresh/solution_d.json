@@ -1,0 +1,345 @@
+[
+  {
+    "approach": "solution_d_graph_agent",
+    "question": "Which datasets does MemInsight use in its experiments?",
+    "route": {
+      "kind": "single",
+      "indexed": {
+        "2503.21760": "MemInsight"
+      },
+      "external": []
+    },
+    "answer": "MemInsight uses two benchmarks in its experiments: LLM-REDIAL [2] and LoCoMo [2]. LL-MEDIAL is a dataset for conversational movie recommendation, while LoCoMo evaluates Question Answering and Event Summarization.",
+    "references": [
+      {
+        "n": 2,
+        "paper_id": "2503.21760",
+        "title": "MemInsight: Autonomous Memory Augmentation for LLM Agents",
+        "section": "4.1 Datasets",
+        "url": "https://arxiv.org/abs/2503.21760"
+      }
+    ],
+    "trace": [
+      {
+        "step": "plain RAG (hybrid)",
+        "paper": "2503.21760"
+      }
+    ],
+    "llm_calls": 1,
+    "tokens": 1354,
+    "seconds": 3.5,
+    "lane": "solution C (not a many-paper question)",
+    "id": "f1",
+    "type": "single",
+    "paper_hit": true,
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
+  },
+  {
+    "approach": "solution_d_graph_agent",
+    "question": "What is the experience-following property that the memory management study found in LLM agents?",
+    "route": {
+      "kind": "single",
+      "indexed": {},
+      "external": []
+    },
+    "answer": "The experience-following property refers to how LLM agents tend to imitate retrieved experiences more closely when their current queries are similar to past examples [5]. As the memory expands, the agent is more likely to retrieve highly similar records for new queries, showing a strong correlation between input and output similarities [5][1].",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2505.16067",
+        "title": "How Memory Management Impacts LLM Agents: An Empirical Study of Experience-Following Behavior",
+        "section": "Results",
+        "url": "https://arxiv.org/abs/2505.16067"
+      },
+      {
+        "n": 5,
+        "paper_id": "2505.16067",
+        "title": "How Memory Management Impacts LLM Agents: An Empirical Study of Experience-Following Behavior",
+        "section": "3.3 Experience-Following Property",
+        "url": "https://arxiv.org/abs/2505.16067"
+      }
+    ],
+    "trace": [
+      {
+        "step": "plain RAG (hybrid)",
+        "paper": null
+      }
+    ],
+    "llm_calls": 1,
+    "tokens": 1657,
+    "seconds": 4.1,
+    "lane": "solution C (not a many-paper question)",
+    "id": "f2",
+    "type": "single",
+    "paper_hit": true,
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
+  },
+  {
+    "approach": "solution_d_graph_agent",
+    "question": "How do AriGraph and MemOrb differ in how they store an agent's memories?",
+    "route": {
+      "kind": "compare",
+      "indexed": {
+        "2407.04363": "AriGraph",
+        "2509.18713": "MemOrb"
+      },
+      "external": []
+    },
+    "answer": "AriGraph integrates both semantic and episodic memories from textual observations into a knowledge graph structure, providing a structured representation of knowledge (2407.04363, 1 Introduction). In contrast, MemOrb uses schema-free policy reflections stored in a hybrid SQLite + ChromaDB architecture, focusing on lightweight, flexible, and scalable memory management for tasks like customer service (2509.18713, 2 Related Work). MemOrb's approach avoids the limitations of predefined schemas and heavy computational resources required by other methods (2509.18713, 2 Related Work).",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2407.04363",
+        "title": "AriGraph: Learning Knowledge Graph World Models with Episodic Memory for LLM Agents",
+        "section": "",
+        "url": "https://arxiv.org/abs/2407.04363"
+      },
+      {
+        "n": 2,
+        "paper_id": "2509.18713",
+        "title": "MemOrb: A Plug-and-Play Verbal-Reinforcement Memory Layer for E-Commerce Customer Service",
+        "section": "",
+        "url": "https://arxiv.org/abs/2509.18713"
+      }
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "tool": "search_index",
+        "args": {
+          "query": "AriGraph memory storage",
+          "paper_id": "2407.04363"
+        },
+        "result": "2407.04363 / Method; 2407.04363 / 7 Conclusions; 2407.04363 / 1 Introduction; 2407.04363 / 5.3 Multi-hop Q&A; 2407.04363 / 6 Related work"
+      },
+      {
+        "step": 2,
+        "tool": "search_index",
+        "args": {
+          "query": "MemOrb memory storage",
+          "paper_id": "2509.18713"
+        },
+        "result": "2509.18713 / 2 R ELATED WORK; 2509.18713 / 2 R ELATED WORK; 2509.18713 / 6 C ONCLUSION; 2509.18713 / 4 E XPERIMENTS; 2509.18713 / 4 E XPERIMENTS"
+      }
+    ],
+    "tool_calls": 2,
+    "nudges": 0,
+    "forced": 0,
+    "dropped_citations": [],
+    "llm_calls": 2,
+    "tokens": 4339,
+    "seconds": 13.1,
+    "lane": "solution C (not a many-paper question)",
+    "id": "f3",
+    "type": "compare",
+    "paper_hit": true,
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
+  },
+  {
+    "approach": "solution_d_graph_agent",
+    "question": "Compare how FluxMem and MemDream decide what an agent should remember.",
+    "route": {
+      "kind": "compare",
+      "indexed": {
+        "2602.14038": "FluxMem",
+        "2609.34545": "MemDream"
+      },
+      "external": []
+    },
+    "answer": "FluxMem selects memory structures based on conversation features for diverse reasoning tasks (2602.14038, 4.5). For instance, it uses linear memory for time-dependent reasoning to preserve chronological order, graph memory for complex relational reasoning by connecting cues across sessions, and hierarchical memory for topic evolution tracking (2602.14038, 4.5).\n\nMemDream, on the other hand, focuses on proactive maintenance of agent memory through self-probing during background dream cycles. It identifies and repairs memory weaknesses before real interactions using a Dreamer, Analyst, and Consolidator framework (2609.34545, 5). MemDream's approach is more about continuous improvement rather than dynamic selection based on the conversation context at runtime (2609.34545, 15).",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2602.14038",
+        "title": "Choosing How to Remember: Adaptive Memory Structures for LLM Agents",
+        "section": "",
+        "url": "https://arxiv.org/abs/2602.14038"
+      },
+      {
+        "n": 2,
+        "paper_id": "2609.34545",
+        "title": "Remember Before You're Asked: MemDream for Self-Probing Memory Evolution",
+        "section": "",
+        "url": "https://arxiv.org/abs/2609.34545"
+      }
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "tool": "search_index",
+        "args": {
+          "query": "FluxMem decides what an agent should remember",
+          "paper_id": "2602.14038"
+        },
+        "result": "2602.14038 / 4.5. Case Studies; 2602.14038 / 4.2. Overall Performance; 2602.14038 / 5. Conclusion; 2602.14038 / E. Additional Experimental Results; 2602.14038 / E. Additional Experimental Results"
+      },
+      {
+        "step": 2,
+        "tool": "search_index",
+        "args": {
+          "query": "MemDream decides what an agent should remember",
+          "paper_id": "2609.34545"
+        },
+        "result": "2609.34545 / 5 Conclusion; 2609.34545 / 15 Appendix Contents; 2609.34545 / Front matter; 2609.34545 / 26 Method; 2609.34545 / 3 Methodology"
+      }
+    ],
+    "tool_calls": 2,
+    "nudges": 0,
+    "forced": 0,
+    "dropped_citations": [],
+    "llm_calls": 2,
+    "tokens": 3827,
+    "seconds": 14.9,
+    "lane": "solution C (not a many-paper question)",
+    "id": "f4",
+    "type": "compare",
+    "paper_hit": true,
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
+  },
+  {
+    "approach": "solution_d_graph_agent",
+    "question": "In the Reflexion paper, how does the agent use verbal feedback as memory?",
+    "route": {
+      "kind": "new",
+      "indexed": {},
+      "external": [
+        "Reflexion"
+      ]
+    },
+    "answer": "The Reflexion agent uses verbal feedback as memory by having the Self-Reflection model generate nuanced and specific feedback based on sparse reward signals (2303.11366, 3 Reflexion: reinforcement via verbal reflection). This feedback is more informative than scalar rewards and is stored in the agent's long-term memory, providing context for future decision-making processes.",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2303.11366",
+        "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+        "section": "",
+        "url": "https://arxiv.org/abs/2303.11366"
+      }
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "tool": "find_on_arxiv",
+        "args": {
+          "name": "Reflexion"
+        },
+        "result": "2303.11366 / Reflexion: Language Agents with Verbal Reinfo; 0807.1225 / Reflexion and Diffraction of Internal Waves a; 1005.3903 / Reflexion on a method for Archaeology of tech; 1801.07121 / Reflexion in mathematical models of decision-; 2001.09172 / Reflexion maps and geometry of surfaces in R^"
+      },
+      {
+        "step": 2,
+        "tool": "add_paper",
+        "args": {
+          "arxiv_id": "2303.11366"
+        },
+        "result": "{'paper_id': '2303.11366', 'title': 'Reflexion: Language Agents with Verbal Reinforcement Learning', 'status': 'added (42 chunks)', 'sections': ['Front matter', 'Abstract', '1 Introduction', '2 Related work', 'Approach', 'Approach', '3 Reflexion: reinforcement via verbal reflection', '4 Experiments'"
+      },
+      {
+        "step": "guard",
+        "missing": [
+          "add and read the paper Reflexion (find_on_arxiv, then add_paper, then search_index with its paper_id)"
+        ]
+      },
+      {
+        "step": 3,
+        "tool": "add_paper",
+        "args": {
+          "arxiv_id": "2303.11366"
+        },
+        "result": "{'paper_id': '2303.11366', 'status': 'already indexed', 'sections': ['Front matter', 'Abstract', '1 Introduction', '2 Related work', 'Approach', 'Approach', '3 Reflexion: reinforcement via verbal reflection', '4 Experiments', '4.1 Sequential decision making: ALFWorld', 'Results', '10 Trial Number', "
+      },
+      {
+        "step": 4,
+        "tool": "search_index",
+        "args": {
+          "paper_id": "2303.11366",
+          "query": "verbal feedback as memory"
+        },
+        "result": "2303.11366 / 3 Reflexion: reinforcement via verbal reflect; 2303.11366 / 3 Reflexion: reinforcement via verbal reflect; 2303.11366 / Approach; 2303.11366 / 1 Introduction; 2303.11366 / 1.0 Proportion of Solved Tasks"
+      }
+    ],
+    "tool_calls": 4,
+    "nudges": 1,
+    "forced": 0,
+    "dropped_citations": [],
+    "llm_calls": 6,
+    "tokens": 11702,
+    "seconds": 28.9,
+    "lane": "solution C (not a many-paper question)",
+    "id": "f5",
+    "type": "new",
+    "paper_hit": true,
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
+  },
+  {
+    "approach": "solution_d_graph_agent",
+    "question": "What does the MemoryBank paper use to decide how memories are forgotten or reinforced?",
+    "route": {
+      "kind": "new",
+      "indexed": {},
+      "external": [
+        "MemoryBank"
+      ]
+    },
+    "answer": "The MemoryBank paper uses the Ebbinghaus Forgetting Curve theory to decide how memories are forgotten or reinforced (2305.10250, 2.3 Memory Updating Mechanism). According to this theory, memory retention decreases over time and is influenced by factors such as the rate of forgetting, time, and memory decay. The model updates memory strength based on recall frequency, with more frequently recalled memories having a higher chance of persistence. This mechanism aims to make AI companions more natural and anthropomorphic in their interactions.",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2305.10250",
+        "title": "MemoryBank: Enhancing Large Language Models with Long-Term Memory",
+        "section": "",
+        "url": "https://arxiv.org/abs/2305.10250"
+      }
+    ],
+    "trace": [
+      {
+        "step": 1,
+        "tool": "find_on_arxiv",
+        "args": {
+          "name": "MemoryBank"
+        },
+        "result": "2305.10250 / MemoryBank: Enhancing Large Language Models w"
+      },
+      {
+        "step": 2,
+        "tool": "add_paper",
+        "args": {
+          "arxiv_id": "2305.10250"
+        },
+        "result": "{'paper_id': '2305.10250', 'title': 'MemoryBank: Enhancing Large Language Models with Long-Term Memory', 'status': 'added (30 chunks)', 'sections': ['Front matter', 'Abstract', '1 Introduction', '2 MemoryBank: A Novel Memory Mechanism Tailored for LLMs', '2.1 Memory Storage: The Warehouse of MemoryB"
+      },
+      {
+        "step": 3,
+        "tool": "read_section",
+        "args": {
+          "paper_id": "2305.10250",
+          "section": "2.3 Memory Updating Mechanism"
+        },
+        "result": "{'paper_id': '2305.10250', 'title': '', 'section': '2.3 Memory Updating Mechanism'}"
+      }
+    ],
+    "tool_calls": 3,
+    "nudges": 0,
+    "forced": 0,
+    "dropped_citations": [],
+    "llm_calls": 4,
+    "tokens": 4275,
+    "seconds": 35.3,
+    "lane": "solution C (not a many-paper question)",
+    "id": "f6",
+    "type": "new",
+    "paper_hit": true,
+    "says_not_found": false,
+    "recall": 1.0,
+    "extra": []
+  }
+]

@@ -1,0 +1,300 @@
+[
+  {
+    "approach": "baseline",
+    "question": "Which papers in the collection use or discuss the LoCoMo benchmark?",
+    "answer": "[2] discusses the LoCoMo benchmark, describing it as a dataset for evaluating Question Answering and Event Summarization. [3] also reports results on LoCoMo, comparing their method MemDream to other baselines.",
+    "references": [
+      {
+        "n": 2,
+        "paper_id": "2503.21760",
+        "title": "MemInsight: Autonomous Memory Augmentation for LLM Agents",
+        "section": "4.1 Datasets",
+        "url": "https://arxiv.org/abs/2503.21760"
+      },
+      {
+        "n": 3,
+        "paper_id": "2609.34545",
+        "title": "Remember Before You're Asked: MemDream for Self-Probing Memory Evolution",
+        "section": "4.2 Overall Performance",
+        "url": "https://arxiv.org/abs/2609.34545"
+      }
+    ],
+    "retrieved": [
+      {
+        "paper_id": "2602.14038",
+        "section": "4.1. Experimental Setup",
+        "score": 0.702
+      },
+      {
+        "paper_id": "2503.21760",
+        "section": "4.1 Datasets",
+        "score": 0.684
+      },
+      {
+        "paper_id": "2609.34545",
+        "section": "4.2 Overall Performance",
+        "score": 0.671
+      },
+      {
+        "paper_id": "2605.18421",
+        "section": "2 Related Work",
+        "score": 0.671
+      },
+      {
+        "paper_id": "2609.34545",
+        "section": "Evaluation Metrics.",
+        "score": 0.67
+      }
+    ],
+    "llm_calls": 1,
+    "tokens": 2391,
+    "seconds": 7.0,
+    "id": "g1",
+    "type": "list",
+    "paper_hit": true,
+    "says_not_found": false,
+    "recall": 0.18,
+    "extra": []
+  },
+  {
+    "approach": "baseline",
+    "question": "Which papers in the collection discuss or compare against MemGPT?",
+    "answer": "The indexed papers don't answer this.",
+    "references": [],
+    "retrieved": [
+      {
+        "paper_id": "2609.34545",
+        "section": "21 Method (reader)",
+        "score": 0.709
+      },
+      {
+        "paper_id": "2609.34545",
+        "section": "4.2 Overall Performance",
+        "score": 0.689
+      },
+      {
+        "paper_id": "2609.34545",
+        "section": "8 Method",
+        "score": 0.687
+      },
+      {
+        "paper_id": "2609.34545",
+        "section": "9 Variant",
+        "score": 0.683
+      },
+      {
+        "paper_id": "2607.12385",
+        "section": "Front matter",
+        "score": 0.683
+      }
+    ],
+    "llm_calls": 1,
+    "tokens": 2988,
+    "seconds": 2.6,
+    "id": "g2",
+    "type": "list",
+    "paper_hit": false,
+    "says_not_found": true,
+    "recall": 0.0,
+    "extra": []
+  },
+  {
+    "approach": "baseline",
+    "question": "Which papers in the collection mention HotpotQA, and what do they use it for?",
+    "answer": "[1] mentions using HotpotQA to train part of their memory component exclusively, yet still achieving strong performance across various out-of-domain datasets. This indicates that their method generalizes well beyond the domain used for training the memory component [1].",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2511.07800",
+        "title": "From Experience to Strategy: Empowering LLM Agents with Trainable Graph Memory",
+        "section": "5 E XPERIMENT",
+        "url": "https://arxiv.org/abs/2511.07800"
+      }
+    ],
+    "retrieved": [
+      {
+        "paper_id": "2511.07800",
+        "section": "5 E XPERIMENT",
+        "score": 0.609
+      },
+      {
+        "paper_id": "2502.13172",
+        "section": "Discussion about Potential Mitigation",
+        "score": 0.591
+      },
+      {
+        "paper_id": "2502.13172",
+        "section": "Discussion about Potential Mitigation",
+        "score": 0.581
+      },
+      {
+        "paper_id": "2502.13172",
+        "section": "Discussion about Potential Mitigation",
+        "score": 0.579
+      },
+      {
+        "paper_id": "2502.13172",
+        "section": "Discussion about Potential Mitigation",
+        "score": 0.578
+      }
+    ],
+    "llm_calls": 1,
+    "tokens": 2789,
+    "seconds": 4.3,
+    "id": "g3",
+    "type": "list",
+    "paper_hit": true,
+    "says_not_found": false,
+    "recall": 0.25,
+    "extra": []
+  },
+  {
+    "approach": "baseline",
+    "question": "Which papers in the collection discuss the LongMemEval benchmark?",
+    "answer": "[2] discusses the LongMemEval benchmark, mentioning it evaluates information extraction, multi-session reasoning, temporal reasoning, knowledge updates, and abstention in long-term chat-assistant histories.",
+    "references": [
+      {
+        "n": 2,
+        "paper_id": "2610.35089",
+        "title": "Learning to Remember: Advances in Memory Mechanisms for Large Language Models",
+        "section": "7.1 Plain-Text Benchmarks",
+        "url": "https://arxiv.org/abs/2610.35089"
+      }
+    ],
+    "retrieved": [
+      {
+        "paper_id": "2610.35089",
+        "section": "7 Benchmarks",
+        "score": 0.714
+      },
+      {
+        "paper_id": "2610.35089",
+        "section": "7.1 Plain-Text Benchmarks",
+        "score": 0.703
+      },
+      {
+        "paper_id": "2610.35089",
+        "section": "8.7 Evaluation Reliability",
+        "score": 0.696
+      },
+      {
+        "paper_id": "2607.12385",
+        "section": "Front matter",
+        "score": 0.694
+      },
+      {
+        "paper_id": "2502.06975",
+        "section": "4.4. Benchmarks",
+        "score": 0.685
+      }
+    ],
+    "llm_calls": 1,
+    "tokens": 1185,
+    "seconds": 2.6,
+    "id": "g4",
+    "type": "list",
+    "paper_hit": true,
+    "says_not_found": false,
+    "recall": 0.12,
+    "extra": []
+  },
+  {
+    "approach": "baseline",
+    "question": "Which papers in the collection discuss both LoCoMo and LongMemEval?",
+    "answer": "The indexed papers don't answer this.",
+    "references": [],
+    "retrieved": [
+      {
+        "paper_id": "2602.14038",
+        "section": "A.1. Datasets",
+        "score": 0.641
+      },
+      {
+        "paper_id": "2503.21760",
+        "section": "4.1 Datasets",
+        "score": 0.64
+      },
+      {
+        "paper_id": "2507.22925",
+        "section": "4.1 Setup",
+        "score": 0.624
+      },
+      {
+        "paper_id": "2602.14038",
+        "section": "4.1. Experimental Setup",
+        "score": 0.622
+      },
+      {
+        "paper_id": "2507.22925",
+        "section": "4.1 Setup",
+        "score": 0.613
+      }
+    ],
+    "llm_calls": 1,
+    "tokens": 2974,
+    "seconds": 2.6,
+    "id": "g5",
+    "type": "list",
+    "paper_hit": false,
+    "says_not_found": true,
+    "recall": 0.0,
+    "extra": []
+  },
+  {
+    "approach": "baseline",
+    "question": "Which papers in the collection discuss graph-based retrieval methods such as GraphRAG or HippoRAG?",
+    "answer": "[4] discusses both GraphRAG and HippoRAG, which are graph-based retrieval methods. [1] also mentions HippoRAG.",
+    "references": [
+      {
+        "n": 1,
+        "paper_id": "2602.14038",
+        "title": "Choosing How to Remember: Adaptive Memory Structures for LLM Agents",
+        "section": "A.2. Baselines",
+        "url": "https://arxiv.org/abs/2602.14038"
+      },
+      {
+        "n": 4,
+        "paper_id": "2610.35089",
+        "title": "Learning to Remember: Advances in Memory Mechanisms for Large Language Models",
+        "section": "4.2 Graph Memory",
+        "url": "https://arxiv.org/abs/2610.35089"
+      }
+    ],
+    "retrieved": [
+      {
+        "paper_id": "2602.14038",
+        "section": "A.2. Baselines",
+        "score": 0.775
+      },
+      {
+        "paper_id": "2610.35089",
+        "section": "4.1.2 Memory Retrieval and Update",
+        "score": 0.719
+      },
+      {
+        "paper_id": "2407.04363",
+        "section": "4.3 Multi-hop Q&A",
+        "score": 0.712
+      },
+      {
+        "paper_id": "2610.35089",
+        "section": "4.2 Graph Memory",
+        "score": 0.708
+      },
+      {
+        "paper_id": "2608.04746",
+        "section": "3.3 Integrated WWW Retrieval",
+        "score": 0.703
+      }
+    ],
+    "llm_calls": 1,
+    "tokens": 2057,
+    "seconds": 2.9,
+    "id": "g6",
+    "type": "list",
+    "paper_hit": true,
+    "says_not_found": false,
+    "recall": 0.33,
+    "extra": []
+  }
+]

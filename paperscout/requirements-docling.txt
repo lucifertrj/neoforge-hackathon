@@ -1,0 +1,2 @@
+# Optional: the Docling parser (python -m paperscout.parse --parser docling). Pulls in PyTorch, about 2 GB.
+docling

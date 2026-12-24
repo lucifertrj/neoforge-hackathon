@@ -1,0 +1,24 @@
+{
+  "id": "c1",
+  "type": "compare",
+  "question": "How do EvoMemBench and Evo-Memory differ in the way they evaluate agent memory?",
+  "trace": [
+    {
+      "step": 1,
+      "tool": "search_index",
+      "args": {
+        "query": "EvoMemBench and Evo-Memory evaluation"
+      },
+      "result_summary": "2605.18421 / Evaluation; 2605.18421 / C ROSS E P -E MB; 2605.18421 / Limitations; 2605.18421 / 6 Conclusion and Future Works; 2605.18421 / Method"
+    },
+    {
+      "step": "answer",
+      "text": "EvoMemBench evaluates agent memory from a self-evolving perspective, covering four settings by combining two axes: memory scope (in-episode vs. cross-episode) and memory content (knowledge-oriented vs. execution-oriented). In contrast, Evo-Memory focuses on an interactive setting but does not jointly evaluate in-episode and cross-episode evolution while separating knowledge-oriented and execution-oriented memory demands. Therefore, EvoMemBench provides a more comprehensive evaluation framework for agent memory compared to Evo-Memory."
+    }
+  ],
+  "answer": "EvoMemBench evaluates agent memory from a self-evolving perspective, covering four settings by combining two axes: memory scope (in-episode vs. cross-episode) and memory content (knowledge-oriented vs. execution-oriented). In contrast, Evo-Memory focuses on an interactive setting but does not jointly evaluate in-episode and cross-episode evolution while separating knowledge-oriented and execution-oriented memory demands. Therefore, EvoMemBench provides a more comprehensive evaluation framework for agent memory compared to Evo-Memory.",
+  "tool_calls": 1,
+  "llm_calls": 2,
+  "tokens": 2250,
+  "seconds": 7.7
+}

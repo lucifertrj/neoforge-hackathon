@@ -1,0 +1,24 @@
+{
+  "id": "s1",
+  "type": "single",
+  "question": "What are the layers of H-MEM's hierarchical memory?",
+  "trace": [
+    {
+      "step": 1,
+      "tool": "search_index",
+      "args": {
+        "query": "layers of H-MEM's hierarchical memory"
+      },
+      "result_summary": "2507.22925 / 3.2 Memory Retrieval; 2507.22925 / 1 Introduction; 2507.22925 / 3.2 Memory Retrieval; 2507.22925 / 5 Conclusion and Future Work; 2507.22925 / 23.29 DeepSeek-R1"
+    },
+    {
+      "step": "answer",
+      "text": "The hierarchical memory framework H-MEM divides memory into four levels according to the degree of semantic abstraction (2507.22925, 1 Introduction). These layers correspond to structures similar to section, subsection, subsubsection, and content. Each level embeds position index encoding for efficient retrieval based on upper-level semantic information (2507.22925, 3.2 Memory Retrieval)."
+    }
+  ],
+  "answer": "The hierarchical memory framework H-MEM divides memory into four levels according to the degree of semantic abstraction (2507.22925, 1 Introduction). These layers correspond to structures similar to section, subsection, subsubsection, and content. Each level embeds position index encoding for efficient retrieval based on upper-level semantic information (2507.22925, 3.2 Memory Retrieval).",
+  "tool_calls": 1,
+  "llm_calls": 2,
+  "tokens": 2495,
+  "seconds": 7.9
+}
