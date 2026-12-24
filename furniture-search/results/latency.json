@@ -1,0 +1,37 @@
+{
+  "bm25": {
+    "p50_ms": 0.6,
+    "p95_ms": 1.1,
+    "queries": 100
+  },
+  "dense": {
+    "p50_ms": 34.9,
+    "p95_ms": 93.4,
+    "queries": 100
+  },
+  "hybrid": {
+    "p50_ms": 35.9,
+    "p95_ms": 91.6,
+    "queries": 100
+  },
+  "rerank": {
+    "p50_ms": 1371.8,
+    "p95_ms": 1566.0,
+    "queries": 40
+  },
+  "dense_ft": {
+    "p50_ms": 36.6,
+    "p95_ms": 101.9,
+    "queries": 100
+  },
+  "hybrid_ft": {
+    "p50_ms": 35.3,
+    "p95_ms": 90.7,
+    "queries": 100
+  },
+  "rerank_ft": {
+    "p50_ms": 1354.2,
+    "p95_ms": 1640.3,
+    "queries": 40
+  }
+}

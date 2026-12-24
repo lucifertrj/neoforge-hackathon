@@ -1,0 +1,9 @@
+.venv/
+.venv-gpu/
+data/
+artifacts/
+__pycache__/
+.pytest_cache/
+.venv-train/
+node_modules/
+web/dist/

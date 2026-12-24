@@ -1,0 +1,10 @@
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.14.1+cu126
+transformers==5.27.1
+onnx==1.24.0
+pandas==3.1.2
+numpy==2.5.5
+bm25s==0.3.17
+PyStemmer==3.2.1
+fastembed==0.10.0
+qdrant-client==1.21.0
