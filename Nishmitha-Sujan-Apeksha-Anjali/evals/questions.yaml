@@ -1,0 +1,215 @@
+# The 30 frozen evaluation questions. Do not tune prompts or settings against these: use evals/retrieval_dev.yaml.
+# Every quote is checked against the parsed paper by `rpa eval check`.
+# The new_paper questions rest on papers that are deliberately not in corpus/papers.yaml.
+questions:
+  # One fact, stated in one place
+  - id: F01
+    type: single_fact
+    question: What accuracy does MemGPT reach on the deep memory retrieval task when it runs on GPT-4 Turbo?
+    gold: 93.4%, against 35.3% for GPT-4 Turbo without MemGPT.
+    evidence: [{paper: "2310.08560", quote: "| GPT-4 Turbo | 35.3% | 0.359 |\n| + MemGPT | 93.4% | 0.827 |"}]
+  - id: F02
+    type: single_fact
+    question: In Generative Agents, what total importance score triggers a reflection?
+    gold: 150. Reflection runs when the importance scores of the latest events add up to more than that.
+    evidence: [{paper: "2304.03442", quote: "exceeds a threshold (150 in our implementation)"}]
+  - id: F03
+    type: single_fact
+    question: How many probing questions does MemoryBank use to test memory recall?
+    gold: "194."
+    evidence: [{paper: "2305.10250", quote: "we design 194 probing questions"}]
+  - id: F04
+    type: single_fact
+    question: What pass@1 accuracy does Reflexion report on HumanEval for Rust?
+    gold: 0.68 (68%), up from a base of 0.60.
+    evidence: [{paper: "2303.11366", quote: "| HumanEval (RS) | 0.60 | 0.68 |"}]
+  - id: F05
+    type: single_fact
+    question: How many tokens does A-MEM need per memory operation?
+    gold: About 1,200, a reduction of 85-93% against LoCoMo and MemGPT at 16,900.
+    evidence: [{paper: "2502.12110", quote: "requires approximately 1,200 tokens per memory operation"}]
+  - id: F06
+    type: single_fact
+    question: How closely does LongMemEval's automatic evaluator agree with human experts?
+    gold: More than 97% agreement.
+    evidence: [{paper: "2410.10813", quote: "achieves more than 97% agreement with human experts"}]
+  - id: F07
+    type: single_fact
+    question: What accuracy does MIRIX report on LOCOMO?
+    gold: 85.4%.
+    evidence: [{paper: "2507.07957", quote: "MIRIX attains state-of-the-art performance of 85.4%"}]
+  - id: F08
+    type: single_fact
+    question: What two components make up a workflow in Agent Workflow Memory?
+    gold: A textual description of the workflow, and a series of steps to finish it.
+    evidence: [{paper: "2409.07429", quote: "first, a textual description of the workflow d; and second, a series of steps to finish the workflow"}]
+  - id: F09
+    type: single_fact
+    question: How much faster than earlier methods does Voyager unlock key tech tree milestones?
+    gold: Up to 15.3 times faster.
+    evidence: [{paper: "2305.16291", quote: "unlocks key tech tree milestones up to 15.3× faster than prior SOTA"}]
+  - id: F10
+    type: single_fact
+    question: How many experiences does Reflexion usually keep in its long-term memory?
+    gold: 1 to 3, to stay within the model's context limit.
+    evidence: [{paper: "2303.11366", quote: "maximum number of stored experiences, Ω (usually set to 1-3)"}]
+
+  # Two or more papers have to be read against each other
+  - id: C01
+    type: comparison
+    question: How do LongMemEval and LoCoMo differ in the way they evaluate agent memory?
+    gold: >-
+      LongMemEval asks 500 human-curated questions about user-assistant chat histories and tests five abilities:
+      information extraction, multi-session reasoning, temporal reasoning, knowledge updates, abstention. An LLM judges
+      answers, and retrieval is scored with Recall@k and NDCG@k. LoCoMo builds very long conversations between two
+      agents (about 300 turns, up to 35 sessions) and has three tasks: question answering in five categories scored with
+      F1, event summarization, and multi-modal dialogue generation.
+    evidence:
+      - {paper: "2410.10813", quote: "information extraction, multi-session reasoning, temporal reasoning, knowledge updates, and abstention"}
+      - {paper: "2402.17753", quote: "question answering, event summarization, and multi-modal dialogue generation tasks"}
+  - id: C02
+    type: comparison
+    question: Which aspects of memory does MemBench measure that LongMemEval does not?
+    gold: >-
+      MemBench measures capacity and temporal efficiency besides accuracy and recall, separates factual from reflective
+      memory, and has an observation scenario besides participation. LongMemEval scores answer accuracy and retrieval
+      recall over five abilities in user-assistant chats, not efficiency or capacity as metrics.
+    evidence:
+      - {paper: "2506.21605", quote: "we offer four evaluation metrics, including accuracy, recall, capacity, and temporal efficiency"}
+      - {paper: "2410.10813", quote: "information extraction, multi-session reasoning, temporal reasoning, knowledge updates, and abstention"}
+  - id: C03
+    type: comparison
+    question: Compare the competencies that MemoryAgentBench tests with the abilities that LongMemEval tests.
+    gold: >-
+      MemoryAgentBench - accurate retrieval, test-time learning, long-range understanding, selective forgetting.
+      LongMemEval - information extraction, multi-session reasoning, temporal reasoning, knowledge updates, abstention.
+      Extraction matches accurate retrieval and knowledge updates are close to selective forgetting. Test-time learning
+      has no counterpart in LongMemEval, and abstention none in MemoryAgentBench.
+    evidence:
+      - {paper: "2507.05257", quote: "accurate retrieval, test-time learning, long-range understanding, and selective forgetting"}
+      - {paper: "2410.10813", quote: "information extraction, multi-session reasoning, temporal reasoning, knowledge updates, and abstention"}
+  - id: C04
+    type: comparison
+    question: How do MemoryBank and Generative Agents each let old memories lose influence over time?
+    gold: >-
+      MemoryBank follows the Ebbinghaus forgetting curve: memories are forgotten or reinforced with elapsed time and
+      significance. Generative Agents forgets nothing: recency is one term of the retrieval score, an exponential decay
+      (factor 0.995) over game hours since the memory was last retrieved, combined with importance and relevance.
+    evidence:
+      - {paper: "2305.10250", quote: "forget and reinforce memory based on time elapsed and the relative significance of the memory"}
+      - {paper: "2304.03442", quote: "we treat recency as an exponential decay function over the number of sandbox game hours since the memory was last retrieved"}
+  - id: C05
+    type: comparison
+    question: How do MemGPT and Zep compare on the Deep Memory Retrieval benchmark, and what does Zep's paper say about that benchmark?
+    gold: >-
+      Zep reports 94.8% against 93.4% for MemGPT. Its authors call the benchmark small and inadequate: it uses only
+      single-turn fact-retrieval questions, some ambiguous, and simple full-context approaches already do well.
+    evidence:
+      - {paper: "2501.13956", quote: "Zep demonstrates superior performance (94.8% vs 93.4%)"}
+      - {paper: "2501.13956", quote: "relies exclusively on single-turn, fact-retrieval questions that fail to assess complex memory understanding"}
+      - {paper: "2310.08560", quote: "| + MemGPT | 93.4% | 0.827 |"}
+  - id: C06
+    type: comparison
+    question: What does HippoRAG 2 change in how a query is linked to the knowledge graph, compared with the original HippoRAG?
+    gold: >-
+      HippoRAG extracts named entities from the query and links those to graph nodes. HippoRAG 2 matches the whole
+      query to triples with embeddings, filters them with an LLM (recognition memory), and adds passage nodes.
+    evidence:
+      - {paper: "2405.14831", quote: "extracts a set of salient named entities from a query which we call query named entities"}
+      - {paper: "2502.14802", quote: "we match the entire query to triples within the graph using text embeddings"}
+  - id: C07
+    type: comparison
+    question: Mem0 and A-MEM both report results on LoCoMo. Do they use the same metrics?
+    gold: >-
+      Only partly. Both report F1 and BLEU-1. Mem0 adds LLM-as-a-Judge because lexical overlap can miss factual errors;
+      A-MEM uses F1 and BLEU-1 as its primary metrics and has no LLM judge.
+    evidence:
+      - {paper: "2504.19413", quote: "we use LLM-as-a-Judge (J) as a complementary evaluation metric"}
+      - {paper: "2502.12110", quote: "we employ two primary metrics: the F1 score"}
+  - id: C08
+    type: comparison
+    question: How does what ExpeL carries over from past experience differ from what Reflexion carries over?
+    gold: >-
+      Reflexion stores verbal self-reflections on failed attempts and uses them to retry the same task. ExpeL gathers
+      experience over training tasks, extracts general insights, and carries those with successful trajectories to unseen
+      tasks attempted once.
+    evidence:
+      - {paper: "2308.10144", quote: "Unlike self-improvement methods like Reflexion"}
+      - {paper: "2303.11366", quote: "maintain their own reflective text in an episodic memory buffer to induce better decision-making in subsequent trials"}
+  - id: C09
+    type: comparison
+    question: Voyager and Agent Workflow Memory both reuse past successes. In what form does each store them?
+    gold: >-
+      Voyager stores skills as executable code in a skill library. AWM stores workflows: a text description with a series
+      of steps, induced from past trajectories and added to the agent's memory as text.
+    evidence:
+      - {paper: "2305.16291", quote: "an ever-growing skill library of executable code for storing and retrieving complex behaviors"}
+      - {paper: "2409.07429", quote: "first, a textual description of the workflow d; and second, a series of steps to finish the workflow"}
+  - id: C10
+    type: comparison
+    question: How do ReadAgent and MemGPT each cope with a document longer than the context window?
+    gold: >-
+      ReadAgent splits the text into episodes, compresses each to a gist kept in context, and looks up original passages
+      when details are needed. MemGPT treats the context as main memory and pages data in and out of external storage
+      through function calls, like an operating system.
+    evidence:
+      - {paper: "2402.09727", quote: "compress those memory episodes into short episodic memories called gist memories"}
+      - {paper: "2310.08560", quote: "paging between physical memory and disk"}
+
+  # The answer is in a paper that is not in the index
+  - id: N01
+    type: new_paper
+    question: Which operations does the Memory Manager in Memory-R1 learn to perform, and how is it trained?
+    gold: ADD, UPDATE, DELETE and NOOP, trained with outcome-driven reinforcement learning (PPO and GRPO).
+    evidence: [{paper: "2508.19828", quote: "structured operations, including ADD, UPDATE, DELETE, and NOOP"}]
+  - id: N02
+    type: new_paper
+    question: How much does MEM1-7B reduce memory usage compared with Qwen2.5-14B-Instruct?
+    gold: By 3.7 times, with 3.5 times better performance, on a 16-objective multi-hop question answering task.
+    evidence: [{paper: "2506.15841", quote: "improves performance by 3.5× while reducing memory usage by 3.7× compared to Qwen2.5-14B-Instruct"}]
+  - id: N03
+    type: new_paper
+    question: How does MemAgent split its 8K context window between query, text chunk, memory and output?
+    gold: 1024 tokens for the query, 5000 for the context chunk, 1024 for the memory, 1024 for the output, the rest for the chat template.
+    evidence: [{paper: "2507.02259", quote: "1024 tokens for the query, 5000 tokens for the context chunk, 1024 tokens for the memory, and 1024 tokens for the output"}]
+  - id: N04
+    type: new_paper
+    question: What is a MemCube in MemOS?
+    gold: >-
+      The basic memory unit of MemOS. It gives parametric, activation and plaintext memory one structure, holding a
+      semantic payload and structured metadata for scheduling, access control and lifecycle governance.
+    evidence: [{paper: "2505.22101", quote: "encapsulating both a semantic payload and structured metadata"}]
+  - id: N05
+    type: new_paper
+    question: What does each memory item in ReasoningBank contain, and does it learn from failures?
+    gold: A title, a description and content. Yes, items come from both successful and failed trajectories.
+    evidence:
+      - {paper: "2509.25140", quote: "structured memory items with a title, description, and content"}
+      - {paper: "2509.25140", quote: "constructs new ones from both successful and failed trajectories"}
+  - id: N06
+    type: new_paper
+    question: What is context collapse, as described in the Agentic Context Engineering (ACE) paper?
+    gold: Iterative rewriting of a context by an LLM wears away its detail, leaving short, less informative summaries and a sharp drop in performance.
+    evidence: [{paper: "2510.04618", quote: "context collapse, where iterative rewriting erodes details over time"}]
+  - id: N07
+    type: new_paper
+    question: What are the three memory stages in LightMem, and which model of human memory are they based on?
+    gold: Sensory memory, topic-aware short-term memory, and long-term memory with sleep-time update, after the Atkinson-Shiffrin model.
+    evidence: [{paper: "2510.18866", quote: "Inspired by the Atkinson-Shiffrin model of human memory, LightMem organizes memory into three complementary stages"}]
+  - id: N08
+    type: new_paper
+    question: In Evo-Memory, what is the difference between ExpRAG and ReMem?
+    gold: ExpRAG is a baseline that retrieves and uses prior experience. ReMem is a pipeline of acting, thinking and refining memory that joins reasoning, actions and memory updates.
+    evidence:
+      - {paper: "2511.20857", quote: "we provide a baseline method, ExpRAG, for retrieving and utilizing prior experience"}
+      - {paper: "2511.20857", quote: "propose ReMem, an action-think-memory refine pipeline"}
+  - id: N09
+    type: new_paper
+    question: Has anyone shown that an attacker can poison an LLM agent's memory bank only by sending it queries? How often does it succeed?
+    gold: Yes, MINJA. It injects malicious records with an average success rate of 98.2%, and the attack itself succeeds 76.8% of the time.
+    evidence: [{paper: "2503.03704", quote: "MINJA achieves a high average success rate of 98.2% for injecting malicious records into the memory"}]
+  - id: N10
+    type: new_paper
+    question: What two forms of procedural memory does Memp distill from an agent's past trajectories?
+    gold: Fine-grained, step-by-step instructions and higher-level, script-like abstractions.
+    evidence: [{paper: "2508.06433", quote: "step-by-step instructions and higherlevel, script-like abstractions"}]

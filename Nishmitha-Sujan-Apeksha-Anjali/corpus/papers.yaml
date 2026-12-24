@@ -1,0 +1,29 @@
+# The local index: 25 papers on memory for LLM agents.
+# PDFs are downloaded from arXiv at ingest time and never committed.
+topic: memory for LLM agents
+papers:
+  - {id: "2303.11366", short: Reflexion, year: 2023, title: "Reflexion: Language Agents with Verbal Reinforcement Learning"}
+  - {id: "2304.03442", short: Generative Agents, year: 2023, title: "Generative Agents: Interactive Simulacra of Human Behavior"}
+  - {id: "2305.10250", short: MemoryBank, year: 2023, title: "MemoryBank: Enhancing Large Language Models with Long-Term Memory"}
+  - {id: "2305.16291", short: Voyager, year: 2023, title: "Voyager: An Open-Ended Embodied Agent with Large Language Models"}
+  - {id: "2308.10144", short: ExpeL, year: 2023, title: "ExpeL: LLM Agents Are Experiential Learners"}
+  - {id: "2309.02427", short: CoALA, year: 2023, title: "Cognitive Architectures for Language Agents"}
+  - {id: "2310.08560", short: MemGPT, year: 2023, title: "MemGPT: Towards LLMs as Operating Systems"}
+  - {id: "2311.08719", short: TiM, year: 2023, title: "Think-in-Memory: Recalling and Post-thinking Enable LLMs with Long-Term Memory"}
+  - {id: "2402.09727", short: ReadAgent, year: 2024, title: "A Human-Inspired Reading Agent with Gist Memory of Very Long Contexts"}
+  - {id: "2402.17753", short: LoCoMo, year: 2024, title: "Evaluating Very Long-Term Conversational Memory of LLM Agents"}
+  - {id: "2404.00573", short: Human-like Recall, year: 2024, title: "\"My agent understands me better\": Integrating Dynamic Human-like Memory Recall and Consolidation in LLM-Based Agents"}
+  - {id: "2404.13501", short: Memory Mechanism Survey, year: 2024, title: "A Survey on the Memory Mechanism of Large Language Model based Agents"}
+  - {id: "2405.14831", short: HippoRAG, year: 2024, title: "HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models"}
+  - {id: "2409.07429", short: AWM, year: 2024, title: "Agent Workflow Memory"}
+  - {id: "2410.10813", short: LongMemEval, year: 2024, title: "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory"}
+  - {id: "2412.15266", short: Structural Memory, year: 2024, title: "On the Structural Memory of LLM Agents"}
+  - {id: "2501.13956", short: Zep, year: 2025, title: "Zep: A Temporal Knowledge Graph Architecture for Agent Memory"}
+  - {id: "2502.06975", short: Episodic Memory Position, year: 2025, title: "Position: Episodic Memory is the Missing Piece for Long-Term LLM Agents"}
+  - {id: "2502.12110", short: A-Mem, year: 2025, title: "A-Mem: Agentic Memory for LLM Agents"}
+  - {id: "2502.14802", short: HippoRAG 2, year: 2025, title: "From RAG to Memory: Non-Parametric Continual Learning for Large Language Models"}
+  - {id: "2503.21760", short: MemInsight, year: 2025, title: "MemInsight: Autonomous Memory Augmentation for LLM Agents"}
+  - {id: "2504.19413", short: Mem0, year: 2025, title: "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory"}
+  - {id: "2506.21605", short: MemBench, year: 2025, title: "MemBench: Towards More Comprehensive Evaluation on the Memory of LLM-based Agents"}
+  - {id: "2507.05257", short: MemoryAgentBench, year: 2025, title: "Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions"}
+  - {id: "2507.07957", short: MIRIX, year: 2025, title: "MIRIX: Multi-Agent Memory System for LLM-Based Agents"}

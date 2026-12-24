@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+.env
+# Papers are under their authors' licences: keep the manifest, never the PDFs or parsed text.
+/data/
+/runs/
+/eval_runs/
+node_modules/
