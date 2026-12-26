@@ -52,6 +52,11 @@ class Settings:
     manifest: Path = ROOT / "data" / "corpus.json"
 
     @property
+    def bundled_metadata(self) -> Path:
+        """Titles, abstracts and versions of the library papers, shipped with the project."""
+        return self.manifest.parent / "arxiv_metadata.json"
+
+    @property
     def pdf_dir(self) -> Path:
         return self.data_dir / "pdfs"
 

@@ -11,7 +11,8 @@ from .config import Settings
 def main() -> int:
     parser = argparse.ArgumentParser(prog="cite_scout")
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("ingest", help="download, parse and index the paper library")
+    build = sub.add_parser("ingest", help="download, parse and index the paper library")
+    build.add_argument("--allow-missing", action="store_true", help="build the index even if some papers fail")
     sub.add_parser("check", help="test the model connection and look for an index")
     ask = sub.add_parser("ask", help="answer one question")
     ask.add_argument("question")
@@ -23,7 +24,7 @@ def main() -> int:
     try:
         if args.command == "ingest":
             from .library import ingest
-            ingest(s)
+            ingest(s, allow_missing=args.allow_missing)
         elif args.command == "check":
             from .llm import LLM
             reply = LLM(s).chat([{"role": "user", "content": "Reply with the word ready."}])

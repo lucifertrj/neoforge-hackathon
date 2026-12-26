@@ -63,9 +63,16 @@ class ArxivClient:
                 finally:
                     self._last = time.monotonic()
                 if attempt < tries - 1:
-                    time.sleep(self.s.arxiv_delay * 2 ** attempt)
+                    pause = self.s.arxiv_delay * 2 ** attempt
+                    if problem == "HTTP 429":  # too many requests: arXiv wants a longer break
+                        asked = r.headers.get("Retry-After", "")
+                        pause = min(60, int(asked) if asked.isdigit() else pause * 4)
+                        print(f"arXiv is busy. Trying again in {pause:.0f} s ...", flush=True)
+                    time.sleep(pause)
         finally:
             self.network_seconds += time.perf_counter() - start
+        if problem == "HTTP 429":
+            problem = "arXiv is limiting requests right now. Wait 15 minutes and try again"
         raise ArxivError(f"{url}: {problem}")
 
     def _query(self, params: dict) -> list[Paper]:

@@ -14,7 +14,7 @@ from cite_scout.config import Settings
 from cite_scout.graph import GraphQuery, parse_query, run_query
 from cite_scout.guardrails import check_answer
 from cite_scout.index import BM25, rrf
-from cite_scout.library import find_papers, load_manifest
+from cite_scout.library import find_papers, library_records, load_manifest
 from cite_scout.llm import LLM, LLMError, parse_json
 from cite_scout.models import Evidence, Paper
 from cite_scout.systems.guarded import unknown_names
@@ -215,3 +215,24 @@ def test_quick_sample_is_balanced():
 
 def test_thousands_separators_do_not_matter():
     assert contains("about 1,792 billion tokens", "1792 billion") and contains("2294 tasks", "2,294")
+
+
+def test_setup_uses_the_bundled_metadata():
+    class NoNetwork:
+        def by_ids(self, ids):
+            raise AssertionError("setup must not call the arXiv API")
+    ids = [p.paper_id for p in LIBRARY]
+    records = {p.paper_id: p for p in library_records(Settings(), NoNetwork(), ids)}
+    assert all(records[i].version and records[i].abstract for i in ids)
+
+
+def test_client_waits_and_recovers_after_429(monkeypatch, settings):
+    pauses, replies = [], [429, 200]
+
+    class Reply:
+        def __init__(self, code):
+            self.status_code, self.ok, self.headers = code, code == 200, {"Retry-After": "20"}
+    client = ArxivClient(settings)
+    monkeypatch.setattr("time.sleep", pauses.append)
+    monkeypatch.setattr(client._session, "get", lambda *a, **k: Reply(replies.pop(0)))
+    assert client._get("https://example.org").ok and 20 in pauses

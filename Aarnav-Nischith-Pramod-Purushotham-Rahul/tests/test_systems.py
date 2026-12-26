@@ -1,6 +1,7 @@
 import json
 from dataclasses import replace
 
+import pytest
 from conftest import ALPHA, BETA, GAMMA, NEW, FakeArxiv
 from evals import run
 from evals.report import score
@@ -24,7 +25,9 @@ def test_ingest_skips_finished_files_and_reports_wrong_ids(ctx, settings):
     arxiv, lines = FakeArxiv(settings), []
     settings.manifest.write_text(json.dumps([
         {"paper_id": ALPHA.paper_id, "title": ALPHA.title}, {"paper_id": BETA.paper_id, "title": "Protein folding"}]))
-    ingest(settings, arxiv, log=lines.append)
+    with pytest.raises(RuntimeError, match="1 of 2 papers are ready"):
+        ingest(settings, arxiv, log=lines.append)
+    ingest(settings, arxiv, log=lines.append, allow_missing=True)
     assert arxiv.downloads == 0
     assert any(line.startswith(f"FAILED {BETA.paper_id}: expected") for line in lines)
 
@@ -146,3 +149,15 @@ def test_runner_finishes_one_system_before_the_next(ctx, settings, monkeypatch, 
     ctx.llm.script = ["ready"]
     run.main()
     assert order == [("c", "m01"), ("c", "m02"), ("d", "m01"), ("d", "m02")]
+
+
+def test_ingest_stops_at_once_when_arxiv_limits_requests(settings, monkeypatch):
+    arxiv, asked = FakeArxiv(settings), []
+
+    def refuse(paper):
+        asked.append(paper.paper_id)
+        raise ArxivError("arXiv is limiting requests right now")
+    monkeypatch.setattr(arxiv, "download", refuse)
+    with pytest.raises(RuntimeError, match="0 of 3 papers are ready"):
+        ingest(settings, arxiv, log=lambda *_: None)
+    assert len(asked) == 1

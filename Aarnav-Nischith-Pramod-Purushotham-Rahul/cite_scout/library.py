@@ -65,13 +65,22 @@ def parse_cached(s: Settings, arxiv: ArxivClient, paper: Paper) -> ParsedPaper:
     return parsed
 
 
-def ingest(s: Settings, arxiv: ArxivClient | None = None, log=print) -> None:
+def library_records(s: Settings, arxiv: ArxivClient, ids: list[str]) -> list[Paper]:
+    """Metadata from the bundled file, so setup does not depend on the arXiv search API."""
+    if s.bundled_metadata.exists():
+        records = [Paper(**p) for p in json.loads(s.bundled_metadata.read_text(encoding="utf-8"))]
+        if set(ids) <= {p.paper_id for p in records}:
+            return records
+    return arxiv.by_ids(ids)
+
+
+def ingest(s: Settings, arxiv: ArxivClient | None = None, log=print, allow_missing: bool = False) -> None:
     """Fetch, parse, chunk and index the manifest. Safe to rerun: finished files are kept."""
     from .graph import CitationGraph
 
     arxiv = arxiv or ArxivClient(s)
     wanted = load_manifest(s)
-    live = {p.paper_id: p for p in arxiv.by_ids([p.paper_id for p in wanted])}
+    live = {p.paper_id: p for p in library_records(s, arxiv, [p.paper_id for p in wanted])}
     papers: list[Paper] = []
     parsed: list[ParsedPaper] = []
     failed: list[str] = []
@@ -89,13 +98,18 @@ def ingest(s: Settings, arxiv: ArxivClient | None = None, log=print) -> None:
             doc = parse_cached(s, arxiv, got)
         except (ArxivError, ValueError, RuntimeError) as e:
             failed.append(f"{want.paper_id}: {e}")
+            if "limiting requests" in str(e):  # asking for the rest would only prolong the block
+                raise RuntimeError(f"{len(parsed)} of {len(wanted)} papers are ready. {e}. "
+                                   "Finished papers are kept.") from None
             continue
         papers.append(got)
         parsed.append(doc)
         log(f"[{i}/{len(wanted)}] {got.paper_id} {got.title[:60]} "
             f"({len(doc.sections)} sections, {doc.parser})")
-    if not parsed:
-        raise RuntimeError("Nothing was ingested:\n" + "\n".join(failed))
+    if failed and (not parsed or not allow_missing):
+        # Stop before indexing, or a half-filled library would pass for a finished one.
+        raise RuntimeError(f"{len(parsed)} of {len(wanted)} papers are ready. Missing:\n" + "\n".join(failed)
+                           + "\nRun the same command again. Finished papers are kept.")
     s.data_dir.mkdir(parents=True, exist_ok=True)
     s.metadata_path.write_text(json.dumps([asdict(p) for p in papers], indent=1), encoding="utf-8")
     chunks = [c for doc in parsed for c in chunk_paper(doc, s.chunk_words, s.chunk_overlap)]
