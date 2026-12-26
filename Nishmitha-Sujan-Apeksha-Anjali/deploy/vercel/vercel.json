@@ -1,0 +1,1 @@
+{"outputDirectory":"public","functions":{"api/index.py":{"includeFiles":"data/**","maxDuration":60}},"rewrites":[{"source":"/readyz","destination":"/api/index"},{"source":"/v1/:path*","destination":"/api/index"}]}
