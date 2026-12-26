@@ -29,7 +29,7 @@ _STATUS = {
 
 @app.command()
 def ingest(
-    workers: Annotated[int, typer.Option(help="Papers to parse at once; each needs about 3 GB of memory.")] = 1,
+    workers: Annotated[int, typer.Option(min=1, help="Papers to parse at once; each needs about 3 GB of memory.")] = 1,
     only: Annotated[list[str] | None, typer.Option(help="Just these arXiv IDs.")] = None,
 ) -> None:
     """Download, parse and index the papers in the corpus file."""
@@ -38,6 +38,8 @@ def ingest(
 
     settings = get_settings()
     papers = [p for p in load_manifest(settings.corpus_file) if not only or p.paper_id in only]
+    if only and (missing := set(only) - {p.paper_id for p in papers}):
+        raise typer.BadParameter(f"Unknown paper IDs: {', '.join(sorted(missing))}")
     good, bad = [], 0
     for n, (paper, problem) in enumerate(parse_all(settings, papers, workers), 1):
         bad += bool(problem)
@@ -45,6 +47,9 @@ def ingest(
         console.print(f"{n}/{len(papers)} {escape(paper.label)}: {outcome}")
         if not problem:
             good.append(paper)
+    if not good:
+        console.print("[red]No papers were parsed. The existing index was left untouched.[/]")
+        raise typer.Exit(1)
     total = index_all(settings, good, lambda p, n: console.print(f"indexed {escape(p.label)}: {n} passages"))
     console.print(f"The index holds {total} passages." + (f" [red]{bad} papers failed.[/]" if bad else ""))
     raise typer.Exit(1 if bad else 0)
@@ -108,7 +113,8 @@ def serve(host: str = "127.0.0.1", port: int = 8000) -> None:
         raise typer.Exit(2)
     logging.basicConfig(level=logging.WARNING, format="%(message)s")
     logging.getLogger("rpa").setLevel(logging.INFO)
-    uvicorn.run(create_app(), host=host, port=port)
+    # Access logs include query strings, which may contain private paper quotes.
+    uvicorn.run(create_app(), host=host, port=port, access_log=False)
 
 
 def describe(s: Step) -> str:

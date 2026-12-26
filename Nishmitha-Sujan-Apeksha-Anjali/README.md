@@ -1,176 +1,232 @@
-# RPA: a research paper assistant that decides where to look
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
+  <img src="docs/assets/logo-light.svg" alt="CiteFold" width="330">
+</picture>
+
+### Ask a paper. Get the page.
+
+Ask a question about research papers. CiteFold decides where to look, answers with quotes,<br>
+and marks each quote on the original PDF page.
+
+[![CI](https://github.com/BSujanK/CiteFold/actions/workflows/ci.yml/badge.svg)](https://github.com/BSujanK/CiteFold/actions/workflows/ci.yml)
+[![Python 3.12 | 3.13](https://img.shields.io/badge/python-3.12%20%7C%203.13-3776ab?logo=python&logoColor=white)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-ff5924)](LICENSE)
+[![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+
+**[Try it live](https://citefold.vercel.app/)** &nbsp;·&nbsp;
+[Quick start](#quick-start) &nbsp;·&nbsp;
+[How it works](#how-it-works) &nbsp;·&nbsp;
+[Results](#results) &nbsp;·&nbsp;
+[Guide](docs/GUIDE.md)
+
+<a href="https://citefold.vercel.app/#example"><img src="docs/assets/demo.gif" alt="The live demo: asking how MemGPT manages its own memory, then the matching lines highlighted on page 3 of the paper" width="100%"></a>
+
+<sub>The demo on the <a href="https://citefold.vercel.app/#example">live site</a>. No sign-in or key needed to watch it.</sub>
+
+</div>
 
 **Team:** Nishmitha Vijay, B Sujan Kumar, Apeksha Sanjay Hudali and Anjali
 
-**Source:** https://github.com/BSujanK/RPA
+**Source:** https://github.com/BSujanK/CiteFold
 
-Ask a question about a set of papers. RPA searches its own index, opens a specific section, or looks for new papers on
-arXiv, and answers with references. Every reference carries words copied from the paper, and code checks that those
-words are really there before you see the answer.
+A chatbot can give you a citation that looks right and isn't. CiteFold only calls an answer *answered* when every quote
+in it has been found, word for word, in the passage it cites. Then it opens the page so you can read around the quote.
 
-The included collection is 25 arXiv papers on memory for LLM agents.
+## Highlights
 
-## Results so far
+- **Every quote is checked in code.** A quote that isn't in the source is marked, and the answer is downgraded.
+- **You see the real page.** Click a quote and the PDF opens with those lines highlighted.
+- **It chooses where to look.** An agent can search the index, read a whole section, or search arXiv for papers you don't
+  have, within limits on steps, time and cost.
+- **It works without an API key.** Local search returns matching passages with page links. Connect Gemini, Groq or Claude
+  for written answers.
+- **It is measured against plain RAG.** 30 questions, the same search and the same model for both. [See the results](#results).
+- **Every run leaves a trace.** Each step is recorded with its tokens, seconds and cost.
 
-On 24 December 2026 all 30 test questions ran on Gemini 3.5 Flash-Lite, through plain RAG and through the agent. The
-figures are medians for one question; cost is the list price.
+## Quick start
 
-| Question type | System | Gave an answer | Seconds | Tokens | Cost |
-| --- | --- | --- | --- | --- | --- |
-| Single fact | Plain RAG | 10/10 | 2.2 | 4,171 | $0.0026 |
-| | Agent | 10/10 | 7.6 | 15,392 | $0.0057 |
-| Comparison | Plain RAG | 10/10 | 6.7 | 5,361 | $0.0055 |
-| | Agent | 10/10, one partial | 10.4 | 32,730 | $0.0134 |
-| Needs a new paper | Plain RAG | 0/10 | 2.0 | 4,062 | $0.0022 |
-| | Agent | 8/10 | 52.6 | 37,713 | $0.0118 |
-
-**Giving an answer is not the same as being right.** The answers are being scored by hand, without showing which system
-wrote them. Until that is done, this does not say which questions justify the agent's extra calls. Plain RAG cannot
-reach papers outside its index, so its 0/10 there is expected.
-
-Also measured: [how well search finds things](docs/RETRIEVAL.md) and [how well PDFs are read](docs/PARSING_QA.md).
-
-## Start
-
-You need Python 3.12 or 3.13, [uv](https://docs.astral.sh/uv/), about 5 GB of disk, and a [Gemini API key](https://aistudio.google.com/apikey). A Claude
-key works too.
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/), Python 3.12 or 3.13, and about 3 GB of disk. No API key.
 
 ```bash
-uv sync
-cp .env.example .env   # then put your key after GEMINI_API_KEY=
+git clone https://github.com/BSujanK/CiteFold.git
+cd CiteFold
+uv sync --locked
+```
+
+Create a file named `.env` in that folder with these two lines:
+
+```dotenv
+RPA_PLAIN_PDF=true
+RPA_LOCAL_ONLY=true
+```
+
+Download and index the 25 papers. This took about three minutes on a clean 4-core Linux machine, and you only do it once.
+
+```bash
 uv run rpa ingest
+```
+
+Start the app and open [localhost:8000](http://127.0.0.1:8000).
+
+```bash
+uv run rpa serve
+```
+
+The command-line tool is called `rpa`, short for *research paper assistant*, the project's first name.
+
+### Turn on written answers
+
+In `.env`, replace `RPA_LOCAL_ONLY=true` with `RPA_DEFAULT_LOCAL=true` and restart. The app then lets you sign in with your own
+[Gemini](https://aistudio.google.com/apikey) or [Groq](https://console.groq.com/keys) key. The key is held in the server's memory for
+that session and is not written to disk.
+
+To use the command line instead, put the key in `.env` as `GEMINI_API_KEY` and ask:
+
+```bash
 uv run rpa ask "How do LongMemEval and LoCoMo differ in the way they evaluate agent memory?"
 ```
 
-`ingest` downloads and parses the papers once, at roughly 3 seconds a page. With 16 GB of memory, `--workers 3` is
-faster. After that:
+[The guide](docs/GUIDE.md) covers Docker, the Docling reader, and using your own papers.
 
-| Command | What it does |
+### What each version can do
+
+| | Written answers | Searches arXiv | Search method |
+| --- | :---: | :---: | --- |
+| [Live demo](https://citefold.vercel.app/), no key | No | No | Keywords |
+| Live demo, with your key | Yes | No | Keywords |
+| On your machine, no key | No | No | Meaning and keywords |
+| On your machine, with a key | Yes | Yes | Meaning and keywords |
+
+The agent described below runs in the full version, on your machine or your server. The live demo makes one search and,
+if you connect a model, one model call.
+
+## How it works
+
+```mermaid
+flowchart LR
+    Q([Question]) --> R{Router}
+    R -->|easy| P[Plain RAG<br/>one search, one answer]
+    R -->|hard| A[Agent]
+    P -->|not found| A
+    A <--> T1[Search the index]
+    A <--> T2[Read a section]
+    A <--> T3[Search arXiv]
+    P --> V[Check every quote<br/>against its source]
+    A --> V
+    V --> O([Answer, with<br/>highlighted pages])
+```
+
+1. **Reading.** [Docling](https://github.com/docling-project/docling) turns each PDF into sections, paragraphs and tables. A lighter
+   reader, used in the quick start, takes the text page by page.
+2. **Searching.** [Qdrant](https://github.com/qdrant/qdrant) combines search by meaning with search by keyword.
+3. **Deciding.** The router sends easy questions to plain RAG. The agent, built with [LangGraph](https://github.com/langchain-ai/langgraph),
+   handles the rest. It grades its first results and rewrites a weak search once.
+4. **Checking.** Code compares each quote with its source. The model gets one chance to fix a bad quote.
+
+By default the agent stops after 5 tool calls, 240 seconds or $0.75, whichever comes first, and answers from what it has.
+
+| Part | Code |
 | --- | --- |
-| `rpa ask "..." --mode rag` | Answer with plain RAG. Also `agent`, or `auto` (the default), which picks. |
-| `rpa trace last` | Every step of the last run, with tokens and cost |
-| `rpa serve` | Web page and API at http://127.0.0.1:8000 |
-| `rpa inspect 2310.08560` | Each PDF page beside the text taken from it |
+| Reading PDFs | [`parsing.py`](src/rpa/parsing.py), [`structure.py`](src/rpa/structure.py), [`plain_pdf.py`](src/rpa/plain_pdf.py) |
+| Search | [`index.py`](src/rpa/index.py), [`embed.py`](src/rpa/embed.py) |
+| Plain RAG, agent and router | [`baseline.py`](src/rpa/baseline.py), [`agent.py`](src/rpa/agent.py), [`router.py`](src/rpa/router.py) |
+| The agent's tools | [`tools.py`](src/rpa/tools.py), [`arxiv.py`](src/rpa/arxiv.py) |
+| Passages without a model | [`local.py`](src/rpa/local.py) |
+| Quote check and page highlights | [`answer.py`](src/rpa/answer.py), [`pages.py`](src/rpa/pages.py) |
+| Models | [`gemini.py`](src/rpa/gemini.py), [`groq.py`](src/rpa/groq.py), [`llm.py`](src/rpa/llm.py) |
+| Server and web page | [`api.py`](src/rpa/api.py), [`web/`](web/src) |
+| Live demo | [`deploy/vercel/`](deploy/vercel) |
 
-To use other papers, edit `corpus/papers.yaml` and run `rpa ingest` again. Every setting in
-[`config.py`](src/rpa/config.py) can be changed with an `RPA_` variable or in `.env`.
+The [design record](docs/PLAN.md) gives the reasons behind these choices.
 
-## How it answers
+## Results
 
-**Plain RAG:** one search, one answer.
+### Does the agent beat plain RAG?
 
-**The agent** chooses its own steps, built with LangGraph:
+All 30 test questions ran through both systems on Gemini 3.5 Flash-Lite on 24 December 2026. The figures are medians for
+one question.
 
-| Tool | Use |
-| --- | --- |
-| `search_index(query)` | Find passages in the 25 papers |
-| `read_section(paper_id, section)` | Read a whole section of a paper |
-| `search_arxiv(query)` | Find papers that are not in the index. It can then open one, which takes about a minute the first time. |
+| Question type | System | Gave an answer | Time | Tokens | List price |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Single fact | Plain RAG | 10/10 | 2.2 s | 4,171 | $0.0026 |
+| | Agent | 10/10 | 7.6 s | 15,392 | $0.0057 |
+| Comparison | Plain RAG | 10/10 | 6.7 s | 5,361 | $0.0055 |
+| | Agent | 10/10 | 10.4 s | 32,730 | $0.0134 |
+| Needs a new paper | Plain RAG | 0/10 | 2.0 s | 4,062 | $0.0022 |
+| | Agent | 8/10 | 52.6 s | 37,713 | $0.0118 |
 
-It grades what a search returned and rewrites the query once if the result is weak. It stops after 5 tool calls, 240
-seconds, or $0.75, then answers from what it has.
+> [!IMPORTANT]
+> **Giving an answer is not the same as being right.** The answers have not been scored by hand yet, so this table does not
+> show which system is more accurate.
 
-**The router** (`auto`) sends easy questions to plain RAG and the rest to the agent. If plain RAG cannot answer, the
-agent takes over from what was already found.
+What it does show:
 
-### What the status means
+- For single facts and comparisons, both systems answered everything, and the agent used 4 to 6 times the tokens. It has
+  to win on quality to be worth that. Scoring will tell.
+- For papers outside the index, only the agent can answer, because plain RAG has no way to reach them.
 
-| Status | Meaning |
-| --- | --- |
-| `answered` | Every quote was found word for word in the passage it cites |
-| `partial` | Something is missing or could not be supported. Bad quotes are marked. |
-| `not_found` | The papers do not cover it |
-| `unsupported` | No quote could be verified. Do not rely on it. |
+The [questions](evals/questions.yaml), [answers and traces](https://github.com/BSujanK/CiteFold/tree/main/evals/results/2026-12-24-gemini-3.5-flash-lite/) are in this repository.
+[How to score them](docs/GUIDE.md#evaluation).
 
-### The web page
+### How well does search find things?
 
-The map on the right has one cell for each page of each paper. While a question is being answered, a route is drawn
-through the pages that were read, and the pages that were quoted turn yellow. Choose a quote to see the real page with
-the words marked on it, or any cell to read that page. Type `@` to pick a paper by name.
+Each of 36 facts was looked up twice, once in the paper's own words and once in plain language. A lookup counts as found when
+the fact is in the top 8 passages.
 
-## What to be careful about
+| Method | Found | Time |
+| --- | ---: | ---: |
+| By meaning only | 43/72 | 32 ms |
+| By keyword only | 46/72 | 5 ms |
+| **Both combined, used here** | **54/72** | **29 ms** |
+| Both, then reranked | 53/72 | about 800 ms |
 
-- A verified quote proves that the words are in the paper. It does not prove that the sentence citing them is right.
-- Numbers from tables need checking against the PDF. Rows that were parsed together or lost their label are
-  detected and flagged, but a wrong label is not. [Details](docs/PARSING_QA.md).
-- arXiv sometimes refuses searches from shared cloud addresses. RPA waits and retries, then says that new papers could
-  not be checked.
-- Traces in `runs/` hold questions and passages from papers. The Docker setup deletes them after 30 days; otherwise they
-  are kept until you set `RPA_TRACE_DAYS`.
-- API keys are shared secrets. The spending limit covers the whole server, not each key.
-- Run one copy of the server. The arXiv request limit and the daily spending limit are kept inside one process.
+CiteFold uses the top 12 passages, which finds 59 of 72. [The full study](docs/RETRIEVAL.md) used the Docling index.
 
-## Evaluation
+## Limitations
 
-[`evals/questions.yaml`](evals/questions.yaml) holds 10 single-fact questions, 10 comparisons, and 10 that need a paper
-outside the index. Each has a gold answer and quotes that are checked against the papers.
+- **A real quote can still be used to support a wrong claim.** Read the lines around it before you rely on an answer.
+- **Check numbers from tables against the PDF.** Merged rows are detected and flagged, but a wrong row label is not.
+  [What was found](docs/PARSING_QA.md).
+- **Without a model you get passages, not answers.** Questions that name a paper and a specific term work best. Comparisons are weak.
+- Formulas and text inside figures are not read reliably.
+- arXiv sometimes refuses searches from shared cloud addresses. CiteFold retries, then tells you that it could not check.
+- Run one copy of the server. Spending limits and sessions are kept in one process.
 
-```bash
-uv run rpa eval run eval_runs/first
-uv run rpa eval score eval_runs/first
-uv run rpa eval traces eval_runs/first
-uv run rpa eval report eval_runs/first
-```
+## Privacy
 
-1. **run** answers all 30 with plain RAG, with the agent, and with no papers at all, which shows what the model already
-   knew. It asks before spending: at most about $45 with the default limits. If it stops, run it again to continue.
-2. **score** shows each answer beside the gold one, without saying which system wrote it. You give 0, 1 or 2.
-3. **traces** shows the agent's steps, and you say whether its choice of tools was sensible.
-4. **report** gives quality, tokens, seconds and cost for each question type, says which types justify the agent, and
-   works out what routing would have saved.
+Without a key, questions stay on the server you use: yours, or the live demo's. With one, the provider you choose receives
+your question and the passages found for it, and the agent may send search terms to arXiv. Your own server also keeps traces of questions and answers in `runs/`.
+[Details and retention settings](docs/GUIDE.md#privacy-and-deployment).
 
-The rule was fixed in advance: the agent is worth it for a question type if it wins more questions than it loses there.
-Ten questions a type is few, so the report shows intervals. The questions were written by Claude while building this;
-check the gold answers as you score.
+## Contributing
 
-The order of the two systems is mixed from question to question, so neither always gets the colder start.
+[Open an issue](https://github.com/BSujanK/CiteFold/issues) for a bug or a wrong answer. For a wrong answer, include the question and the
+page where the right answer is. Leave out API keys and anything private.
 
-## Running it as a service
+Before you send a pull request, run the checks that CI runs. They need no network, key or papers.
 
 ```bash
-cp .env.example .env   # then fill in GEMINI_API_KEY and RPA_API_KEYS
-docker compose run --rm app ingest
-docker compose up -d
+uv run ruff check && uv run ruff format --check && uv run mypy && uv run pytest
 ```
-
-This runs a Qdrant server and the app, which listens on this machine only. Put a TLS proxy in front before opening it
-to others. The app stops taking questions once it has spent $20 in a day (`RPA_DAILY_BUDGET_USD`). It logs one JSON line
-per question with the status, time, tokens and cost, but never the question itself.
-
-```bash
-curl http://127.0.0.1:8000/v1/ask -H "Authorization: Bearer $RPA_API_KEYS" -H "Content-Type: application/json" \
-  -d '{"question": "What is MemGPT?", "mode": "auto"}'
-```
-
-`/v1/ask/stream` sends each step as it happens, `/v1/runs/{id}` returns a trace, `/healthz` and `/readyz` are for
-monitoring, and `/docs` describes the rest.
-
-**About the model.** The name in `RPA_MODEL` decides which API is used. The default, `gemini-helium`, needs
-`GEMINI_API_KEY` and has a free tier. Free keys allow few requests a minute and a day: RPA waits when the minute is
-full, keeps that wait out of the reported seconds, and stops with a message when the day is used up. Google may use what
-you send on the free tier to improve its products. For Claude, set `RPA_MODEL=claude-opus-5-6` and `ANTHROPIC_API_KEY`.
-That model needs 30-day data retention; without it, use `claude-opus-5-5`. If a safety filter declines a request to
-Claude, Anthropic retries it on another Claude model. The dollar figures are list prices, also when a free key was used.
-
-## Development
-
-```bash
-uv run pytest && uv run ruff check && uv run ruff format --check && uv run mypy
-```
-
-The web page is in `web/` (React, TypeScript, Vite). Its built files are kept in `src/rpa/static`, so running RPA does
-not need Node. After changing it, build it and commit both. `npm run dev` works against a running `rpa serve`.
 
 ```bash
 cd web && npm ci && npm test && npm run build
 ```
 
-The tests need no network, API key, or papers. [`docs/PLAN.md`](docs/PLAN.md) records the design and why it was chosen.
+The second command also rebuilds `src/rpa/static`. Commit it with any change to `web/`.
 
-## Data and terms
+## Credits
 
-RPA keeps to the [arXiv API terms](https://info.arxiv.org/help/api/tou.html): one connection, at least 3 seconds
-between requests, and cached results. Papers belong to their authors, so PDFs and their text stay in `data/`, which is
-never committed.
+Made by Nishmitha Vijay, B Sujan Kumar, Apeksha Sanjay Hudali and Anjali.
 
-Thank you to arXiv for use of its open access interoperability.
+The papers belong to their authors; [see the list](corpus/papers.yaml). The demo shows
+[MemGPT](https://arxiv.org/abs/2310.08560) by Charles Packer and co-authors, used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with highlights added. Thank you to arXiv for use of its open access
+interoperability.
+
+## License
+
+CiteFold's code is under the [MIT License](LICENSE). That does not cover the papers, or the fonts and libraries in the web page, which
+keep [their own licences](web/public/licenses.txt).

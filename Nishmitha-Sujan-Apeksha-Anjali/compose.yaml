@@ -17,6 +17,11 @@ services:
   app:
     build: .
     image: rpa
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     depends_on:
       qdrant:
         condition: service_healthy
@@ -25,6 +30,12 @@ services:
       RPA_API_KEYS: ${RPA_API_KEYS:?set RPA_API_KEYS in .env to a long random string}
       # One of these, for the model that RPA_MODEL names.
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      RPA_DEFAULT_LOCAL: ${RPA_DEFAULT_LOCAL:-true}
+      RPA_LOCAL_ONLY: ${RPA_LOCAL_ONLY:-false}
+      RPA_PLAIN_PDF: ${RPA_PLAIN_PDF:-false}
+      RPA_SESSION_MINUTES: ${RPA_SESSION_MINUTES:-60}
+      RPA_MAX_SESSIONS: ${RPA_MAX_SESSIONS:-128}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       RPA_MODEL: ${RPA_MODEL:-gemini-helium}
       RPA_DAILY_BUDGET_USD: ${RPA_DAILY_BUDGET_USD:-20}

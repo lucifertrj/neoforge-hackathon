@@ -37,7 +37,7 @@ class Score(BaseModel):
 
 
 def load(path: Path) -> list[DevQuery]:
-    targets = yaml.safe_load(path.read_text())["targets"]
+    targets = yaml.safe_load(path.read_text(encoding="utf-8"))["targets"]
     return [
         DevQuery(kind=kind, query=t[kind], paper=t["paper"], text=t["text"])
         for kind in ("keywords", "plain")

@@ -4,7 +4,7 @@ from collections.abc import Callable
 from functools import cached_property
 from typing import Literal, get_args
 
-from . import agent, baseline, prompts, router
+from . import agent, baseline, local, prompts, router
 from .arxiv import ArxivClient
 from .config import Settings
 from .embed import FastEmbedder
@@ -28,24 +28,33 @@ def open_library(settings: Settings) -> Library:
         max_pdf_mb=settings.max_pdf_mb,
     )
     parser = DoclingParser(settings.docling_artifacts, settings.max_pdf_pages)
-    return Library(settings.data_dir, arxiv, parser)
+    return Library(settings.data_dir, arxiv, parser, plain=settings.plain_pdf)
 
 
 def open_index(settings: Settings) -> PaperIndex:
     settings.data_dir.mkdir(parents=True, exist_ok=True)
-    client = connect(settings.qdrant_url, settings.qdrant_api_key, str(settings.data_dir / "qdrant"))
-    return PaperIndex(client, FastEmbedder(settings.embed_model, settings.data_dir / "models"))
+    client = connect(
+        settings.qdrant_url,
+        settings.qdrant_api_key,
+        str(settings.data_dir / ("qdrant-plain-v2" if settings.plain_pdf else "qdrant")),
+    )
+    index = PaperIndex(client, FastEmbedder(settings.embed_model, settings.data_dir / "models"))
+    if settings.plain_pdf:
+        index.collection += "_plain_v2"
+    return index
 
 
 class Assistant:
     def __init__(self, settings: Settings, *, box: Toolbox | None = None, llm: LLM | None = None):
         self.settings = settings
+        self.owner = ""
         if box is None:
             library = open_library(settings)
             box = Toolbox(settings, open_index(settings), library, library.arxiv, load_manifest(settings.corpus_file))
         self.box = box
+        key = settings.groq_key if settings.model.startswith("groq/") else settings.gemini_key
         self.llm: LLM = llm or connect_model(
-            settings.model, max_tokens=settings.max_output_tokens, timeout_s=settings.llm_timeout_s
+            settings.model, max_tokens=settings.max_output_tokens, timeout_s=settings.llm_timeout_s, key=key or None
         )
 
     @cached_property
@@ -69,10 +78,14 @@ class Assistant:
         if mode not in get_args(Mode):
             raise ValueError(f"unknown mode: {mode}")
         self.box.index.require()
-        runs, model = self.settings.runs_dir, self.settings.model
+        runs, model = self.settings.runs_dir, "local" if self.settings.local_only else self.settings.model
         with Trace(question, mode, runs, model=model, on_step=on_step, on_start=on_start) as trace:
             used, why = str(mode), ""
-            if mode == "rag":
+            trace.record.owner = self.owner
+            if self.settings.local_only:
+                used = "local"
+                answer = local.answer(question, self.box, trace)
+            elif mode == "rag":
                 answer = baseline.answer(question, self.box, self.llm, trace)
             elif mode == "agent":
                 answer = agent.answer(question, self.box, self.llm, trace, self.agent_prompt)

@@ -15,7 +15,7 @@ from ..models import Answer, Result, Usage
 from ..router import classify
 from ..service import Assistant
 from ..trace import Trace
-from .questions import Question, Type, fingerprint
+from .questions import Question, Type, fingerprint, matches_fingerprint
 
 Arm = Literal["rag", "agent", "closed_book"]
 ARMS: tuple[Arm, ...] = ("rag", "agent", "closed_book")
@@ -68,19 +68,21 @@ class Run:
         }
         path = self.folder / "config.json"
         if path.exists():
-            before = json.loads(path.read_text())
+            before = json.loads(path.read_text(encoding="utf-8"))
+            if matches_fingerprint(questions, before.get("questions")):
+                before["questions"] = config["questions"]
             changed = [k for k in config if before.get(k) != config[k]]
             if changed:
                 raise ValueError(
                     f"{self.folder} was started with a different {' and '.join(changed)}. "
                     "Use a new folder, so results from two setups are not mixed."
                 )
-        path.write_text(json.dumps(config, indent=2))
+        path.write_text(json.dumps(config, indent=2), encoding="utf-8")
 
     @property
     def config(self) -> dict[str, object]:
         path = self.folder / "config.json"
-        return json.loads(path.read_text()) if path.exists() else {}
+        return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
     def rows(self) -> list[Row]:
         """The last row for each question and arm: a retry replaces a failure."""
@@ -95,7 +97,7 @@ class Run:
 
     def add(self, item: Row | Route) -> None:
         name = "answers.jsonl" if isinstance(item, Row) else "routes.jsonl"
-        with (self.folder / name).open("a") as f:
+        with (self.folder / name).open("a", encoding="utf-8") as f:
             f.write(item.model_dump_json() + "\n")
 
 
@@ -103,6 +105,8 @@ def run(
     assistant: Assistant, questions: Iterable[Question], store: Run, arms: Iterable[Arm], done: Callable[[Row], None]
 ) -> None:
     """One question at a time, so the times mean something. Finished answers are skipped, failures are retried."""
+    if assistant.settings.local_only:
+        raise ValueError("provider comparisons are disabled in local-only mode")
     arms = list(arms)
     finished = {r.key for r in store.rows() if r.result}
     routed = store.routes()
@@ -160,7 +164,7 @@ def _route(assistant: Assistant, q: Question) -> Route:
 
 
 def _lines(path: Path) -> list[str]:
-    return [line for line in path.read_text().splitlines() if line] if path.exists() else []
+    return [line for line in path.read_text(encoding="utf-8").splitlines() if line] if path.exists() else []
 
 
 def _commit() -> str:

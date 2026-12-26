@@ -1,0 +1,59 @@
+.login {min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink)}
+.login .bar {position:static;flex:none}
+.entry {flex:1;display:grid;place-items:center;padding:24px 24px clamp(50px,10vh,112px)}
+.connect {width:min(100%,392px);min-width:0;text-align:center}
+.page-trail {width:124px;margin:0 auto 20px;overflow:visible}
+.connect h2 {font:550 38px/1.1 var(--paper);letter-spacing:-.03em;text-wrap:balance}
+.connect .intro {color:var(--ink-2);font-size:16px;line-height:1.45;margin:10px auto 28px;text-wrap:balance}
+.providers {display:flex;background:var(--fill);border-radius:12px;padding:5px;gap:4px;min-width:0}
+.providers button,.connect .primary,.offline {display:flex;align-items:center;justify-content:center;gap:9px;height:50px;width:100%;font:600 16px/1.2 var(--sans);border-radius:11px}
+.providers button {height:42px;font-size:15px;border-radius:8px;color:var(--ink-2)}
+.providers button[aria-pressed=true] {color:var(--ink);background:var(--bg);box-shadow:0 1px 4px rgb(0 0 0/.14)}
+[data-theme=dark] .providers button[aria-pressed=true] {background:var(--fill-2)}
+.key-label {display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;margin:24px 0 8px}
+.key-label a {display:flex;align-items:center;gap:4px;font-weight:500;text-decoration:none;color:var(--ink-2)}
+.key-label a:hover {text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+.key-label svg {width:14px;height:14px}
+.key-input {display:flex;align-items:center;background:var(--bg);border:0;border-radius:11px}
+.key-input input {min-width:0;flex:1;background:none;border:none;outline:none;padding:13px 0 13px 16px;font-size:16px}
+.key-input input::placeholder {color:var(--ink-2)}
+.key-input button {display:grid;place-items:center;width:48px;height:44px;color:var(--ink-2);border-radius:9px}
+.connect .primary {margin-top:16px;background:var(--ink);color:var(--bg)}
+.connect .primary:disabled {opacity:.72}
+.connect .primary svg {transition:translate .3s var(--enter)}
+.connect .primary:enabled:hover svg {translate:4px 0}
+.providers button:hover,.key-input button:hover {color:var(--ink)}
+.privacy,.library-count {font-size:13px;line-height:1.5;color:var(--ink-2);margin-top:12px;text-wrap:pretty}
+.connect [role=alert] {margin-top:12px;font-size:14px;text-align:left;color:var(--bad)}
+.divider {display:flex;gap:14px;align-items:center;margin:20px 0;font-size:14px;color:var(--ink-2)}
+.divider::before,.divider::after {content:"";height:1px;flex:1;background:var(--line)}
+.offline {border:1px solid var(--line);font-weight:550}
+.offline:hover {background:var(--fill)}
+.session-exit b {font-weight:560;color:var(--ink-2)}
+@media(max-width:780px){
+ .bar .session-exit{font-size:13px;padding:0 8px;gap:6px}
+ .bar nav{gap:1px}
+}
+@media(max-width:500px),(max-height:750px){
+ .entry{padding:16px 22px 32px}
+ .connect h2{font-size:34px}
+ .connect .intro{margin-bottom:22px}
+ .page-trail{width:104px;margin-bottom:16px}
+ .key-label{margin-top:18px}
+ .divider{margin:14px 0}
+}
+@media(max-height:630px){.page-trail{display:none}}
+@media(prefers-reduced-motion:reduce){.connect .primary svg{transition:none}}
+@media(max-width:380px){.session-exit b{display:none}.word span{font-size:12px}}
+.library input[type=search] {background:var(--fill);border:none;padding:12px;width:100%;border-radius:10px}
+.library section {border-top:1px solid var(--line);padding:14px 0}
+.library label {font-family:var(--paper);font-size:19px;display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-weight:520;line-height:1.35}
+.library input[type=checkbox] {width:18px;height:18px;flex-shrink:0;accent-color:var(--ink)}
+.library small {display:block;margin:6px 0 6px 36px}
+.library section button,.save-note {font-size:15px;font-weight:550;text-decoration:underline;text-underline-offset:4px}
+.library section button {margin-left:36px}
+.save-note {margin:16px 0 10px;padding:8px 0}
+.compare {position:sticky;top:0;background:var(--bg);padding:12px 0}
+.compare .ask {margin-top:10px;width:100%;justify-content:center}
+@media(max-width:540px){.bar .browse{font-size:14px;padding:0 6px}.bar .session-exit b{display:none}.bar .brand{gap:5px;font-size:18px}.bar .tool{padding:0 6px}.bar{padding:0 9px}}
+@media(max-width:355px){.bar .brand span{display:none}}

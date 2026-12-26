@@ -34,6 +34,7 @@ class TraceRecord(BaseModel):
     mode: str
     started: str
     model: str = ""
+    owner: str = ""
     steps: list[Step] = []
     evidence: list[Passage] = []
     result: Result | None = None
@@ -67,7 +68,7 @@ class Trace:
         self._dir.mkdir(parents=True, exist_ok=True)
         path = self._dir / f"{self.record.run_id}.json"
         tmp = path.with_suffix(".tmp")
-        tmp.write_text(self.record.model_dump_json(indent=1))
+        tmp.write_text(self.record.model_dump_json(indent=1), encoding="utf-8")
         tmp.replace(path)
 
     @property
@@ -92,7 +93,7 @@ class Trace:
         return sum(s.kind == "tool" for s in self.record.steps)
 
     @contextmanager
-    def step(self, kind: str, name: str, **inputs: Any) -> Iterator[Step]:
+    def step(self, kind: str, name: str, /, **inputs: Any) -> Iterator[Step]:
         s = Step(i=len(self.record.steps) + 1, kind=kind, name=name, at=round(self.elapsed, 2), input=inputs)
         self.record.steps.append(s)
         if self._on_start:
@@ -117,4 +118,7 @@ def load(run_id: str, runs_dir: Path) -> TraceRecord | None:
     if not is_run_id(run_id):  # run IDs arrive from URLs
         return None
     path = runs_dir / f"{run_id}.json"
-    return TraceRecord.model_validate_json(path.read_text()) if path.exists() else None
+    try:
+        return TraceRecord.model_validate_json(path.read_bytes())
+    except FileNotFoundError:  # retention may have removed the trace during lookup
+        return None

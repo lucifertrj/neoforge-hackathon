@@ -35,19 +35,27 @@ class Gemini:
         max_tokens: int = 16_000,
         timeout_s: float = 300,
         client: genai.Client | None = None,
+        key: str | None = None,
         sleep: Callable[[float], None] = time.sleep,
     ):
         self.model, self.max_tokens = model, max_tokens
+        self._key = key
         self._client, self._timeout, self._sleep = client, timeout_s, sleep
 
     @property
     def client(self) -> genai.Client:
         if self._client is None:
             try:
-                self._client = genai.Client(http_options=types.HttpOptions(timeout=int(self._timeout * 1000)))
+                self._client = genai.Client(
+                    api_key=self._key, http_options=types.HttpOptions(timeout=int(self._timeout * 1000))
+                )
             except ValueError as e:
                 raise LLMNotConfigured("no Gemini key found; set GEMINI_API_KEY") from e
         return self._client
+
+    def close(self) -> None:
+        if self._client is not None:
+            self._client.close()
 
     def call(
         self,
@@ -126,18 +134,18 @@ class Gemini:
                 failed = spent + Usage(waited_s=waited)
                 if isinstance(e, errors.APIError):
                     if e.code in (401, 403) or "API key" in str(e.message):
-                        raise LLMNotConfigured(f"the Gemini API rejected the key: {e.message}", failed) from e
+                        raise LLMNotConfigured("the Gemini API rejected the key", failed) from e
                     if "PerDay" in json.dumps(e.details, default=str):
                         raise LLMQuotaUsed(f"today's Gemini quota for {self.model} is used up", failed) from e
                     if e.code not in _BUSY:
-                        raise LLMError(f"the Gemini API answered {e.code}: {e.message}", failed) from e
-                    problem, pause = f"answered {e.code}: {e.message}", _retry_delay(e) or min(60.0, 4.0 * 2**attempt)
+                        raise LLMError(f"the Gemini API answered {e.code}", failed) from e
+                    problem, pause = f"answered {e.code}", _retry_delay(e) or min(60.0, 4.0 * 2**attempt)
                 elif isinstance(e, OSError) or type(e).__module__.startswith(("httpx", "httpcore")):
                     unreachable += 1
                     problem, pause = f"could not be reached ({type(e).__name__})", 2.0 * unreachable
                 else:
                     raise
-                if unreachable > 3 or waited + pause > MAX_WAIT:
+                if unreachable > 3 or waited + pause > (min(15, MAX_WAIT) if self._key else MAX_WAIT):
                     raise LLMError(f"the Gemini API {problem}", failed) from e
                 self._sleep(pause)
                 waited += pause

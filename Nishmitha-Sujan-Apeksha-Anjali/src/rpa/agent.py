@@ -43,7 +43,7 @@ class Run:
         s = self.box.settings
         if self.calls_left <= 0:
             return "tool budget used"
-        if self.trace.worked > s.deadline_s:
+        if self.trace.worked >= s.deadline_s:
             return "time limit reached"
         if self.trace.usage.cost_usd > s.max_cost_usd:
             return "cost limit reached"
@@ -119,13 +119,15 @@ def grade(state: State, runtime: Runtime[Run]) -> dict[str, Any]:
             )
             s.usage = reply.usage
             verdict = json.loads(reply.text)
+            if not isinstance(verdict, dict):
+                return {}
             s.output = verdict
     except LLMNotConfigured:
         raise
     except (LLMError, ValueError):
         return {}  # grading is an improvement, not a requirement: carry on with what was found
     n, query = verdict.get("search", 0), str(verdict.get("query", "")).strip()
-    if verdict.get("verdict") != "weak" or not query or not 1 <= n <= len(searches):
+    if verdict.get("verdict") != "weak" or not query or type(n) is not int or not 1 <= n <= len(searches):
         return {}
     return {"rewrite": (searches[n - 1][0], query)}
 

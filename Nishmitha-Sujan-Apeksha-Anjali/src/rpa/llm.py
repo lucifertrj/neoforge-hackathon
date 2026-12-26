@@ -1,5 +1,6 @@
 """One wrapper around the Claude API: every stop reason handled, every token counted."""
 
+import os
 import time
 from dataclasses import dataclass, field
 from typing import Any, Protocol
@@ -11,6 +12,8 @@ from .models import Usage
 # USD per million tokens: input, output, cache read. Cache writes cost 1.25x input.
 # Check against https://claude.com/pricing before relying on the dollar figures.
 PRICES: dict[str, tuple[float, float, float]] = {
+    "openai/gpt-oss-120b": (0.33, 0.71, 0.33),
+    "llama-3.3-70b-versatile": (0.59, 0.79, 0.59),
     "claude-fable-5-2": (8, 40, 0.20),
     "claude-opus-5-6": (4, 20, 0.20),
     "claude-opus-5-5": (4, 20, 0.20),
@@ -145,11 +148,11 @@ class Claude:
             # An explicit timeout also tells the SDK that a long non-streaming reply is expected.
             return self.client.beta.messages.create(**request, timeout=self._timeout)
         except (anthropic.AuthenticationError, anthropic.PermissionDeniedError) as e:
-            raise LLMNotConfigured(f"the Claude API rejected the credential: {e.message}", spent) from e
+            raise LLMNotConfigured("the Claude API rejected the credential", spent) from e
         except anthropic.RateLimitError as e:
             raise LLMError("the Claude API is rate limiting this key; try again shortly", spent) from e
         except anthropic.APIStatusError as e:
-            raise LLMError(f"the Claude API answered {e.status_code}: {e.message}", spent) from e
+            raise LLMError(f"the Claude API answered {e.status_code}", spent) from e
         except anthropic.APIConnectionError as e:
             raise LLMError("the Claude API could not be reached", spent) from e
         except (anthropic.AnthropicError, TypeError) as e:
@@ -158,11 +161,20 @@ class Claude:
             raise
 
 
-def connect_model(model: str, *, max_tokens: int, timeout_s: float) -> LLM:
+def connect_model(model: str, *, max_tokens: int, timeout_s: float, key: str | None = None) -> LLM:
+    if model.startswith("groq/"):
+        from .groq import Groq
+
+        return Groq(
+            model.removeprefix("groq/"),
+            key if key is not None else os.getenv("GROQ_API_KEY", ""),
+            max_tokens=max_tokens,
+            timeout_s=timeout_s,
+        )
     if model.startswith("gemini"):
         from .gemini import Gemini
 
-        return Gemini(model, max_tokens=max_tokens, timeout_s=timeout_s)
+        return Gemini(model, max_tokens=max_tokens, timeout_s=timeout_s, key=key)
     return Claude(model, max_tokens=max_tokens, timeout_s=timeout_s)
 
 

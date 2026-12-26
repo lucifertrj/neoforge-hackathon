@@ -158,7 +158,7 @@ def write(run: Run, questions: list[Question], scores: Scores) -> str:
         f"Model {settings.get('model', 'unknown')}, effort {settings.get('answer_effort', 'unknown')}, "
         f"{settings.get('retrieval_mode', '')} retrieval of {settings.get('top_k', '')} passages, code at "
         f"{config.get('commit', 'unknown')}, question set {config.get('questions', 'unknown')}. "
-        "Answers were scored by hand from 0 to 2 without showing which system wrote them.",
+        "Reviewers assign 0 to 2 points per answer without seeing which system wrote it.",
         "",
     ]
     if missing:
@@ -316,5 +316,5 @@ def _cell(text: str) -> str:
 
 def save(run: Run, text: str, out: Path | None) -> Path:
     path = out or run.folder / "report.md"
-    path.write_text(text)
+    path.write_text(text, encoding="utf-8")
     return path

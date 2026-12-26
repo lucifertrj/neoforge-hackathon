@@ -1,7 +1,10 @@
 import "@fontsource-variable/host-grotesk/wght.css";
-import "@fontsource-variable/newsreader/wght.css";
+import "@fontsource-variable/newsreader/standard.css";
+import "@fontsource-variable/newsreader/standard-italic.css";
 import "./styles.css";
 import { createRoot } from "react-dom/client";
-import { App } from "./App";
+import { Login } from "./Login";
 
-createRoot(document.getElementById("root")!).render(<App />);
+import "./interactions.css";
+
+createRoot(document.getElementById("root")!).render(<Login />);

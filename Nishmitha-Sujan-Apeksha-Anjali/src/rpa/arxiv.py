@@ -115,8 +115,13 @@ class ArxivClient:
     def _query(self, params: dict[str, str]) -> list[PaperMeta]:
         key = hashlib.sha256(json.dumps(params, sort_keys=True).encode()).hexdigest()[:24]
         cached = self.cache_dir / f"{key}.json"
-        if cached.exists() and time.time() - cached.stat().st_mtime < self.cache_s:
-            return [PaperMeta.model_validate(p) for p in json.loads(cached.read_text())]
+        try:
+            if self.cache_s and time.time() - cached.stat().st_mtime < self.cache_s:
+                entries = json.loads(cached.read_bytes())
+                if isinstance(entries, list):
+                    return [PaperMeta.model_validate(p) for p in entries]
+        except (FileNotFoundError, ValueError):
+            pass  # Missing or corrupt cache: fetch and atomically replace it.
         papers = parse_feed(self._get(API_URL, params).content)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         _write_atomic(cached, json.dumps([p.model_dump() for p in papers]).encode())

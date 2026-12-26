@@ -20,12 +20,17 @@ def classify(question: str, box: Toolbox, llm: LLM, trace: Trace) -> tuple[str, 
                 effort=box.settings.helper_effort,
             )
             s.usage = reply.usage
-            s.output = json.loads(reply.text)
+            route = json.loads(reply.text)
+            if not isinstance(route, dict) or route.get("route") not in ("simple", "complex"):
+                raise ValueError("invalid route")
+            if not isinstance(route.get("reason"), str):
+                raise ValueError("invalid routing reason")
+            s.output = route
             return s.output["route"], s.output["reason"]
     except LLMNotConfigured:
         raise
-    except (LLMError, ValueError, KeyError) as e:
-        return "complex", f"routing failed ({e})"
+    except (LLMError, ValueError, KeyError):
+        return "complex", "routing failed; using full search"
 
 
 def answer(question: str, box: Toolbox, llm: LLM, trace: Trace, system: str) -> tuple[Answer, str, str]:

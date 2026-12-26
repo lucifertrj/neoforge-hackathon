@@ -12,6 +12,7 @@ from .service import open_index, open_library
 
 FAILURES = (ArxivUnavailable, PaperNotAvailable, ParseError)
 _library: Library | None = None
+_worker_settings: Settings | None = None
 
 
 def parse_all(settings: Settings, papers: list[PaperMeta], workers: int = 1) -> Iterator[tuple[PaperMeta, str]]:
@@ -38,8 +39,10 @@ def parse_all(settings: Settings, papers: list[PaperMeta], workers: int = 1) -> 
 
 
 def _parse(settings: Settings, meta: PaperMeta) -> str:
-    global _library  # keeps the models loaded between papers in one worker
-    _library = _library or open_library(settings)
+    global _library, _worker_settings
+    if _library is None or _worker_settings != settings:
+        _library = open_library(settings)
+        _worker_settings = settings.model_copy(deep=True)
     try:
         _library.get(meta)
         return ""
@@ -49,9 +52,10 @@ def _parse(settings: Settings, meta: PaperMeta) -> str:
 
 def index_all(settings: Settings, papers: Iterable[PaperMeta], done: Callable[[PaperMeta, int], None]) -> int:
     library, index = open_library(settings), open_index(settings)
-    index.create()
-    for p in papers:
-        done(p, index.add(library.get(p)))
-    total = index.count()
-    index.client.close()
-    return total
+    try:
+        index.create()
+        for p in papers:
+            done(p, index.add(library.get(p)))
+        return index.count()
+    finally:
+        index.client.close()

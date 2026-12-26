@@ -11,7 +11,7 @@ from rpa.evaluation import report, scoring
 from rpa.evaluation.run import QUESTIONS, Route, Row, Run, run
 from rpa.library import load_manifest
 from rpa.llm import LLMError
-from rpa.models import Answer, Result, Usage
+from rpa.models import Answer, PaperMeta, Result, Usage
 from rpa.service import Assistant, open_library
 
 from .conftest import NOTHING, ScriptedLLM, say, search
@@ -70,7 +70,7 @@ def test_structure_check_catches_mistakes():
 
 def test_gold_quotes_are_in_the_papers():
     library, questions = open_library(Settings(_env_file=None)), q_.load(QUESTIONS)
-    if not all(library.docling_path(p).exists() for q in questions for p in q.papers):
+    if not all(library.parsed(PaperMeta(paper_id=p, title="")) for q in questions for p in q.papers):
         pytest.skip("the papers are not on this machine; `rpa eval check` fetches them")
     assert q_.evidence_problems(questions, library) == []
 

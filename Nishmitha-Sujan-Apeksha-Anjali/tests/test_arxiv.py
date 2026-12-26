@@ -126,3 +126,12 @@ def test_withdrawn_paper_is_reported_not_saved(tmp_path):
     with pytest.raises(PaperNotAvailable):
         client(tmp_path, handler).download_pdf("2502.12110", tmp_path / "pdf")
     assert not (tmp_path / "pdf").exists()
+
+
+def test_corrupted_cache_is_refetched(tmp_path):
+    calls = []
+    c = client(tmp_path, lambda r: calls.append(r) or httpx.Response(200, content=FEED))
+    first = c.search("memory r1")
+    next(tmp_path.glob("*.json")).write_bytes(b"{")
+    assert c.search("memory r1") == first
+    assert len(calls) == 2

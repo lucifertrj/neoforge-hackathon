@@ -1,0 +1,23 @@
+.typed{display:grid}
+.typed>span{grid-area:1/1}
+.typed>span:first-child{visibility:hidden}
+.typing:after{content:"";display:inline-block;width:2px;height:.85em;background:var(--mark);margin-left:2px}
+.demo-shell .trail{margin:20px 0;list-style:none;padding:0}
+.demo-shell .trail small{font:400 13px/1.5 var(--sans);text-transform:none;letter-spacing:0;color:var(--ink-2)}
+.demo-shell .map-frame{position:relative;background:#241915;min-height:390px;--page:#392927;--page-edge:#805343;animation:paper-in .4s var(--out)}
+.demo-shell .map{position:absolute;inset:10px 14px}
+/* Keep the sections below the demo still as the search becomes a citation. */
+.demo-shell .spread{min-height:35rem}
+@media(min-width:901px) and (max-width:1050px){.demo-shell .spread{min-height:37rem}}
+.demo-shell .evidence{animation:paper-in .45s var(--out)}
+.demo-shell .exchange blockquote{overflow-wrap:anywhere}
+.demo-shell .save-example{display:block;color:var(--live);font-size:14px;margin-top:12px}
+@media(max-width:900px){
+ .demo-shell .spread{min-height:31rem}
+ .demo-shell .map-frame{min-height:0}
+ .demo-shell .case-grid{grid-template-rows:auto minmax(calc(6rem + 54vw),auto)}
+}
+@media(max-width:600px){
+ .demo-shell .spread{min-height:clamp(32rem,calc(76rem - 150vw),46rem)}
+ .demo-shell .case-grid{grid-template-rows:auto minmax(calc(6rem + 62vw),auto)}
+}

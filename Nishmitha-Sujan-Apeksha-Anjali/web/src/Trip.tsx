@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import type { Citation, Step } from "./api";
 import { Down } from "./icons";
+import {saveNote} from "./export";
 import { Blocks } from "./markdown";
 import { entering, fading, rise } from "./motion";
 import { type Run, describe, isLookup, plural, tokens } from "./run";
@@ -31,7 +32,7 @@ export function Trip({ run, name, onStop, onRetry, onCite, onHover, open }: Prop
           <><p className="shimmer" role="status">{title}</p><Clock since={run.began} /><button type="button" className="quiet" onClick={onStop}>Stop</button></>
         ) : result ? (
           <button type="button" className="recap" aria-expanded={shown} onClick={() => setShown(!shown)}>
-            <span>{plural(result.tool_calls, "lookup")}</span><span>{result.seconds.toFixed(1)} s</span><span>{plural(tokens(result), "token")}</span><span>${result.usage.cost_usd.toFixed(4)}</span>
+            <span>{plural(result.tool_calls, "lookup")}</span><span>{result.seconds.toFixed(1)} s</span><span>{plural(tokens(result), "token")}</span>{import.meta.env.VITE_HOSTED !== "true" && <span>${result.usage.cost_usd.toFixed(4)}</span>}
             <motion.i animate={{ rotate: shown ? 180 : 0 }} transition={fading}><Down /></motion.i>
           </button>
         ) : <p>{phase === "stopped" ? "Stopped" : "The search ended early"}</p>}
@@ -65,6 +66,7 @@ export function Trip({ run, name, onStop, onRetry, onCite, onHover, open }: Prop
                   onPointerEnter={() => onHover(c)} onPointerLeave={() => onHover(null)} aria-label={`Quote ${n}: show it in ${name(c.paper_id)}`}>{n}</button> : <sup key={key}>{n}</sup>;
               }} />
           </div>
+          <button type="button" className="save-note" onClick={()=>saveNote(result)}>Download answer and sources ↓</button>
           {cites.length > 0 && (
             <motion.section className="quotes" {...rise(0.25)}>
               <h2>Quoted from the papers</h2>
@@ -95,11 +97,11 @@ function Quote({ c, name, delay, open, onCite, onHover }: { c: Citation; name: (
       <small>{name(c.paper_id) || "Unknown paper"}{c.page > 0 ? `${c.section && `, ${c.section.split(" > ").pop()}`}, page ${c.page}` : c.url && ", abstract on arXiv"}</small>
     </>
   );
-  if (!c.page && /^https:\/\/arxiv\.org\//.test(c.url)) return <a className={look} href={c.url} target="_blank" rel="noopener">{words}</a>;
+  if (!c.page && c.url.startsWith("https://arxiv.org/")) return <a className={look} href={c.url} target="_blank" rel="noopener">{words}</a>;
   return <button type="button" className={look} data-open={open || undefined} disabled={!c.page} onClick={() => onCite(c)} onPointerEnter={() => onHover(c)} onPointerLeave={() => onHover(null)}>{words}</button>;
 }
 
-function Line({ step, n, name, live = false }: { step: Step; n: number; name: (id: string) => string; live?: boolean }) {
+export function Line({ step, n, name, live = false }: { step: Step; n: number; name: (id: string) => string; live?: boolean }) {
   const { title, note } = describe(step, live, name), stop = isLookup(step);
   return (
     <motion.li className={stop ? "stop" : "between"} data-live={live || undefined} data-failed={!!step.error || undefined} {...rise()}>

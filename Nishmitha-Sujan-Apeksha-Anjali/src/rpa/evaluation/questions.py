@@ -38,12 +38,22 @@ class Question(BaseModel):
 
 
 def load(path: Path) -> list[Question]:
-    return [Question(**q) for q in yaml.safe_load(path.read_text())["questions"]]
+    return [Question(**q) for q in yaml.safe_load(path.read_text(encoding="utf-8"))["questions"]]
 
 
 def fingerprint(path: Path) -> str:
     """Stored with every run, so scores from two versions of the questions are never mixed."""
-    return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+    return _digest(path.read_bytes().replace(b"\r\n", b"\n"))
+
+
+def matches_fingerprint(path: Path, saved: object) -> bool:
+    """Accept older runs made on Windows, where Git checked out CRLF."""
+    data = path.read_bytes().replace(b"\r\n", b"\n")
+    return saved in (_digest(data), _digest(data.replace(b"\n", b"\r\n")))
+
+
+def _digest(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()[:12]
 
 
 def structure_problems(questions: list[Question], corpus: set[str]) -> list[str]:

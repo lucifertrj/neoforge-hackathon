@@ -165,7 +165,10 @@ def client(settings, box):
     def make(llm=None, **changes):
         for k, v in changes.items():
             setattr(settings, k, v)
-        c = TestClient(create_app(settings, Assistant(settings, box=box, llm=llm or ScriptedLLM(say()))))
+        c = TestClient(
+            create_app(settings, Assistant(settings, box=box, llm=llm or ScriptedLLM(say()))),
+            base_url="https://testserver",
+        )
         c.__enter__()
         return c
 

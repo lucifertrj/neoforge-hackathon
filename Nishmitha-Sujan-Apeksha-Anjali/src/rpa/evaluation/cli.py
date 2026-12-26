@@ -67,11 +67,15 @@ def run_(
 
     store = Run(folder or Path("eval_runs") / date.today().isoformat())
     settings: Settings = get_settings().model_copy(update={"runs_dir": store.folder / "traces"})
+    if settings.local_only:
+        raise ValueError("provider comparisons are disabled in local-only mode")
     chosen = [a.strip() for a in arms.split(",")]
     if unknown := set(chosen) - set(ARMS):
         raise ValueError(f"unknown system: {', '.join(unknown)}")
     wanted = {i.strip() for i in only.split(",") if i.strip()}
     found = [q for q in q_.load(QUESTIONS) if not wanted or q.id in wanted]
+    if missing := wanted - {q.id for q in found}:
+        raise ValueError(f"unknown questions: {', '.join(sorted(missing))}")
     ceiling = len(found) * settings.max_cost_usd * len(set(chosen) & {"rag", "agent"})
     if not yes:
         typer.confirm(
@@ -180,8 +184,10 @@ def _open(folder: Path) -> tuple[Run, list[q_.Question], scoring.Scores]:
     if not store.config:
         raise ValueError(f"{folder} does not hold an evaluation run")
     now = q_.fingerprint(QUESTIONS)
-    if store.config["questions"] != now:
+    if not q_.matches_fingerprint(QUESTIONS, store.config["questions"]):
         raise ValueError(f"evals/questions.yaml has changed since {folder} was run, so its answers cannot be scored")
     scores = scoring.load(store)
+    if scores.questions and not q_.matches_fingerprint(QUESTIONS, scores.questions):
+        raise ValueError("the scores belong to a different question file")
     scores.questions = now
     return store, q_.load(QUESTIONS), scores

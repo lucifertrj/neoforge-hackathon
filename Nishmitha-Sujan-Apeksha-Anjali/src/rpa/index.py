@@ -58,9 +58,14 @@ class PaperIndex:
                     vector={"dense": dense, "bm25": models.SparseVector(indices=indices, values=values)},
                 )
             )
-        self.remove(paper.meta.paper_id)
+        # Never delete the previous paper before its replacement is accepted.
         if points:
             self.client.upsert(self.collection, points, wait=True)
+            stale = _only(paper.meta.paper_id)
+            stale.must_not = [models.HasIdCondition(has_id=[chunk.chunk_id for chunk in chunks])]
+            self.client.delete(self.collection, models.FilterSelector(filter=stale), wait=True)
+        else:
+            self.remove(paper.meta.paper_id)
         return len(points)
 
     def remove(self, paper_id: str) -> None:

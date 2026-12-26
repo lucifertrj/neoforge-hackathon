@@ -98,3 +98,23 @@ def test_section_includes_its_subsections():
     texts = [c.text for c in section_chunks(MEMGPT, find_section(MEMGPT, "2"))]
     assert texts[-1] == "Setup text." and len(texts) == 2
     assert "2.1 Setup" in outline(MEMGPT)
+
+
+def test_failed_replacement_keeps_existing_paper(index, monkeypatch):
+    before = index.count(MEMGPT.meta.paper_id)
+
+    def fail(*args, **kwargs):
+        raise RuntimeError("write failed")
+
+    monkeypatch.setattr(index.client, "upsert", fail)
+    with pytest.raises(RuntimeError, match="write failed"):
+        index.add(MEMGPT)
+    assert index.count(MEMGPT.meta.paper_id) == before > 0
+
+
+def test_shorter_replacement_removes_only_stale_chunks(index):
+    other = index.count(ZEP.meta.paper_id)
+    remaining = [c for c in MEMGPT.chunks if c.searchable][:1]
+    index.add(MEMGPT.model_copy(update={"chunks": remaining}))
+    assert index.count(MEMGPT.meta.paper_id) == 1
+    assert index.count(ZEP.meta.paper_id) == other > 0

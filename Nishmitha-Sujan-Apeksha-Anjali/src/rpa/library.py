@@ -1,6 +1,7 @@
 """Papers on disk: download, parse once, look up sections."""
 
 import re
+import uuid
 from difflib import SequenceMatcher
 from pathlib import Path
 
@@ -13,7 +14,7 @@ from .structure import FRONT_MATTER, STRUCTURE_VERSION, build
 
 
 def load_manifest(path: Path) -> list[PaperMeta]:
-    entries = yaml.safe_load(path.read_text())["papers"]
+    entries = yaml.safe_load(path.read_text(encoding="utf-8"))["papers"]
     return [
         PaperMeta(paper_id=e["id"], title=e["title"], short=e.get("short", ""), published=str(e.get("year", "")))
         for e in entries
@@ -26,7 +27,8 @@ class Library:
     Docling's output is kept because parsing is the slow part: a change to the chunker then costs seconds.
     """
 
-    def __init__(self, root: Path, arxiv: ArxivClient, parser: DoclingParser):
+    def __init__(self, root: Path, arxiv: ArxivClient, parser: DoclingParser, *, plain: bool = False):
+        self.plain = plain
         self.root, self.arxiv, self.parser = root, arxiv, parser
         self._memory: dict[str, ParsedPaper] = {}
 
@@ -37,17 +39,29 @@ class Library:
         return self.root / "docling" / f"{_file(paper_id)}.json"
 
     def parsed(self, meta: PaperMeta) -> bool:
+        if self.plain:
+            return self._stored(meta).exists()
         return self.docling_path(meta.paper_id).exists()
+
+    def _stored(self, meta: PaperMeta) -> Path:
+        version = "plain-v2" if self.plain else f"v{STRUCTURE_VERSION}"
+        return self.root / "parsed" / version / f"{_file(meta.paper_id)}.json"
 
     def get(self, meta: PaperMeta) -> ParsedPaper:
         """The structured paper, downloading and parsing it if this is the first time."""
         if meta.paper_id in self._memory:
             return self._memory[meta.paper_id]
-        stored = self.root / "parsed" / f"v{STRUCTURE_VERSION}" / f"{_file(meta.paper_id)}.json"
+        stored = self._stored(meta)
         if stored.exists():
-            paper = ParsedPaper.model_validate_json(stored.read_text())
+            paper = ParsedPaper.model_validate_json(stored.read_text(encoding="utf-8"))
         else:
-            paper = build(self._document(meta.paper_id), meta)
+            if self.plain:
+                from .plain_pdf import extract
+
+                pdf = self.arxiv.download_pdf(meta.paper_id, self.root / "pdf")
+                paper = extract(pdf, meta, self.parser.max_pages)
+            else:
+                paper = build(self._document(meta.paper_id), meta)
             stored.parent.mkdir(parents=True, exist_ok=True)
             _write(stored, paper.model_dump_json())
         self._memory[meta.paper_id] = paper
@@ -77,9 +91,12 @@ def _file(paper_id: str) -> str:
 
 
 def _write(path: Path, text: str) -> None:
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text(text)
-    tmp.replace(path)
+    tmp = path.with_suffix(f".{uuid.uuid4().hex}.tmp")
+    try:
+        tmp.write_text(text, encoding="utf-8")
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 # -- finding a section by the name a reader would use ------------------------------------------------------
@@ -100,7 +117,7 @@ def outline(paper: ParsedPaper, max_depth: int = 2) -> list[str]:
 def find_section(paper: ParsedPaper, wanted: str) -> Section | None:
     """Best match for a section number, name, path, or common synonym; None when nothing is close."""
     want = _norm(wanted.split(" > ")[-1])
-    if not want:
+    if not want or not paper.sections:
         return None
     if exact := next((s for s in paper.sections if _norm(s.path) == _norm(wanted)), None):
         return exact

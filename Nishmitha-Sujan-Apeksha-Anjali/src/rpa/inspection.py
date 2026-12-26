@@ -34,7 +34,7 @@ def write_page(paper: ParsedPaper, pdf: Path, out: Path, scale: float = 1.4) -> 
         )
     document.close()
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text("\n".join(parts))
+    out.write_text("\n".join(parts), encoding="utf-8")
     return out
 
 

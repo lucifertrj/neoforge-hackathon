@@ -89,12 +89,18 @@ def check(raw: str, evidence: Evidence) -> tuple[Answer, list[str]]:
     """
     try:
         data = json.loads(raw)
-        text, status = str(data["answer"]).strip(), data["status"]
+        if not isinstance(data, dict) or data.get("status") not in ("answered", "partial", "not_found"):
+            raise ValueError("invalid answer status")
+        if not isinstance(data.get("answer"), str) or not isinstance(data.get("citations"), list):
+            raise ValueError("expected answer text and a citation list")
+        text, status = data["answer"].strip(), data["status"]
         cited = [Citation(n=c["n"], evidence_id=c["evidence_id"], quote=c["quote"]) for c in data["citations"]]
     except (ValueError, KeyError, TypeError) as e:
         return Answer(status="unsupported", text=raw), [f"the reply did not follow the answer format ({e})"]
 
     markers = {int(n) for group in _MARKER.findall(text) for n in re.split(r"\s*,\s*", group)}
+    if len({c.n for c in cited}) != len(cited):
+        return Answer(status="unsupported", text=text), ["citation numbers must be unique"]
     cited = [c for c in cited if c.n in markers]
     problems = [f"[{n}] appears in the text but has no citation" for n in sorted(markers - {c.n for c in cited})]
     for c in cited:
@@ -154,7 +160,8 @@ def quote_in(quote: str, source: str) -> bool:
 
 
 def _normalise(text: str) -> str:
-    text = unicodedata.normalize("NFKC", text).lower()
+    # Control characters must never collide with the numeric punctuation markers below.
+    text = re.sub(r"[\x00-\x02]", "", unicodedata.normalize("NFKC", text).lower())
     text = re.sub("[\u2010-\u2015\u2212]", "-", text)
     text = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", text)  # 1,000 = 1000
     keep = {".": r"(?<=\d)\.(?=\d)", "-": r"(?<=\d)-(?=\d)|(?<!\w)-(?=\d)", " ": r"(?<=[\d%])[^\w%<>=+\0\1]+(?=\d)"}

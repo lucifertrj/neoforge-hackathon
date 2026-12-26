@@ -30,13 +30,13 @@ class Scores(BaseModel):
 
 def load(run: Run) -> Scores:
     path = run.folder / "scores.json"
-    return Scores.model_validate_json(path.read_text()) if path.exists() else Scores()
+    return Scores.model_validate_json(path.read_text(encoding="utf-8")) if path.exists() else Scores()
 
 
 def save(run: Run, scores: Scores) -> None:
     path: Path = run.folder / "scores.json"
     tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(scores.model_dump(), indent=1))
+    tmp.write_text(json.dumps(scores.model_dump(), indent=1), encoding="utf-8")
     tmp.replace(path)
 
 

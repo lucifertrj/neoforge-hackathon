@@ -77,7 +77,7 @@ export function PaperMap({ papers, visitors, stops, citations, live, focus, onPa
           {visitors.length > 0 && <motion.p className="map-group" style={{ top: top(home.length) - 24 }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={fading}>Found on arXiv</motion.p>}
           <svg width={size.w} height={height} aria-hidden="true">
             {rows.map((p, r) => (
-              <g key={p.paper_id} className={reading === p.paper_id ? "row reading" : "row"} transform={`translate(${label} ${top(r) + (rowH - cellH) / 2})`}>
+              <g key={p.paper_id} className={reading === p.paper_id ? "row reading" : "row"} style={{animationDelay:`${r*9}ms`}} transform={`translate(${label} ${top(r) + (rowH - cellH) / 2})`}>
                 {Array.from({ length: Math.max(p.pages, 1) }, (_, i) => {
                   const id = `${p.paper_id}/${i + 1}`;
                   return <rect key={i} x={i * pitch} width={pitch - gap} height={cellH} rx={Math.min(2, pitch / 5)} style={{ animationDelay: `${(i + r * 0.6) * 9}ms` }}

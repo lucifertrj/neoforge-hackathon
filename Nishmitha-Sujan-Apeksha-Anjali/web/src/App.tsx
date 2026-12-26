@@ -1,13 +1,15 @@
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ApiError, type Citation, type Mode, type Paper, ask, getPaper, getPapers, getRun, stopStream } from "./api";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { ApiError, type Citation, type Mode, type Paper, ask, getCapabilities, getPaper, getPapers, getRun, stopStream } from "./api";
 import { Composer } from "./Composer";
-import { Clock, Close, Logo, Moon, Sun } from "./icons";
-import { dismissing, entering, fading, rise } from "./motion";
+import { Library } from "./Library";
+import { Clock, Close, Wordmark, Moon, Sun } from "./icons";
+import { entering, fading, rise, slidePanel, switchTheme } from "./motion";
 import { PagePane, type Target } from "./PagePane";
+import { createPageCache } from "./pageCache";
 import { PaperMap } from "./PaperMap";
 import { type Run, advance, newRun, shortName, stops } from "./run";
-import { accessKey, kept, setAddress } from "./store";
+import { accessKey, kept, sessionHistory, setAddress } from "./store";
 import { Trip } from "./Trip";
 
 const EXAMPLES: [string, string][] = [
@@ -16,22 +18,34 @@ const EXAMPLES: [string, string][] = [
   ["What does Mem-alpha train an agent to do, and how is it rewarded?", "Needs a paper that is not here yet"],
 ];
 interface Past { id: string; question: string; at: number }
-const PAST = "rpa-past", THEME = "rpa-theme";
-const past = (): Past[] => { try { return JSON.parse(kept.get(PAST) ?? "[]"); } catch { return []; } };
+const THEME = "rpa-theme";
+const past = (): Past[] => { try { return JSON.parse(sessionHistory.get() ?? "[]"); } catch { return []; } };
 const runInUrl = () => /^#run=([\w-]+)$/.exec(location.hash)?.[1] ?? "";
 
-export function App() {
-  const [papers, setPapers] = useState<Paper[]>([]), [extra, setExtra] = useState<Record<string, Paper>>({});
-  const [question, setQuestion] = useState(""), [mode, setMode] = useState<Mode>("auto");
-  const [run, setRun] = useState<Run | null>(null), [target, setTarget] = useState<Target | null>(null);
+export function App({provider, model, onExit, initialSearch, initialPage, initialPapers}: {
+  initialPage?:Target; initialSearch?:string; initialPapers: Paper[]; provider:string; model:string; onExit:()=>void;
+}) {
+  const [library, browse]=useState(initialSearch === "" && provider === "local");
+  const [papers, setPapers] = useState<Paper[]>(initialPapers), [extra, setExtra] = useState<Record<string, Paper>>({});
+  const [question, setQuestion] = useState(initialSearch??""), [mode, setMode] = useState<Mode>("auto");
+  const [run, setRun] = useState<Run | null>(null), [target, setTarget] = useState<Target | null>(initialPage??null);
   const [open, setOpen] = useState<Citation | null>(null), [hover, setHover] = useState<Citation | null>(null);
   const [locked, setLocked] = useState(false), [history, setHistory] = useState(false), [notice, setNotice] = useState("");
   const [dark, setDark] = useState(() => (kept.get(THEME) ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark");
   const field = useRef<HTMLTextAreaElement>(null), current = useRef(0), returnTo = useRef<HTMLElement | null>(null);
 
-  const load = useCallback(() => getPapers().then(p => { setPapers(p); setLocked(false); setNotice(""); }, (e: ApiError) => e.status === 401 ? setLocked(true) : setNotice(e.message)), []);
+  const [local, setLocal] = useState(provider === "local");
+  const load = useCallback(() => Promise.all([getPapers(), getCapabilities()]).then(([p, capabilities]) => { setLocal(capabilities.local_only); setPapers(p); setLocked(false); setNotice(""); }, (e: ApiError) => e.status === 401 ? setLocked(true) : setNotice(e.message)), []);
   useEffect(() => { void load(); }, [load]);
-  useEffect(() => { document.documentElement.dataset.theme = dark ? "dark" : "light"; }, [dark]);
+  const afterDrawer = useRef<(() => void) | null>(null);
+  const launched = useRef(false);
+  useEffect(() => {
+    if (initialSearch && provider === "local" && !launched.current) {
+      launched.current = true;
+      void start(initialSearch);
+    }
+  }, [initialSearch, provider]);
+  useLayoutEffect(() => { document.documentElement.dataset.theme = dark ? "dark" : "light"; }, [dark]);
   useEffect(() => {
     const show = () => { const id = runInUrl(); if (id) void reopen(id); else { current.current++; setRun(null); close(); } };
     if (runInUrl()) show();
@@ -67,11 +81,11 @@ export function App() {
   }
 
   async function start(q = question.trim()) {
-    if (!q) return;
+    if (!q || run?.phase === "running") return;
     const mine = ++current.current;
     setQuestion(""); setTarget(null); setOpen(null); setHistory(false);
     if (location.hash) setAddress("");
-    scrollTo({ top: 0 });
+    scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     let r = newRun(q);
     setRun(r);
     try {
@@ -81,12 +95,14 @@ export function App() {
         setRun(r);
         if (event.type === "result") {
           const id = event.result.run_id;
-          kept.set(PAST, JSON.stringify([{ id, question: q, at: Date.now() }, ...past()].slice(0, 30)));
+          const replay = import.meta.env.VITE_HOSTED === "true" ? {question:q,steps:r.steps,result:event.result,error:""} : undefined;
+          sessionHistory.set(JSON.stringify([{ id, question: q, at: Date.now(), replay }, ...past()].slice(0, 30)));
           setAddress(`#run=${id}`);
         }
       }
     } catch (e) {
       if (mine !== current.current) return;
+      if (e instanceof DOMException && e.name === "AbortError") { setRun(advance(r,{type:"stopped"})); return; }
       if (e instanceof ApiError && e.status === 401) { setLocked(true); setRun(null); setQuestion(q); return; }
       setRun({ ...r, live: null, phase: "failed", error: e instanceof Error ? e.message : "Something went wrong. Ask again." });
     }
@@ -98,10 +114,12 @@ export function App() {
       if (mine !== current.current) return;
       close(); setHistory(false);
       setRun({ ...newRun(t.question), steps: t.steps, result: t.result, phase: t.result ? "done" : "failed", error: t.error || "This question was not finished." });
-      scrollTo({ top: 0 });
+      scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) setLocked(true);
-      else { kept.set(PAST, JSON.stringify(past().filter(p => p.id !== id))); setNotice("That question is no longer stored on the server."); }
+      else if (mine !== current.current) return;
+      else if (!(e instanceof ApiError) || e.status !== 404) setNotice("Could not load that question. Your history is still saved.");
+      else { sessionHistory.set(JSON.stringify(past().filter(p => p.id !== id))); setNotice("That question is no longer stored on the server."); }
     }
   }
   function home() { if (run?.phase === "running") void stopStream(run.streamId); current.current++; setRun(null); close(); setAddress(""); requestAnimationFrame(() => field.current?.focus()); }
@@ -112,14 +130,44 @@ export function App() {
   }
 
   const cites = run?.result?.answer.citations ?? [], pointed = hover ?? open;
-  const composer = <Composer value={question} onChange={setQuestion} mode={mode} onMode={setMode} papers={papers} onAsk={() => void start()} busy={run?.phase === "running"} compact={!!run} field={field} />;
+  const [pages] = useState(createPageCache);
+  useEffect(() => () => pages.clear(), [pages]);
+  useEffect(() => {
+    const quotes = run?.result?.answer.citations;
+    if (!quotes || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
+    let cancelled = false;
+    // Keep hosted citation prefetch bounded when a search returns many matches.
+    const hosted = import.meta.env.VITE_HOSTED === "true";
+    const queue = quotes.filter(c => c.verified && c.page > 0).slice(0, hosted ? 12 : 3);
+    async function warm() {
+      while (!cancelled) {
+        const c = queue.shift();
+        if (!c) return;
+        await pages.load(c.paper_id, c.page, c.quote).catch(() => undefined);
+      }
+    }
+    void warm();
+    if (hosted) void warm();
+    return () => { cancelled = true; };
+  }, [pages, run?.result]);
+  function pointAt(c: Citation | null) {
+    setHover(c);
+    if (c?.verified && c.page > 0) void pages.load(c.paper_id, c.page, c.quote);
+  }
+  const composer = <Composer local={local} value={question} onChange={setQuestion} mode={mode} onMode={setMode} papers={papers} onAsk={() => void start()} busy={run?.phase === "running"} compact={!!run} field={field} />;
   return (
     <MotionConfig reducedMotion="user">
       <header className="bar">
-        <button type="button" className="brand" onClick={home}><Logo /><span>RPA</span><span className="sr">, start again</span></button>
+        <button type="button" className="brand" onClick={home}><Wordmark/><span className="sr">, start again</span></button>
         <nav>
-          <button type="button" className="tool" aria-expanded={history} onClick={() => setHistory(!history)}><Clock /><span>History</span></button>
-          <button type="button" className="tool" aria-label={dark ? "Use the light theme" : "Use the dark theme"} onClick={() => { kept.set(THEME, dark ? "light" : "dark"); setDark(!dark); }}>{dark ? <Sun /> : <Moon />}</button>
+          <button className="tool browse" onClick={()=>browse(true)} aria-expanded={library}>Library</button>
+          <button className="tool session-exit" title={model} onClick={() => {if(run?.phase==="running")void stopStream(run.streamId); current.current++; onExit();}}><b>{provider === "groq" ? "Groq" : provider === "gemini" ? "Gemini" : "Local"}</b> Sign out</button>
+          <button type="button" className="tool" aria-label="History" aria-expanded={history} onClick={() => setHistory(!history)}><Clock /><span>History</span></button>
+          <button type="button" className="tool" aria-label={dark ? "Use the light theme" : "Use the dark theme"}
+            onClick={event => switchTheme(event.currentTarget, () => {
+              kept.set(THEME, dark ? "light" : "dark");
+              setDark(!dark);
+            })}>{dark ? <Sun /> : <Moon />}</button>
         </nav>
       </header>
 
@@ -127,21 +175,21 @@ export function App() {
         <div className="side">
           <AnimatePresence mode="popLayout" initial={false}>
             {run ? (
-              <motion.div key="trip" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { ...fading, delay: 0.15 } }} exit={{ opacity: 0, transition: { ...fading, duration: 0.1 } }}>
-                <Trip run={run} name={name} open={open} onHover={setHover} onCite={c => (c.page ? show(c.paper_id, c.page, c.verified ? c.quote : "", c) : undefined)}
+              <motion.div key={run.began} initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { ...fading, delay: 0.07 } }} exit={{ opacity: 0, transition: { ...fading, duration: 0.1 } }}>
+                <Trip run={run} name={name} open={open} onHover={pointAt} onCite={c => (c.page ? show(c.paper_id, c.page, c.verified ? c.quote : "", c) : undefined)}
                   onStop={() => void stopStream(run.streamId)} onRetry={() => void start(run.question)} />
               </motion.div>
             ) : (
               <motion.div key="home" className="hello" exit={{ opacity: 0, transition: { ...fading, duration: 0.15 } }}>
                 <motion.h1 {...rise()}>Ask the papers</motion.h1>
-                <motion.p {...rise(0.06)}>RPA works out where to look, answers, and shows you the words on the page.</motion.p>
+                <motion.p {...rise(0.06)} className={local ? undefined : "tagline"}>{local ? "Search the downloaded papers and open each matching passage on its original page." : "Citefold takes you back to the sentence."}</motion.p>
               </motion.div>
             )}
           </AnimatePresence>
           <div className={run ? "dock" : ""}>{composer}</div>
           {!run && (
             <motion.ul className="examples" {...rise(0.14)}>
-              {EXAMPLES.map(([q, why]) => <li key={q}><button type="button" onClick={() => void start(q)}><span>{q}</span><small>{why}</small></button></li>)}
+              {(local ? [...EXAMPLES.slice(0, 2), ["How does MemGPT manage virtual context?", "Find a passage"]] : EXAMPLES).map(([q, why]) => <li key={q}><button type="button" onClick={() => void start(q)}><span>{q}</span><small>{why}</small></button></li>)}
             </motion.ul>
           )}
           {notice && <p className="notice bad" role="alert">{notice}</p>}
@@ -155,17 +203,23 @@ export function App() {
           </div>
           <AnimatePresence>
             {target && (
-              <motion.div className="pane-wrap" initial={{ x: "102%" }} animate={{ x: 0, transition: entering }} exit={{ x: "102%", transition: { ...dismissing, duration: 0.25 } }}>
-                <PagePane target={target} onClose={close} onMove={page => setTarget({ ...target, page, quote: "" })} />
+              <motion.div className="pane-wrap" {...slidePanel} animate={{ x: 0, opacity: 1, transition: { ...entering, duration: 0.24 } }}>
+                <PagePane load={pages.load} target={target} onClose={close} onMove={page => setTarget({ ...target, page, quote: "" })} />
               </motion.div>
             )}
           </AnimatePresence>
         </aside>
       </main>
 
-      <AnimatePresence>
-        {history && <History onClose={() => setHistory(false)} onPick={id => { if (runInUrl() === id) void reopen(id); else location.hash = `run=${id}`; }} />}
-        {locked && <KeyGate onKey={async key => { accessKey.set(key); await load(); }} />}
+      <AnimatePresence onExitComplete={()=>{
+        const restore=afterDrawer.current;
+        afterDrawer.current=null;
+        if(restore)requestAnimationFrame(restore);
+      }}>
+        {library&&<Library key="library" papers={papers} close={()=>browse(false)} open={id=>{afterDrawer.current=()=>show(id,1);browse(false)}} busy={run?.phase === "running"}
+          onAsk={q=>{afterDrawer.current=()=>void start(q);browse(false)}}/>}
+        {history && <History key="history" onClose={() => setHistory(false)} onPick={id => { if (runInUrl() === id) void reopen(id); else location.hash = `run=${id}`; }} />}
+        {locked && <KeyGate key="gate" onKey={async key => { accessKey.set(key); await load(); }} />}
       </AnimatePresence>
     </MotionConfig>
   );
@@ -190,7 +244,7 @@ function History({ onClose, onPick }: { onClose: () => void; onPick: (id: string
   useEffect(() => box.current?.showModal(), []);
   return (
     <motion.dialog ref={box} className="drawer" aria-label="History" onCancel={e => { e.preventDefault(); onClose(); }} onClick={e => { if (e.target === box.current) onClose(); }}
-      initial={{ x: "100%" }} animate={{ x: 0, transition: entering }} exit={{ x: "100%", transition: { ...dismissing, duration: 0.25 } }}>
+      {...slidePanel}>
       <div>
         <header><h2>History</h2><button type="button" className="icon" onClick={onClose} aria-label="Close history"><Close /></button></header>
         {items.length ? <ul>{items.map(p => <li key={p.id}><button type="button" onClick={() => onPick(p.id)}><span>{p.question}</span><small>{new Date(p.at).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}</small></button></li>)}</ul>

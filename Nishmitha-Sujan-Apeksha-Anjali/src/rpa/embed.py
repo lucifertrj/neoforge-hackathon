@@ -24,9 +24,9 @@ class FastEmbedder:
         self.name = name
         # The copy on disk first: otherwise every start contacts the model hub, and its outage becomes ours.
         try:
-            self._model: Any = TextEmbedding(name, cache_dir=str(cache_dir), local_files_only=True)
+            self._model: Any = TextEmbedding(name, threads=3, cache_dir=str(cache_dir), local_files_only=True)
         except Exception:
-            self._model = TextEmbedding(name, cache_dir=str(cache_dir))
+            self._model = TextEmbedding(name, threads=3, cache_dir=str(cache_dir))
         self.dim = len(self.query("dimension"))
 
     def documents(self, texts: Sequence[str]) -> list[list[float]]:

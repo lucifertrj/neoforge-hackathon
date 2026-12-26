@@ -11,3 +11,20 @@ export const accessKey = {
   set: (key: string) => { secret = key; attempt(() => sessionStorage.setItem("rpa-key", key), undefined); },
 };
 export const setAddress = (hash: string) => attempt(() => history.replaceState(null, "", hash || location.pathname), undefined);
+
+let session = attempt(() => sessionStorage.getItem("rpa-session") ?? "", "");
+export const connection = {
+  get: () => session,
+  save(token: string) {
+    session = token;
+    attempt(() => sessionStorage.setItem("rpa-session", token), undefined);
+  },
+  clear() {
+    session = "";
+    attempt(() => { sessionStorage.removeItem("rpa-session"); sessionStorage.removeItem("rpa-history"); }, undefined);
+  },
+};
+export const sessionHistory = {
+  get: () => attempt(() => sessionStorage.getItem("rpa-history"), null),
+  set: (value: string) => attempt(() => sessionStorage.setItem("rpa-history", value), undefined),
+};

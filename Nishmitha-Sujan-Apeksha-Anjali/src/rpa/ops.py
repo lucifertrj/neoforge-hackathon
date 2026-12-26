@@ -52,10 +52,20 @@ def prune(runs_dir: Path, days: int) -> int:
     """Deletes traces older than `days`. Touches nothing that is not a trace."""
     if not days or not runs_dir.is_dir():
         return 0
-    old = [p for p in runs_dir.glob("*.json") if is_run_id(p.stem) and p.stat().st_mtime < time.time() - days * 86400]
-    for path in old:
-        path.unlink(missing_ok=True)
-    return len(old)
+    cutoff = time.time() - days * 86400
+    removed = 0
+    for path in runs_dir.glob("*.json"):
+        if not is_run_id(path.stem):
+            continue
+        try:
+            if path.stat().st_mtime < cutoff:
+                path.unlink()
+                removed += 1
+        except FileNotFoundError:
+            continue
+        except OSError as exc:
+            event("trace_removal_failed", logging.WARNING, error=type(exc).__name__)
+    return removed
 
 
 def prune_daily(runs_dir: Path, days: int, stop: threading.Event) -> None:

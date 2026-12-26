@@ -5,4 +5,5 @@
 !src
 !corpus
 !evals
+evals/results
 **/__pycache__
