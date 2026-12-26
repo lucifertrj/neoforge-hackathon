@@ -1,0 +1,2 @@
+# Optional: slower, better tables and layout. Downloads its models on first use.
+docling>=2.0
