@@ -1,0 +1,4 @@
+fastapi
+httpx
+pypdfium2
+pillow

@@ -1,0 +1,4 @@
+*.svg text eol=lf
+*.html text eol=lf
+src/rpa/static/assets/*.js text eol=lf
+src/rpa/static/assets/*.css text eol=lf

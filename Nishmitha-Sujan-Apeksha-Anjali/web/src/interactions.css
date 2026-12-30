@@ -1,0 +1,79 @@
+/* Keep motion on the control's contents so the hit area stays in place. */
+@property --rim-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.landing:focus, .landing :focus { outline: none; }
+.landing :is(button,a,summary):focus-visible { text-decoration: underline; text-underline-offset: .22em; }
+.landing :is(button,a):focus-visible > svg { scale: 1.1; }
+.landing .cell[data-focus] { stroke: var(--ink); }
+.landing { --response: cubic-bezier(.2,.8,.2,1); }
+.landing :is(button,a,summary) { touch-action: manipulation; }
+
+:is(.begin,.go-in,.primary,.offline,.ask-field button,.wheel-actions button:nth-child(2)) {
+  position: relative;
+}
+:is(.begin,.go-in,.primary,.offline,.ask-field button,.wheel-actions button:nth-child(2))::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--rim-angle), transparent 63%, #ff5924 79%, #fff3dc 91%, transparent);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  :where(.landing) button:enabled, .landing .connect button:enabled, .landing .mast .go-in,
+  .landing .begin:enabled, .landing .paper-link, :where(.landing) a, :where(.landing) summary {
+    transition: scale 210ms var(--response), background-color 190ms, color 160ms,
+      border-color 190ms, box-shadow 240ms, opacity 180ms, filter 180ms;
+  }
+  :where(.landing) button:enabled:active:not(.quote,.map-name,.evidence,.brand), .landing .connect button:enabled:active {
+    scale: .965;
+    transition-duration: 75ms;
+  }
+  :where(.landing) :is(button,a) > svg:not(.citefold-logo), .go-in span, .wheel-actions span, .questions summary::after {
+    display: inline-block;
+    transition: translate 320ms var(--response), rotate 320ms var(--response), scale 250ms var(--response);
+  }
+  .questions details[open] summary::after { content: "+"; rotate: 45deg; }
+  .providers button[aria-pressed=true] svg { scale: 1.1; }
+  .landing .evidence .page-window { transition: box-shadow 200ms; }
+}
+
+@media (hover:hover) and (pointer:fine) {
+  :is(.begin,.go-in,.primary,.offline,.ask-field button,.wheel-actions button):enabled:hover:not(:focus) {
+    box-shadow: 0 3px 20px #ff591135, inset 0 0 0 1px #ff987488;
+  }
+  .wheel-actions button:enabled:hover:not(:nth-child(2)) { background-color: #ffdfd646; }
+  :is(.save-example,.ref-demo,.paper-link,.questions summary,.key-label a):hover {
+    color: var(--live);
+  }
+  .landing .brand:hover { filter: brightness(1.12); }
+}
+
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  :is(.begin,.go-in,.primary,.offline,.ask-field button,.wheel-actions button:nth-child(2)):enabled:hover:not(:focus-within)::after {
+    animation: rim-pass 850ms ease-out;
+  }
+  :is(.begin,.ask-field button):enabled:hover svg, .wheel-actions button:last-child:enabled:hover span { translate: 3px 0; }
+  .wheel-actions button:first-child:enabled:hover span { translate: -3px 0; }
+  .go-in:hover span, .wheel-actions button:nth-child(2):hover span,
+  .paper-link:hover svg, .key-label a:hover svg { translate: 2px -2px; }
+  .key-input button:enabled:hover svg { scale: 1.1; }
+}
+@keyframes rim-pass {
+  0% { opacity: 0; --rim-angle: -60deg; }
+  18%, 65% { opacity: 1; }
+  100% { opacity: 0; --rim-angle: 300deg; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .landing :is(button,button *,a,summary), .providers::before { transition: none !important; }
+  .landing .primary:hover svg { translate: none !important; }
+}

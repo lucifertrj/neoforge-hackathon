@@ -1,0 +1,9 @@
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src
+!corpus
+!evals
+evals/results
+**/__pycache__
