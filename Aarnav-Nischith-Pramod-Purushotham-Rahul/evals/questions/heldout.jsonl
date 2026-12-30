@@ -1,0 +1,15 @@
+{"id": "h01", "kind": "single", "question": "AgentBench tests models in how many environments?", "papers": ["2308.03688"], "must": [["8", "eight"]]}
+{"id": "h02", "kind": "single", "question": "Voyager collects how many times more unique items than earlier methods?", "papers": ["2305.16291"], "must": [["3.3"]]}
+{"id": "h03", "kind": "single", "question": "List the four stages HuggingGPT goes through to handle a request.", "papers": ["2303.17580"], "must": [["planning"], ["selection"], ["execution"], ["response"]]}
+{"id": "h04", "kind": "single", "question": "On ALFWorld, by what absolute margin did ReAct beat imitation and reinforcement learning?", "papers": ["2210.03629"], "must": [["34%"]]}
+{"id": "h05", "kind": "single", "question": "Which paper proposes prompting a model to ask itself follow-up questions, and what gap does it measure?", "papers": ["2210.03350"], "must": [["compositionality"]]}
+{"id": "h06", "kind": "compare", "question": "Adaptive-RAG and Self-RAG both avoid needless retrieval. What makes the decision in each?", "papers": ["2403.14403", "2310.11511"], "must": [["classifier"], ["reflection token", "special token", "retrieve token"]]}
+{"id": "h07", "kind": "compare", "question": "REALM versus RETRO: at what stage does retrieval enter each model?", "papers": ["2002.08909", "2112.04426"], "must": [["pre-train", "pretrain"], ["cross-attention", "chunk"]]}
+{"id": "h08", "kind": "compare", "question": "Is HippoRAG cheaper than IRCoT, and by roughly how much?", "papers": ["2405.14831", "2212.10509"], "must": [["10-30", "10–30", "10 to 30"]]}
+{"id": "h09", "kind": "new", "question": "What fraction of parameters or memory does LoRA save on GPT-3?", "papers": ["2106.09685"], "must": [["10,000", "10000", "3x", "3 times", "three times", "3×"]]}
+{"id": "h10", "kind": "new", "question": "What gain in rejection rate does Chain-of-Note report for questions outside the model's knowledge?", "papers": ["2311.09210"], "must": [["10.5"]]}
+{"id": "h11", "kind": "new", "question": "How many experts does each Mixtral layer have?", "papers": ["2401.04088"], "must": [["8", "eight"]]}
+{"id": "h12", "kind": "new", "question": "MetaGPT coordinates several agents by borrowing what from human companies?", "papers": ["2308.00352"], "must": [["SOP", "standard operating procedure", "standardized operating procedure", "standardized operating"]]}
+{"id": "h13", "kind": "missing", "question": "Which hospital ran the clinical trial described in the Toolformer paper?", "papers": [], "must": []}
+{"id": "h14", "kind": "missing", "question": "What BLEU score does Generative Agents report for English to Kannada translation?", "papers": [], "must": []}
+{"id": "h15", "kind": "missing", "question": "Summarise the Glimmerbench paper by the ReAct authors.", "papers": [], "must": []}

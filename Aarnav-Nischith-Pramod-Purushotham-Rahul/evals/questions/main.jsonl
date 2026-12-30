@@ -1,0 +1,35 @@
+{"id": "m01", "kind": "single", "question": "How many tokens does the RETRO database retrieve from?", "papers": ["2112.04426"], "must": [["2 trillion", "two trillion", "1792 billion", "1792B"]]}
+{"id": "m02", "kind": "single", "question": "Across its datasets, by what range does the DPR paper say it beats Lucene BM25 in top-20 passage retrieval accuracy?", "papers": ["2004.04906"], "must": [["9%-19%", "9-19%", "9%–19%", "9% to 19%", "9 to 19%", "9–19%", "9%-19 %"]]}
+{"id": "m03", "kind": "single", "question": "What accuracy does Atlas reach on Natural Questions with only 64 examples?", "papers": ["2208.03299"], "must": [["42%", "42.4"]]}
+{"id": "m04", "kind": "single", "question": "What accuracy does Reflexion achieve on the HumanEval coding benchmark?", "papers": ["2303.11366"], "must": [["91%", "91.0"]]}
+{"id": "m05", "kind": "single", "question": "What success rate does Tree of Thoughts get on Game of 24?", "papers": ["2305.10601"], "must": [["74%"]]}
+{"id": "m06", "kind": "single", "question": "How many datasets does the BEIR benchmark contain?", "papers": ["2104.08663"], "must": [["18", "eighteen"]]}
+{"id": "m07", "kind": "single", "question": "How many agents live in the Generative Agents sandbox world?", "papers": ["2304.03442"], "must": [["25", "twenty-five", "twenty five"]]}
+{"id": "m08", "kind": "single", "question": "Which graph algorithm does HippoRAG use for retrieval?", "papers": ["2405.14831"], "must": [["PageRank"]]}
+{"id": "m09", "kind": "single", "question": "What are the special tokens that Self-RAG generates to control and critique itself called?", "papers": ["2310.11511"], "must": [["reflection token"]]}
+{"id": "m10", "kind": "single", "question": "What shape is the performance curve in Lost in the Middle as the position of the relevant document changes?", "papers": ["2307.03172"], "must": [["U-shape", "U shape"]]}
+{"id": "m11", "kind": "compare", "question": "How do Self-RAG and CRAG differ in how they judge retrieved passages?", "papers": ["2310.11511", "2401.15884"], "must": [["reflection token"], ["evaluator"]]}
+{"id": "m12", "kind": "compare", "question": "Compare what ReAct and Toolformer do to get a language model to use tools.", "papers": ["2210.03629", "2302.04761"], "must": [["prompt", "in-context", "few-shot"], ["self-supervised", "fine-tun", "finetun", "API call"]]}
+{"id": "m13", "kind": "compare", "question": "How do RAPTOR and GraphRAG each organise a corpus before answering?", "papers": ["2401.18059", "2404.16130"], "must": [["tree"], ["graph", "communit"]]}
+{"id": "m14", "kind": "compare", "question": "How do MemGPT and Generative Agents each manage memory?", "papers": ["2310.08560", "2304.03442"], "must": [["operating system", "virtual", "hierarch", "paging", "main context"], ["memory stream", "reflection", "recency"]]}
+{"id": "m15", "kind": "compare", "question": "What does RAGAS measure compared with ARES, and how does ARES obtain its judges?", "papers": ["2309.15217", "2311.09476"], "must": [["faithful"], ["synthetic", "fine-tun", "finetun", "lightweight"]]}
+{"id": "m16", "kind": "compare", "question": "How do HyDE and DPR differ in their need for labelled relevance data?", "papers": ["2212.10496", "2004.04906"], "must": [["hypothetical"], ["question-passage", "question passage", "pairs", "labeled", "labelled", "supervis"]]}
+{"id": "m17", "kind": "compare", "question": "How do IRCoT and FLARE decide when or what to retrieve during generation?", "papers": ["2212.10509", "2305.06983"], "must": [["chain-of-thought", "chain of thought", "CoT"], ["confiden", "probab"]]}
+{"id": "m18", "kind": "compare", "question": "How do Reflexion and Voyager each store what an agent has learned?", "papers": ["2303.11366", "2305.16291"], "must": [["verbal", "reflect", "episodic"], ["skill library", "skill-library", "code"]]}
+{"id": "m19", "kind": "compare", "question": "How does the original RAG paper combine passages compared with Fusion-in-Decoder?", "papers": ["2005.11401", "2007.01282"], "must": [["marginal", "RAG-Sequence", "RAG-Token"], ["encod", "independent"]]}
+{"id": "m20", "kind": "compare", "question": "How do Chain-of-Thought and Tree of Thoughts differ in how they explore reasoning steps?", "papers": ["2201.11903", "2305.10601"], "must": [["single", "linear", "chain", "left-to-right", "sequence"], ["search", "backtrack", "branch", "multiple"]]}
+{"id": "m21", "kind": "new", "question": "How many problems are in SWE-bench and how many Python repositories do they come from?", "papers": ["2310.06770"], "must": [["2,294", "2294"], ["12", "twelve"]]}
+{"id": "m22", "kind": "new", "question": "What are the best GPT-4 agent and human success rates in the WebArena paper?", "papers": ["2307.13854"], "must": [["14.41", "14.4"], ["78.24", "78.2"]]}
+{"id": "m23", "kind": "new", "question": "How large a model can QLoRA finetune on a single 48GB GPU?", "papers": ["2305.14314"], "must": [["65B", "65 B", "65 billion"]]}
+{"id": "m24", "kind": "new", "question": "What does the pass^k metric in the tau-bench paper measure?", "papers": ["2406.12045"], "must": [["reliab", "consisten"]]}
+{"id": "m25", "kind": "new", "question": "How many questions does LongMemEval have and how many memory abilities does it test?", "papers": ["2410.10813"], "must": [["500"], ["five", "5 "]]}
+{"id": "m26", "kind": "new", "question": "What is the main scoring idea in ColBERT and why is it faster than BERT rankers?", "papers": ["2004.12832"], "must": [["late interaction"], ["pre-comput", "precomput", "offline", "independent"]]}
+{"id": "m27", "kind": "new", "question": "According to the Mem0 paper, how much lower is its p95 latency than the full-context method?", "papers": ["2504.19413"], "must": [["91%"]]}
+{"id": "m28", "kind": "new", "question": "How does the memory benchmark LongMemEval differ from AgentBench in what it evaluates?", "papers": ["2410.10813", "2308.03688"], "must": [["long-term", "long term", "memory"], ["environment"]]}
+{"id": "m29", "kind": "new", "question": "What language model is Gorilla built on, and what does it learn to call?", "papers": ["2305.15334"], "must": [["LLaMA"], ["API"]]}
+{"id": "m30", "kind": "new", "question": "How many languages and what input length does M3-Embedding support?", "papers": ["2402.03216"], "must": [["100"], ["8192", "8,192"]]}
+{"id": "m31", "kind": "missing", "question": "What was the electricity cost in dollars of training RETRO?", "papers": [], "must": []}
+{"id": "m32", "kind": "missing", "question": "What top-1 accuracy does CRAG report on ImageNet?", "papers": [], "must": []}
+{"id": "m33", "kind": "missing", "question": "How many paying customers did MemGPT have in 2026?", "papers": [], "must": []}
+{"id": "m34", "kind": "missing", "question": "What does the ZyphoraRAG-9 paper report on HotpotQA?", "papers": [], "must": []}
+{"id": "m35", "kind": "missing", "question": "What is the favourite food of the first author of ReAct?", "papers": [], "must": []}

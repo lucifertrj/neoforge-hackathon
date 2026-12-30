@@ -1,0 +1,14 @@
+{"id": "g01", "kind": "graph", "question": "Which papers in the library cite both Self-RAG and FLARE?", "papers": [], "must": [], "op": "cites_all", "args": ["2310.11511", "2305.06983"]}
+{"id": "g02", "kind": "graph", "question": "Which papers in the library cite ReAct but not Toolformer?", "papers": [], "must": [], "op": "cites_not", "args": ["2210.03629", "2302.04761"]}
+{"id": "g03", "kind": "graph", "question": "Which library papers are cited by both CRAG and Adaptive-RAG?", "papers": [], "must": [], "op": "cited_by_all", "args": ["2401.15884", "2403.14403"]}
+{"id": "g04", "kind": "graph", "question": "Which papers in the library cite DPR?", "papers": [], "must": [], "op": "cites_all", "args": ["2004.04906"]}
+{"id": "g05", "kind": "graph", "question": "Which library papers does HippoRAG cite?", "papers": [], "must": [], "op": "cited_by_all", "args": ["2405.14831"]}
+{"id": "g06", "kind": "graph", "question": "Which library papers cite a paper that cites REALM?", "papers": [], "must": [], "op": "two_hop", "args": ["2002.08909"]}
+{"id": "g07", "kind": "graph", "question": "Which papers cite both ReAct and Reflexion?", "papers": [], "must": [], "op": "cites_all", "args": ["2210.03629", "2303.11366"]}
+{"id": "g08", "kind": "graph", "question": "Which library papers does Self-RAG cite that CRAG does not cite?", "papers": [], "must": [], "op": "cited_by_not", "args": ["2310.11511", "2401.15884"]}
+{"id": "g09", "kind": "graph", "question": "What is the most cited paper within the library?", "papers": [], "must": [], "op": "most_cited", "args": []}
+{"id": "g10", "kind": "graph", "question": "Which papers cite IRCoT but not Self-Ask?", "papers": [], "must": [], "op": "cites_not", "args": ["2212.10509", "2210.03350"]}
+{"id": "g11", "kind": "graph", "question": "Which library papers are cited by both RAPTOR and GraphRAG?", "papers": [], "must": [], "op": "cited_by_all", "args": ["2401.18059", "2404.16130"]}
+{"id": "g12", "kind": "graph", "question": "Which papers cite DPR, REALM and Fusion-in-Decoder?", "papers": [], "must": [], "op": "cites_all", "args": ["2004.04906", "2002.08909", "2007.01282"]}
+{"id": "g13", "kind": "graph", "question": "Whose reference lists contain Voyager?", "papers": [], "must": [], "op": "cites_all", "args": ["2305.16291"]}
+{"id": "g14", "kind": "graph", "question": "Name the library papers that build on Atlas according to their bibliographies.", "papers": [], "must": [], "op": "cites_all", "args": ["2208.03299"]}

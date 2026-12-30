@@ -1,0 +1,146 @@
+{
+ "questions": [
+  {
+   "id": "g01",
+   "question": "Which papers in the library cite both Self-RAG and FLARE?",
+   "recognised": true,
+   "f1": 0.0,
+   "only_graph": [
+    "Adaptive-RAG",
+    "CRAG"
+   ],
+   "only_key": []
+  },
+  {
+   "id": "g02",
+   "question": "Which papers in the library cite ReAct but not Toolformer?",
+   "recognised": true,
+   "f1": 0.0,
+   "only_graph": [
+    "Adaptive-RAG",
+    "AgentBench",
+    "HippoRAG",
+    "IRCoT",
+    "Self-Ask",
+    "Tree of Thoughts",
+    "Voyager"
+   ],
+   "only_key": []
+  },
+  {
+   "id": "g03",
+   "question": "Which library papers are cited by both CRAG and Adaptive-RAG?",
+   "recognised": true,
+   "f1": 0.6666666666666666,
+   "only_graph": [
+    "FLARE"
+   ],
+   "only_key": []
+  },
+  {
+   "id": "g04",
+   "question": "Which papers in the library cite DPR?",
+   "recognised": true,
+   "f1": 1.0,
+   "only_graph": [],
+   "only_key": []
+  },
+  {
+   "id": "g05",
+   "question": "Which library papers does HippoRAG cite?",
+   "recognised": true,
+   "f1": 1.0,
+   "only_graph": [],
+   "only_key": []
+  },
+  {
+   "id": "g06",
+   "question": "Which library papers cite a paper that cites REALM?",
+   "recognised": true,
+   "f1": 1.0,
+   "only_graph": [],
+   "only_key": []
+  },
+  {
+   "id": "g07",
+   "question": "Which papers cite both ReAct and Reflexion?",
+   "recognised": true,
+   "f1": 0.0,
+   "only_graph": [
+    "AgentBench",
+    "Tree of Thoughts",
+    "Voyager"
+   ],
+   "only_key": []
+  },
+  {
+   "id": "g08",
+   "question": "Which library papers does Self-RAG cite that CRAG does not cite?",
+   "recognised": true,
+   "f1": 0.6666666666666666,
+   "only_graph": [],
+   "only_key": [
+    "FLARE"
+   ]
+  },
+  {
+   "id": "g09",
+   "question": "What is the most cited paper within the library?",
+   "recognised": true,
+   "f1": 0.0,
+   "only_graph": [
+    "original RAG"
+   ],
+   "only_key": [
+    "REALM"
+   ]
+  },
+  {
+   "id": "g10",
+   "question": "Which papers cite IRCoT but not Self-Ask?",
+   "recognised": true,
+   "f1": 1.0,
+   "only_graph": [],
+   "only_key": []
+  },
+  {
+   "id": "g11",
+   "question": "Which library papers are cited by both RAPTOR and GraphRAG?",
+   "recognised": true,
+   "f1": 1.0,
+   "only_graph": [],
+   "only_key": []
+  },
+  {
+   "id": "g12",
+   "question": "Which papers cite DPR, REALM and Fusion-in-Decoder?",
+   "recognised": true,
+   "f1": 1.0,
+   "only_graph": [],
+   "only_key": []
+  },
+  {
+   "id": "g13",
+   "question": "Whose reference lists contain Voyager?",
+   "recognised": true,
+   "f1": 1.0,
+   "only_graph": [],
+   "only_key": []
+  },
+  {
+   "id": "g14",
+   "question": "Name the library papers that build on Atlas according to their bibliographies.",
+   "recognised": false,
+   "f1": null
+  }
+ ],
+ "links": 137,
+ "recognised": 13,
+ "scored": 13,
+ "exact": 7,
+ "mean_f1": 0.641025641025641,
+ "no_list_in_key": [
+  "ReAct"
+ ],
+ "seconds": 0.003
+}

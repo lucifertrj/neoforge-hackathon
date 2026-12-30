@@ -1,0 +1,6 @@
+# Open the demo without asking for an email address first.
+[server]
+showEmailPrompt = false
+
+[browser]
+gatherUsageStats = false

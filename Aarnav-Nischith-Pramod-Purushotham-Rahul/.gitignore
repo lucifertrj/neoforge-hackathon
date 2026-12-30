@@ -1,0 +1,14 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+# Rebuilt by `python -m cite_scout ingest`
+data/pdfs/
+data/parsed/
+data/index/
+data/cache/
+data/metadata.json
+data/graph.json
