@@ -3,6 +3,7 @@ __pycache__/
 .pytest_cache/
 *.pyc
 qdrant_data/
+data/qdrant_db/
 cognee_system/
 cognee_vectors/
 .venv/
