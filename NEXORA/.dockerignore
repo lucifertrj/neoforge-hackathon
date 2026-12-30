@@ -1,0 +1,26 @@
+# Secrets & local env
+.env
+*.env.local
+
+# Python caches & venv
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node
+web/node_modules/
+web/dist/
+
+# Runtime DB (auto-created and seeded on startup)
+data/*.db
+data/*.db-shm
+data/*.db-wal
+
+# Git & OS
+.git/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
